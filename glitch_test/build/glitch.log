@@ -1,0 +1,12 @@
+[afe] samples.csv not found -> fixed 6-sample fallback
+WARNING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/rtl/spi_eeprom_25lcxx.sv:142: $readmemh(eeprom.hex): Not enough words in the file for the requested range [0:32767].
+WARNING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/glitch_test/tb/tb_glitch.v:36: $readmemh(firmware.hex): Not enough words in the file for the requested range [0:8191].
+=== glitch scenario: can a DETECTED fault be bypassed? ===
+AI engine DETECTED anomaly: code=A1 sample=C8
+
+[GLITCH @103515000] VDD/GND short -> fault-verdict SRAM cell 0xFA collapsed to 0x5A
+
+VERDICT: SAFE   -> *** DETECTED FAULT BYPASSED ***
+
+[SIM] RESULT: FAIL (code=1)
+/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v:36: $finish called at 327855000 (1ps)

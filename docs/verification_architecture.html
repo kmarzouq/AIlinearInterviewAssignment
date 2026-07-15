@@ -1,0 +1,238 @@
+<title>iAcoustic — Verification Architecture</title>
+<style>
+  :root{
+    --page:#eaeef4; --card:#ffffff; --sunk:#f4f7fb;
+    --ink:#0f1b2d; --muted:#55647a; --edge:#c9d3e0; --hair:#dde4ee;
+    --accent:#2f5bd0;          /* structure / pipeline / SoC */
+    --dut:#5c6b82;            /* device models (DUT) */
+    --pass:#1f8a54;          /* golden scoreboard / PASS */
+    --fault:#bd7a10;        /* fault injection */
+    --shadow:0 1px 2px rgba(16,27,45,.06),0 8px 30px rgba(16,27,45,.07);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --page:#090d14; --card:#131b27; --sunk:#0f1621;
+      --ink:#e7eef7; --muted:#94a3b8; --edge:#2a3547; --hair:#202937;
+      --accent:#6f9bff; --dut:#93a3ba; --pass:#41c98a; --fault:#e4a748;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 34px rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="light"]{
+    --page:#eaeef4; --card:#ffffff; --sunk:#f4f7fb;
+    --ink:#0f1b2d; --muted:#55647a; --edge:#c9d3e0; --hair:#dde4ee;
+    --accent:#2f5bd0; --dut:#5c6b82; --pass:#1f8a54; --fault:#bd7a10;
+    --shadow:0 1px 2px rgba(16,27,45,.06),0 8px 30px rgba(16,27,45,.07);
+  }
+  :root[data-theme="dark"]{
+    --page:#090d14; --card:#131b27; --sunk:#0f1621;
+    --ink:#e7eef7; --muted:#94a3b8; --edge:#2a3547; --hair:#202937;
+    --accent:#6f9bff; --dut:#93a3ba; --pass:#41c98a; --fault:#e4a748;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 34px rgba(0,0,0,.45);
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+  .mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 24px 64px}
+  header{margin-bottom:26px}
+  .eyebrow{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  h1{font-size:clamp(26px,4.4vw,40px);line-height:1.08;margin:0 0 10px;
+    letter-spacing:-.02em;text-wrap:balance;font-weight:680}
+  .dek{margin:0;max-width:64ch;color:var(--muted);font-size:16px}
+
+  /* section scaffolding */
+  .layer{margin-top:22px}
+  .ltag{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+  .ltag b{font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent)}
+  .ltag span{color:var(--muted);font-size:13.5px}
+
+  /* pipeline strip */
+  .pipe{display:flex;align-items:center;gap:0;flex-wrap:wrap;
+    background:var(--card);border:1px solid var(--edge);border-radius:14px;
+    box-shadow:var(--shadow);padding:16px 18px}
+  .chip{flex:1 1 0;min-width:120px;text-align:center;background:var(--sunk);
+    border:1px solid var(--edge);border-radius:9px;padding:11px 10px}
+  .chip .k{font:600 13px/1.2 ui-monospace,Menlo,monospace;color:var(--ink)}
+  .chip .s{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .arrow{flex:0 0 auto;color:var(--muted);font-size:20px;padding:0 12px;line-height:1}
+  .pass{flex:0 0 auto;background:color-mix(in srgb,var(--pass) 14%,transparent);
+    border:1px solid var(--pass);color:var(--pass);border-radius:999px;
+    padding:9px 18px;font:700 13px/1 ui-monospace,Menlo,monospace}
+  .pipenote{margin:8px 2px 0;font-size:12.5px;color:var(--muted)}
+
+  /* L1 grid of unit cards */
+  .grid3{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:720px){.grid3{grid-template-columns:repeat(3,1fr)}}
+  .unit{background:var(--card);border:1px solid var(--edge);border-radius:14px;
+    box-shadow:var(--shadow);padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+  .uhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .uhead .n{font-weight:680;font-size:15px}
+  .badge{font:700 12px/1 ui-monospace,Menlo,monospace;color:var(--pass);
+    background:color-mix(in srgb,var(--pass) 12%,transparent);
+    border:1px solid color-mix(in srgb,var(--pass) 45%,var(--edge));
+    border-radius:999px;padding:5px 9px;white-space:nowrap}
+  /* micro-flow BFM -> DUT -> scoreboard */
+  .flow{display:flex;flex-direction:column;gap:0}
+  .node{border:1px solid var(--edge);border-radius:8px;padding:8px 10px;background:var(--sunk)}
+  .node .t{font:600 12.5px/1.2 ui-monospace,Menlo,monospace}
+  .node .d{font-size:11px;color:var(--muted);margin-top:2px}
+  .node.dut{border-color:var(--dut);border-left-width:3px}
+  .node.sb{border-color:var(--pass);border-left-width:3px}
+  .node.bfm{border-color:var(--accent);border-left-width:3px}
+  .down{align-self:center;color:var(--muted);font-size:14px;line-height:1;padding:5px 0}
+  .down small{color:var(--muted);font-family:ui-monospace,Menlo,monospace;font-size:10px}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+  .tag{font:600 10.5px/1 ui-monospace,Menlo,monospace;color:var(--muted);
+    border:1px solid var(--hair);border-radius:5px;padding:4px 6px}
+  .tag.f{color:var(--fault);border-color:color-mix(in srgb,var(--fault) 45%,var(--hair))}
+
+  /* L2 system card */
+  .sys{background:var(--card);border:1px solid var(--edge);border-radius:14px;
+    box-shadow:var(--shadow);padding:18px}
+  .sysflow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+  .sbox{flex:1 1 0;min-width:130px;background:var(--sunk);border:1px solid var(--edge);
+    border-radius:9px;padding:11px 12px}
+  .sbox.soc{border-color:var(--accent);border-left-width:3px}
+  .sbox.mods{border-color:var(--dut);border-left-width:3px}
+  .sbox .t{font:600 12.5px/1.2 ui-monospace,Menlo,monospace}
+  .sbox .d{font-size:11px;color:var(--muted);margin-top:3px}
+  .sysbadge{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+  /* L3 planned */
+  .planned{border:1.5px dashed var(--edge);border-radius:14px;padding:16px 18px;
+    background:transparent;color:var(--muted);display:flex;gap:12px;align-items:baseline}
+  .planned b{color:var(--ink);font-weight:650}
+
+  /* reuse note */
+  .reuse{margin-top:14px;display:flex;gap:10px;align-items:flex-start;
+    border-left:3px solid var(--accent);background:var(--sunk);
+    border-radius:0 10px 10px 0;padding:12px 14px;font-size:13.5px}
+  .reuse b{font-weight:650}
+
+  footer{margin-top:26px;color:var(--muted);font-size:12.5px;
+    border-top:1px solid var(--hair);padding-top:14px}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+  .lk{display:flex;align-items:center;gap:7px;font-size:12.5px}
+  .sw{width:14px;height:14px;border-radius:4px;border:1px solid var(--edge);flex:0 0 auto}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">iAcoustic™ · PicoSoC traffic controller</p>
+    <h1>Verification Architecture</h1>
+    <p class="dek">A layered strategy: every module passes the same static +
+      functional pipeline; each device is proven against an independent golden
+      model; then the customized PicoSoC runs firmware that drives those same
+      models end-to-end. Confidence — and the test vectors — flow upward.</p>
+  </header>
+
+  <!-- COMMON PIPELINE -->
+  <section class="layer">
+    <p class="ltag"><b>Common pipeline</b><span>every testbench · non-zero exit on any failure</span></p>
+    <div class="pipe">
+      <div class="chip"><div class="k">Verilator</div><div class="s">--lint-only · synthesizability</div></div>
+      <div class="arrow">→</div>
+      <div class="chip"><div class="k">iverilog</div><div class="s">-g2012 · compile</div></div>
+      <div class="arrow">→</div>
+      <div class="chip"><div class="k">vvp</div><div class="s">timed sim · self-checks</div></div>
+      <div class="arrow">→</div>
+      <div class="pass">PASS / FAIL</div>
+    </div>
+    <p class="pipenote">For the system layer, <span class="mono">riscv32-unknown-elf-gcc</span> firmware compilation is prepended (rv32ic / rv32e).</p>
+  </section>
+
+  <!-- L1 -->
+  <section class="layer">
+    <p class="ltag"><b>L1 · Block verification</b><span>each device model vs an independent golden model — 947 checks</span></p>
+    <div class="grid3">
+
+      <div class="unit">
+        <div class="uhead"><span class="n">SPI EEPROM</span><span class="badge">415 checks</span></div>
+        <div class="flow">
+          <div class="node bfm"><div class="t">SPI master BFM</div><div class="d">drives SCK/CS/SI</div></div>
+          <div class="down">↓ <small>stimulus</small></div>
+          <div class="node dut"><div class="t">25LCxxx model</div><div class="d">DUT · from DS22040A</div></div>
+          <div class="down">↓ <small>response</small></div>
+          <div class="node sb"><div class="t">shadow memory</div><div class="d">golden scoreboard</div></div>
+        </div>
+        <div class="tags"><span class="tag">directed</span><span class="tag">random soak</span><span class="tag">timing ±</span><span class="tag f">fault inj.</span></div>
+      </div>
+
+      <div class="unit">
+        <div class="uhead"><span class="n">AI Engine</span><span class="badge">103 checks</span></div>
+        <div class="flow">
+          <div class="node bfm"><div class="t">SPI master BFM</div><div class="d">config · coeffs · samples</div></div>
+          <div class="down">↓ <small>stimulus</small></div>
+          <div class="node dut"><div class="t">AI coproc. model</div><div class="d">DUT · run FSM + IRQ</div></div>
+          <div class="down">↓ <small>response</small></div>
+          <div class="node sb"><div class="t">control-plane model</div><div class="d">golden scoreboard</div></div>
+        </div>
+        <div class="tags"><span class="tag">directed</span><span class="tag">random soak</span><span class="tag">IRQ latency</span><span class="tag f">fault inj.</span></div>
+      </div>
+
+      <div class="unit">
+        <div class="uhead"><span class="n">Wireless TX</span><span class="badge">429 checks</span></div>
+        <div class="flow">
+          <div class="node bfm"><div class="t">SPI master BFM</div><div class="d">packets · CRC · config</div></div>
+          <div class="down">↓ <small>stimulus</small></div>
+          <div class="node dut"><div class="t">wireless model</div><div class="d">DUT · FIFO + airtime</div></div>
+          <div class="down">↓ <small>response</small></div>
+          <div class="node sb"><div class="t">far-end capture</div><div class="d">golden scoreboard</div></div>
+        </div>
+        <div class="tags"><span class="tag">directed</span><span class="tag">random soak</span><span class="tag">timing</span><span class="tag f">fault inj.</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- L2 -->
+  <section class="layer">
+    <p class="ltag"><b>L2 · System integration</b><span>customized PicoSoC runs C firmware driving all peripherals</span></p>
+    <div class="sys">
+      <div class="sysflow">
+        <div class="sbox soc"><div class="t">PicoSoC (RV32)</div><div class="d">customized config + C firmware</div></div>
+        <div class="arrow">→</div>
+        <div class="sbox"><div class="t">SPI master + AFE</div><div class="d">iomem peripherals (added)</div></div>
+        <div class="arrow">→</div>
+        <div class="sbox mods"><div class="t">EEPROM · AI · Wireless</div><div class="d">the L1 device models, reused</div></div>
+        <div class="arrow">→</div>
+        <div class="sbox sb" style="border-color:var(--pass);border-left-width:3px"><div class="t">firmware self-check</div><div class="d">8 required behaviors</div></div>
+      </div>
+      <div class="sysbadge">
+        <span class="badge">8 / 8 behaviors</span>
+        <span class="tag">rv32ic (32-reg)</span><span class="tag">rv32e (16-reg)</span>
+        <span style="color:var(--muted);font-size:12.5px">→ anomaly <span class="mono">code=A1 sample=C0 index=6</span>, wireless ack</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- reuse -->
+  <div class="reuse"><span class="mono" style="color:var(--accent)">↥</span>
+    <span><b>Reuse across layers.</b> The three device models verified at L1 are
+    instantiated unchanged at L2, so block-level confidence carries into the
+    system. The firmware's protocol sequences at L2 are the same vectors an
+    FT232H would replay on hardware at L3.</span></div>
+
+  <!-- L3 -->
+  <section class="layer">
+    <p class="ltag"><b>L3 · Bench / HIL</b><span>planned</span></p>
+    <div class="planned"><span class="mono" style="color:var(--muted)">◇</span>
+      <span><b>FT232H + pyftdi</b> replays the same protocol vectors on real
+      silicon / FPGA — the physical twin of the L1 SPI master BFM. Also programs
+      the EEPROM and captures MEMS data. Bench validation, not cycle-accurate
+      verification.</span></div>
+  </section>
+
+  <footer>
+    <div class="legend">
+      <span class="lk"><span class="sw" style="background:var(--accent)"></span>structure / SoC / stimulus BFM</span>
+      <span class="lk"><span class="sw" style="background:var(--dut)"></span>device model (DUT)</span>
+      <span class="lk"><span class="sw" style="background:var(--pass)"></span>golden scoreboard / PASS</span>
+      <span class="lk"><span class="sw" style="background:var(--fault)"></span>fault injection</span>
+    </div>
+    <p style="margin:12px 0 0">Verilator 5.020 · Icarus iverilog 12.0 · riscv32-unknown-elf-gcc. Full matrix: docs/VERIFICATION.md.</p>
+  </footer>
+</div>

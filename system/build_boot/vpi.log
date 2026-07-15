@@ -1,0 +1,20 @@
+Compiling /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/c/ai_dev.c...
+/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/c/ai_dev.c: In function ‘push_ctf’:
+/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/c/ai_dev.c:58:49: warning: ‘MEM[(int *)&a]’ may be used uninitialized [-Wmaybe-uninitialized]
+   58 | static PLI_INT32 push_ctf  (PLI_BYTE8 *x) { int a[1]; (void)x; get_args(a,1); put_ret(ai_step(&S,(uint8_t)a[0])); return 0; }
+      |                                                 ^
+/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/c/ai_dev.c: In function ‘thresh_ctf’:
+/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/c/ai_dev.c:49:90: warning: ‘MEM[(int *)&a]’ may be used uninitialized [-Wmaybe-uninitialized]
+   49 | static PLI_INT32 thresh_ctf(PLI_BYTE8 *x) { int a[1]; (void)x; get_args(a,1); S.thresh = (uint8_t)a[0]; return 0; }
+      |                                                                                          ^~~~~~~~~~~~~
+/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/c/ai_dev.c:49:49: note: ‘MEM[(int *)&a]’ was declared here
+   49 | static PLI_INT32 thresh_ctf(PLI_BYTE8 *x) { int a[1]; (void)x; get_args(a,1); S.thresh = (uint8_t)a[0]; return 0; }
+      |                                                 ^
+/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/c/ai_dev.c: In function ‘run_ctf’:
+/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/c/ai_dev.c:53:9: warning: ‘MEM[(int *)&a]’ may be used uninitialized [-Wmaybe-uninitialized]
+   53 |     int on = a[0] & 1;
+      |         ^~
+/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/c/ai_dev.c:52:9: note: ‘MEM[(int *)&a]’ was declared here
+   52 |     int a[1]; (void)x; get_args(a,1);
+      |         ^
+Making ai_dev.vpi from  ai_dev.o...

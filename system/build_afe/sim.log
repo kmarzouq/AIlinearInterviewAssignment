@@ -1,0 +1,7 @@
+[afe] samples.csv not found -> fixed 6-sample fallback
+============== AFE (afe_stream) verification ==============
+-----------------------------------------------------------
+checks run : 15
+failures   : 0
+RESULT: ALL TESTS PASSED
+/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v:122: $finish called at 30785000 (1ps)

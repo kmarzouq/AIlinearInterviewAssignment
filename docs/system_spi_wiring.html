@@ -1,0 +1,281 @@
+<title>iAcoustic — SPI Bus Wiring & Signal Map</title>
+<style>
+  :root{
+    --page:#eaeef4; --card:#ffffff; --sunk:#f4f7fb;
+    --ink:#0f1b2d; --muted:#55647a; --edge:#c9d3e0; --hair:#dde4ee;
+    --accent:#2f5bd0;            /* PicoSoC / master */
+    --sig:#5c6b82;              /* shared SPI bus (SCK/MOSI/MISO) */
+    --cs:#7b3fe4;              /* chip-select */
+    --irqA:#d1352f;           /* interrupt — AFE priority */
+    --irqB:#bd7a10;          /* interrupt — AI status */
+    --flash:#0e8f7e;        /* dedicated XIP flash link */
+    --shadow:0 1px 2px rgba(16,27,45,.06),0 8px 30px rgba(16,27,45,.07);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --page:#090d14; --card:#131b27; --sunk:#0f1621;
+      --ink:#e7eef7; --muted:#94a3b8; --edge:#2a3547; --hair:#20293700;
+      --accent:#6f9bff; --sig:#93a3ba; --cs:#ac86f7;
+      --irqA:#ff6b64; --irqB:#e4a748; --flash:#3ed0bd;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 34px rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="light"]{
+    --page:#eaeef4; --card:#ffffff; --sunk:#f4f7fb;
+    --ink:#0f1b2d; --muted:#55647a; --edge:#c9d3e0; --hair:#dde4ee;
+    --accent:#2f5bd0; --sig:#5c6b82; --cs:#7b3fe4;
+    --irqA:#d1352f; --irqB:#bd7a10; --flash:#0e8f7e;
+    --shadow:0 1px 2px rgba(16,27,45,.06),0 8px 30px rgba(16,27,45,.07);
+  }
+  :root[data-theme="dark"]{
+    --page:#090d14; --card:#131b27; --sunk:#0f1621;
+    --ink:#e7eef7; --muted:#94a3b8; --edge:#2a3547; --hair:#202937;
+    --accent:#6f9bff; --sig:#93a3ba; --cs:#ac86f7;
+    --irqA:#ff6b64; --irqB:#e4a748; --flash:#3ed0bd;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 34px rgba(0,0,0,.45);
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased}
+  .mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 24px 64px}
+
+  header{margin-bottom:26px}
+  .eyebrow{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  h1{font-size:clamp(26px,4.4vw,40px);line-height:1.08;margin:0 0 10px;
+    letter-spacing:-.02em;text-wrap:balance;font-weight:680}
+  .dek{margin:0;max-width:64ch;color:var(--muted);font-size:16px}
+
+  figure{margin:26px 0 0;background:var(--card);border:1px solid var(--edge);
+    border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .canvas{overflow-x:auto;padding:14px 14px 4px}
+  svg{display:block;width:100%;min-width:760px;height:auto}
+  figcaption{border-top:1px solid var(--hair);color:var(--muted);
+    font-size:13px;padding:12px 18px}
+
+  .grid{display:grid;gap:16px;margin-top:22px}
+  @media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+  .panel{background:var(--card);border:1px solid var(--edge);border-radius:14px;
+    padding:20px 22px;box-shadow:var(--shadow)}
+  .panel h2{margin:0 0 14px;font-size:13px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted);font-weight:700}
+
+  .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 22px}
+  .key{display:flex;gap:11px;align-items:flex-start;font-size:14px}
+  .swatch{flex:0 0 auto;width:30px;height:0;margin-top:11px}
+  .swatch i{display:block;height:0;border-top-width:3px;border-top-style:solid}
+  .kt b{font-weight:650} .kt span{color:var(--muted)}
+
+  ol.flow{margin:0;padding:0;list-style:none;counter-reset:step}
+  ol.flow li{position:relative;padding:0 0 15px 40px;counter-increment:step}
+  ol.flow li:last-child{padding-bottom:0}
+  ol.flow li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:-1px;
+    font:600 12px/24px ui-monospace,Menlo,monospace;width:26px;height:26px;text-align:center;
+    color:var(--accent);border:1px solid var(--edge);border-radius:7px;background:var(--sunk)}
+  ol.flow b{font-weight:650}
+  ol.flow li:not(:last-child)::after{content:"";position:absolute;left:13px;top:26px;bottom:4px;
+    width:1px;background:var(--hair)}
+
+  ul.notes{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  ul.notes li{position:relative;padding-left:22px;font-size:14px;color:var(--ink)}
+  ul.notes li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;
+    border-radius:2px;background:var(--accent)}
+  ul.notes li.hz::before{background:var(--sig)}
+  ul.notes li.cs::before{background:var(--cs)}
+  ul.notes li.irq::before{background:var(--irqA)}
+  ul.notes li.fl::before{background:var(--flash)}
+  ul.notes span{color:var(--muted)}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;
+    background:var(--sunk);border:1px solid var(--hair);border-radius:5px;padding:1px 5px}
+  footer{margin-top:26px;color:var(--muted);font-size:12.5px}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">iAcoustic™ platform · system interconnect</p>
+    <h1>SPI Bus Wiring &amp; Signal Map</h1>
+    <p class="dek">The PicoSoC traffic controller reaches every peripheral over one
+      <b>shared 3-wire SPI bus</b> (SCK, MOSI/SI, MISO/SO), addressing exactly one
+      slave at a time with a dedicated chip-select. Real-time priority for the AFE
+      rides on separate interrupt lines — not on the data bus.</p>
+  </header>
+
+  <figure>
+    <div class="canvas">
+      <svg viewBox="0 0 1000 620" role="img"
+           aria-label="Block diagram of the iAcoustic SPI interconnect: PicoSoC master driving a shared 3-wire SPI bus to the AFE, EEPROM, AI engine and wireless transmitter, with per-slave chip-selects and interrupt lines.">
+        <defs>
+          <marker id="aSig" markerWidth="9" markerHeight="9" refX="7.5" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="var(--sig)"/></marker>
+          <marker id="aCs" markerWidth="9" markerHeight="9" refX="7.5" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="var(--cs)"/></marker>
+          <marker id="aIrqA" markerWidth="9" markerHeight="9" refX="7.5" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="var(--irqA)"/></marker>
+          <marker id="aIrqB" markerWidth="9" markerHeight="9" refX="7.5" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="var(--irqB)"/></marker>
+        </defs>
+
+        <style>
+          .blk{fill:var(--card);stroke:var(--edge);stroke-width:1.5}
+          .master{fill:var(--sunk);stroke:var(--accent);stroke-width:2}
+          .flash{fill:var(--sunk);stroke:var(--flash);stroke-width:1.5}
+          .t{fill:var(--ink);font-family:system-ui,sans-serif}
+          .tt{fill:var(--muted);font-family:ui-monospace,Menlo,monospace}
+          .title{fill:var(--ink);font-weight:700;font-family:system-ui,sans-serif}
+          .sig{stroke:var(--sig);stroke-width:2;fill:none}
+          .csl{stroke:var(--cs);stroke-width:1.7;fill:none}
+          .irqA{stroke:var(--irqA);stroke-width:1.9;fill:none;stroke-dasharray:6 4}
+          .irqB{stroke:var(--irqB);stroke-width:1.9;fill:none;stroke-dasharray:6 4}
+          .dot{fill:var(--sig)}
+          .halo{paint-order:stroke;stroke:var(--card);stroke-width:4px}
+          .fll{stroke:var(--flash);stroke-width:1.7;fill:none}
+        </style>
+
+        <!-- ===================== boot flash (dedicated, separate) ===================== -->
+        <rect class="flash" x="708" y="20" width="228" height="58" rx="9"/>
+        <text class="title" x="822" y="44" text-anchor="middle" font-size="15">SPI Flash</text>
+        <text class="tt" x="822" y="62" text-anchor="middle" font-size="11.5">XIP boot / program code</text>
+        <path class="fll" d="M822,78 V104"/>
+        <text class="tt halo" x="832" y="95" font-size="11" fill="var(--flash)">flash_csb · dedicated</text>
+
+        <!-- ===================== master ===================== -->
+        <rect class="master" x="64" y="104" width="872" height="92" rx="12"/>
+        <text class="title" x="88" y="140" font-size="20">PicoSoC (RV32)</text>
+        <text class="tt" x="88" y="162" font-size="12.5">Embedded Traffic Controller</text>
+        <text class="tt" x="88" y="180" font-size="12">SPI master (multi-CS) · IRQ controller irq5/6/7 · XIP boot</text>
+
+        <!-- master bus drivers -->
+        <path class="sig" d="M84,196 V286 H100"/>
+        <path class="sig" d="M92,196 V308 H100"/>
+        <path class="sig" d="M100,196 V330"/>
+        <circle class="dot" cx="100" cy="286" r="3"/>
+        <circle class="dot" cx="100" cy="308" r="3"/>
+        <circle class="dot" cx="100" cy="330" r="3"/>
+
+        <!-- ===================== shared bus rails ===================== -->
+        <text class="tt" x="490" y="264" text-anchor="middle" font-size="11.5"
+              letter-spacing="2" fill="var(--sig)">SHARED 3-WIRE SPI BUS</text>
+        <line class="sig" x1="100" y1="286" x2="882" y2="286"/>
+        <line class="sig" x1="100" y1="308" x2="882" y2="308"/>
+        <line class="sig" x1="100" y1="330" x2="882" y2="330"/>
+        <text class="tt halo" x="118" y="290" font-size="11">SCK</text>
+        <text class="tt halo" x="118" y="312" font-size="11">MOSI · SI</text>
+        <text class="tt halo" x="118" y="334" font-size="11">MISO · SO</text>
+
+        <!-- ===================== control-line labels ===================== -->
+        <text class="tt" x="220" y="238" text-anchor="middle" font-size="10.5" fill="var(--cs)">CS·AFE</text>
+        <text class="tt" x="445" y="238" text-anchor="middle" font-size="10.5" fill="var(--cs)">CS·EE</text>
+        <text class="tt" x="670" y="238" text-anchor="middle" font-size="10.5" fill="var(--cs)">CS·AI</text>
+        <text class="tt" x="895" y="238" text-anchor="middle" font-size="10.5" fill="var(--cs)">CS·WL</text>
+        <text class="tt" x="116" y="238" text-anchor="middle" font-size="10.5" fill="var(--irqA)">IRQ·AFE</text>
+        <text class="tt" x="566" y="238" text-anchor="middle" font-size="10.5" fill="var(--irqB)">IRQ·AI</text>
+
+        <!-- ============================================================= -->
+        <!-- AFE (c=168) — CS x=220, IRQ x=116 (priority) -->
+        <path class="irqA" d="M116,430 V200" marker-end="url(#aIrqA)"/>
+        <path class="csl"  d="M220,200 V430" marker-end="url(#aCs)"/>
+        <path class="sig"  d="M150,286 V430" marker-end="url(#aSig)"/>
+        <path class="sig"  d="M168,308 V430" marker-end="url(#aSig)"/>
+        <path class="sig"  d="M186,430 V330" marker-end="url(#aSig)"/>
+        <circle class="dot" cx="150" cy="286" r="3"/><circle class="dot" cx="168" cy="308" r="3"/><circle class="dot" cx="186" cy="330" r="3"/>
+        <path d="M181,410 L191,410 L186,401 Z" fill="none" stroke="var(--sig)" stroke-width="1.3"/>
+        <rect class="blk" x="80" y="430" width="176" height="150" rx="10"/>
+        <text class="title" x="168" y="464" text-anchor="middle" font-size="15.5">Analog Front End</text>
+        <text class="tt" x="168" y="484" text-anchor="middle" font-size="11.5">MEMS sensor · SPI slave</text>
+        <text class="t" x="168" y="512" text-anchor="middle" font-size="12">real-time sample</text>
+        <text class="t" x="168" y="528" text-anchor="middle" font-size="12">stream → SoC</text>
+        <text class="tt" x="168" y="558" text-anchor="middle" font-size="11" fill="var(--irqA)">priority source</text>
+
+        <!-- EEPROM (c=393) — CS x=445, no IRQ -->
+        <path class="csl" d="M445,200 V430" marker-end="url(#aCs)"/>
+        <path class="sig" d="M375,286 V430" marker-end="url(#aSig)"/>
+        <path class="sig" d="M393,308 V430" marker-end="url(#aSig)"/>
+        <path class="sig" d="M411,430 V330" marker-end="url(#aSig)"/>
+        <circle class="dot" cx="375" cy="286" r="3"/><circle class="dot" cx="393" cy="308" r="3"/><circle class="dot" cx="411" cy="330" r="3"/>
+        <path d="M406,410 L416,410 L411,401 Z" fill="none" stroke="var(--sig)" stroke-width="1.3"/>
+        <rect class="blk" x="305" y="430" width="176" height="150" rx="10"/>
+        <text class="title" x="393" y="464" text-anchor="middle" font-size="15.5">SPI EEPROM</text>
+        <text class="tt" x="393" y="484" text-anchor="middle" font-size="11.5">25LCxxx · SPI slave</text>
+        <text class="t" x="393" y="512" text-anchor="middle" font-size="12">config · calibration</text>
+        <text class="t" x="393" y="528" text-anchor="middle" font-size="12">ML coefficients</text>
+        <text class="tt" x="393" y="558" text-anchor="middle" font-size="11">HOLD → pause for AFE</text>
+
+        <!-- AI engine (c=618) — CS x=670, IRQ x=566 -->
+        <path class="irqB" d="M566,430 V200" marker-end="url(#aIrqB)"/>
+        <path class="csl"  d="M670,200 V430" marker-end="url(#aCs)"/>
+        <path class="sig"  d="M600,286 V430" marker-end="url(#aSig)"/>
+        <path class="sig"  d="M618,308 V430" marker-end="url(#aSig)"/>
+        <path class="sig"  d="M636,430 V330" marker-end="url(#aSig)"/>
+        <circle class="dot" cx="600" cy="286" r="3"/><circle class="dot" cx="618" cy="308" r="3"/><circle class="dot" cx="636" cy="330" r="3"/>
+        <path d="M631,410 L641,410 L636,401 Z" fill="none" stroke="var(--sig)" stroke-width="1.3"/>
+        <rect class="blk" x="530" y="430" width="176" height="150" rx="10"/>
+        <text class="title" x="618" y="464" text-anchor="middle" font-size="15.5">AI Processing Engine</text>
+        <text class="tt" x="618" y="484" text-anchor="middle" font-size="11.5">ARM coprocessor · SPI slave</text>
+        <text class="t" x="618" y="512" text-anchor="middle" font-size="12">coeff load · samples in</text>
+        <text class="t" x="618" y="528" text-anchor="middle" font-size="12">anomaly result out</text>
+        <text class="tt" x="618" y="558" text-anchor="middle" font-size="11" fill="var(--irqB)">status interrupt</text>
+
+        <!-- Wireless (c=843) — CS x=895 -->
+        <path class="csl" d="M895,200 V430" marker-end="url(#aCs)"/>
+        <path class="sig" d="M825,286 V430" marker-end="url(#aSig)"/>
+        <path class="sig" d="M843,308 V430" marker-end="url(#aSig)"/>
+        <path class="sig" d="M861,430 V330" marker-end="url(#aSig)"/>
+        <circle class="dot" cx="825" cy="286" r="3"/><circle class="dot" cx="843" cy="308" r="3"/><circle class="dot" cx="861" cy="330" r="3"/>
+        <path d="M856,410 L866,410 L861,401 Z" fill="none" stroke="var(--sig)" stroke-width="1.3"/>
+        <rect class="blk" x="755" y="430" width="176" height="150" rx="10"/>
+        <text class="title" x="843" y="464" text-anchor="middle" font-size="15.5">Wireless Transmitter</text>
+        <text class="tt" x="843" y="484" text-anchor="middle" font-size="11.5">SPI slave</text>
+        <text class="t" x="843" y="512" text-anchor="middle" font-size="12">anomaly report +</text>
+        <text class="t" x="843" y="528" text-anchor="middle" font-size="12">status → off-chip</text>
+        <text class="tt" x="843" y="558" text-anchor="middle" font-size="11">TX-done irq (opt.)</text>
+      </svg>
+    </div>
+    <figcaption>Junction dots mark a connection; a line crossing another with no dot does not connect
+      (standard schematic convention). Every slave’s <span class="mono">SO</span> is tri-stated to
+      high-impedance when its <span class="mono">CS</span> is high — that’s what lets them share one MISO.</figcaption>
+  </figure>
+
+  <div class="panel" style="margin-top:22px">
+    <h2>Signal legend</h2>
+    <div class="keys">
+      <div class="key"><span class="swatch"><i style="border-color:var(--sig)"></i></span>
+        <span class="kt"><b>Shared SPI bus</b> <span>— SCK, MOSI/SI, MISO/SO. One rail set, tapped by every slave.</span></span></div>
+      <div class="key"><span class="swatch"><i style="border-color:var(--cs)"></i></span>
+        <span class="kt"><b>Chip-select (CS)</b> <span>— point-to-point, one per slave. The master’s only way to address a device.</span></span></div>
+      <div class="key"><span class="swatch"><i style="border-color:var(--irqA);border-top-style:dashed"></i></span>
+        <span class="kt"><b>Interrupt — AFE</b> <span>— edge-latched, highest priority (real-time samples).</span></span></div>
+      <div class="key"><span class="swatch"><i style="border-color:var(--irqB);border-top-style:dashed"></i></span>
+        <span class="kt"><b>Interrupt — AI</b> <span>— status/anomaly flag; level-sensitive.</span></span></div>
+      <div class="key"><span class="swatch"><i style="border-color:var(--flash)"></i></span>
+        <span class="kt"><b>Dedicated flash link</b> <span>— XIP boot/code SPI, <em>separate</em> from the peripheral bus.</span></span></div>
+      <div class="key"><span class="swatch"><i style="border-color:var(--accent)"></i></span>
+        <span class="kt"><b>PicoSoC</b> <span>— bus master &amp; interrupt controller.</span></span></div>
+    </div>
+  </div>
+
+  <div class="grid cols">
+    <div class="panel">
+      <h2>Operational flow</h2>
+      <ol class="flow">
+        <li><b>Boot.</b> PicoSoC selects the EEPROM, reads the ML coefficients, then selects the AI engine and downloads them.</li>
+        <li><b>Acquire.</b> The AFE raises its interrupt; PicoSoC selects it and reads the digitized sample — serviced ahead of everything else.</li>
+        <li><b>Analyze.</b> PicoSoC relays samples to the AI engine, which processes and flags anomalies via its status interrupt.</li>
+        <li><b>Report.</b> On an anomaly, PicoSoC selects the wireless transmitter and forwards the report + system status off-chip.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>Why it’s wired this way</h2>
+      <ul class="notes">
+        <li class="hz"><b>One bus, many slaves.</b> <span>SCK/MOSI/MISO are shared; tri-state SO keeps deselected devices off the MISO line.</span></li>
+        <li class="cs"><b>CS is the address.</b> <span>Exactly one CS is asserted at a time — so bus access is a <em>scheduling</em> problem the controller must arbitrate.</span></li>
+        <li class="irq"><b>Priority is out-of-band.</b> <span>The AFE’s real-time claim travels on an edge-latched IRQ, and the EEPROM’s <code>HOLD</code> pin can pause an in-flight transfer to service it.</span></li>
+        <li class="fl"><b>Boot flash is separate.</b> <span>Code executes in-place from a dedicated <code>flash_csb</code> SPI, so instruction fetch never contends with peripheral traffic.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>iAcoustic™ acoustic/vibration sensing platform · PicoSoC (RV32) verification project · block diagram deliverable.</footer>
+</div>

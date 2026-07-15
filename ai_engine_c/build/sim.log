@@ -1,0 +1,43 @@
+VCD info: dumpfile /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/build/tb_ai_engine_c.vcd opened for output.
+============== AI engine (C-backed) verification ==============
+T1  READ_ID
+      ^-- 1 checks
+T2  power-on status = READY only
+      ^-- 1 checks
+T3  config register read/write
+      ^-- 3 checks
+T4  RUN without coefficients -> ERR
+      ^-- 2 checks
+T5  LOAD_COEFF valid -> COEFF_LOADED
+      ^-- 2 checks
+T6  LOAD_COEFF bad checksum -> ERR
+      ^-- 2 checks
+T7  LOAD_COEFF bad length -> ERR
+      ^-- 1 checks
+T8  RUN with coefficients -> RUNNING
+      ^-- 2 checks
+T9  benign stream -> no anomaly
+      ^-- 2 checks
+T10 anomaly -> BUSY -> ANOMALY + IRQ, correct record
+      ^-- 8 checks
+T11 IRQ masked -> ANOM set but IRQ line low
+      ^-- 3 checks
+T12 SOFT_RESET clears flags
+      ^-- 1 checks
+T13 randomized soak
+      ^-- 376 checks
+T14 PUSH while not RUNNING is ignored
+      ^-- 2 checks
+T15 detection threshold is exact (>=)
+      ^-- 5 checks
+T16 re-latch after READ_RESULT clears the anomaly
+      ^-- 3 checks
+T17 READ_RESULT before any anomaly -> default record
+      ^-- 2 checks
+T18 detection is weight-dependent (reload changes result)
+      ^-- 4 checks
+--------------------------------------------------------------
+checks run : 420
+failures   : 0
+RESULT: ALL TESTS PASSED
+/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv:320: $finish called at 16951300000 (1ps)

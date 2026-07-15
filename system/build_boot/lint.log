@@ -1,0 +1,58 @@
+%Warning-WIDTHTRUNC: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/spi_master.v:61:41: Operator ASSIGNDLY expects 16 bits on the Assign RHS, but Assign RHS's SUB generates 32 bits.
+                                                                                                                         : ... note: In instance 'spi_master'
+   61 |                         bitcnt <= 0; dc <= DIV-1; state <= S_LOW;
+      |                                         ^~
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.020
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/spi_master.v:69:36: Operator ASSIGNDLY expects 16 bits on the Assign RHS, but Assign RHS's SUB generates 32 bits.
+                                                                                                                         : ... note: In instance 'spi_master'
+   69 |                 if (dc==0) begin dc<=DIV-1; state<=S_HIGH; end
+      |                                    ^~
+%Warning-WIDTHTRUNC: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/spi_master.v:77:47: Operator ASSIGNDLY expects 16 bits on the Assign RHS, but Assign RHS's SUB generates 32 bits.
+                                                                                                                         : ... note: In instance 'spi_master'
+   77 |                         bitcnt <= bitcnt+1; dc<=DIV-1; state<=S_LOW;
+      |                                               ^~
+%Warning-UNUSEDSIGNAL: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/spi_master.v:27:24: Bits of signal are not used: 'iomem_addr'[31:3,1:0]
+                                                                                                                           : ... note: In instance 'spi_master'
+   27 |     input  wire [31:0] iomem_addr,
+      |                        ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/spi_master.v:29:24: Bits of signal are not used: 'iomem_wdata'[31:8]
+                                                                                                                           : ... note: In instance 'spi_master'
+   29 |     input  wire [31:0] iomem_wdata,
+      |                        ^~~~~~~~~~~
+%Warning-WIDTHTRUNC: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/afe_stream.v:43:9: Logical operator IF expects 1 bit on the If, but If's VARREF 'fd' generates 32 bits.
+                                                                                                                        : ... note: In instance 'afe_stream'
+   43 |         if (fd) begin
+      |         ^~
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.020
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/afe_stream.v:77:25: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'cnt' generates 16 bits.
+                                                                                                                          : ... note: In instance 'afe_stream'
+   77 |                 if (cnt >= PERIOD) begin valid<=1; irq<=1; cnt<=0; end
+      |                         ^~
+%Warning-UNUSEDSIGNAL: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/afe_stream.v:29:24: Bits of signal are not used: 'iomem_addr'[31:3,1:0]
+                                                                                                                           : ... note: In instance 'afe_stream'
+   29 |     input  wire [31:0] iomem_addr,
+      |                        ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/afe_stream.v:31:24: Bits of signal are not used: 'iomem_wdata'[31:1]
+                                                                                                                           : ... note: In instance 'afe_stream'
+   31 |     input  wire [31:0] iomem_wdata,
+      |                        ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/afe_stream.v:39:23: Signal is not used: 'ai'
+                                                                                                                           : ... note: In instance 'afe_stream'
+   39 |     integer fd, code, ai, av, i;
+      |                       ^~
+%Warning-UNUSEDSIGNAL: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/afe_stream.v:39:27: Bits of signal are not used: 'av'[31:8]
+                                                                                                                           : ... note: In instance 'afe_stream'
+   39 |     integer fd, code, ai, av, i;
+      |                           ^~
+%Warning-UNUSEDSIGNAL: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/afe_stream.v:39:31: Signal is not driven, nor used: 'i'
+                                                                                                                           : ... note: In instance 'afe_stream'
+   39 |     integer fd, code, ai, av, i;
+      |                               ^
+%Warning-UNUSEDSIGNAL: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/bootrom.v:26:24: Bits of signal are not used: 'iomem_addr'[31:11,1:0]
+                                                                                                                        : ... note: In instance 'bootrom'
+   26 |     input  wire [31:0] iomem_addr,
+      |                        ^~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.020
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.

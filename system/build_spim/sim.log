@@ -1,0 +1,6 @@
+============== SPI master verification ==============
+----------------------------------------------------
+checks run : 7
+failures   : 0
+RESULT: ALL TESTS PASSED
+/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v:138: $finish called at 44605000 (1ps)
