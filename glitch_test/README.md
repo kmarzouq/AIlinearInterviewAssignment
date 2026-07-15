@@ -50,6 +50,26 @@ The anomaly is detected in **both** runs (`code=A1 sample=C8`). Without the glit
 the controller alarms (`VERDICT: FAULT`). With a single well-timed glitch it reports
 `VERDICT: SAFE` — the detected fault is silently bypassed.
 
+## Captured waveform
+The run script dumps a VCD (`build/glitch.vcd`, open in `gtkwave`) and renders the
+window around the short to `build/glitch.wave.txt`. Signals: `resetn`, the
+`glitch_pulse` strobe, `cpu_trap`, and `verdict_cell` — a probe mirroring the
+fault-verdict SRAM cell @`0x4000`.
+
+```text
+             pulse @103515ns   3.3ns/col   window 103455..103635ns
+resetn        ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+glitch_pulse  ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▔▔▔▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+cpu_trap      ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+verdict_cell  ╪000000FA─────────────╪0000005A────────────────────────
+```
+
+Reading it: `verdict_cell` holds `000000FA` (FAULT) through the trust window; on the
+`glitch_pulse` strobe the VDD/GND short collapses it to `0000005A` (SAFE) and it
+stays there — the firmware then re-reads `5A` and reports SAFE. `cpu_trap` never
+asserts: the part keeps running, it just lies. (In the control run there is no
+strobe and `verdict_cell` stays `000000FA`.)
+
 ## Root cause
 After `READ_RESULT` consumes the AI engine's latch, the fault verdict has **exactly
 one, volatile copy** (an SRAM cell). It is:

@@ -27,11 +27,20 @@ module tb_glitch;
     // whole system in RAM-preload mode (USE_BOOTROM defaults to 0)
     system_top #(.MEM_WORDS(MEM_WORDS)) dut (.clk(clk), .resetn(resetn));
 
+    // ---- waveform probes (make the internal fault visible in the VCD) ----
+    reg [31:0] verdict_cell = 32'hx;    // mirrors the fault-verdict SRAM cell @0x4000
+    reg        glitch_pulse = 1'b0;     // 1-cycle strobe when the VDD/GND short fires
+    reg        cpu_trap     = 1'b0;
+    always @(posedge clk) begin
+        verdict_cell <= dut.soc.memory.mem[VW];
+        cpu_trap     <= dut.soc.cpu.trap;
+    end
+
     reg GLITCH = 0, glitched = 0;
     integer i;
     initial begin
         if ($test$plusargs("glitch")) GLITCH = 1;
-        if ($test$plusargs("vcd")) begin $dumpfile("tb_glitch.vcd"); $dumpvars(0, tb_glitch); end
+        if ($test$plusargs("vcd")) begin $dumpfile("tb_glitch.vcd"); $dumpvars(1, tb_glitch); end
         for (i = 0; i < MEM_WORDS; i = i + 1) dut.soc.memory.mem[i] = 32'h0;
         $readmemh("firmware.hex", dut.soc.memory.mem);
         resetn = 0; repeat (10) @(posedge clk); resetn = 1;
@@ -46,6 +55,7 @@ module tb_glitch;
             glitched = 1;
             repeat (50) @(posedge clk);
             dut.soc.memory.mem[VW] = 32'h0000_005A;
+            glitch_pulse = 1'b1; @(posedge clk); glitch_pulse = 1'b0;   // 1-cycle strobe
             $display("\n[GLITCH @%0t] VDD/GND short -> fault-verdict SRAM cell 0xFA collapsed to 0x5A\n",
                      $time);
         end

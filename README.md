@@ -41,6 +41,8 @@ Block diagram: **[docs/system_spi_wiring.html](docs/system_spi_wiring.html)**
 | [system/](system/) | **Full system integration** — customized PicoSoC runs C firmware driving all peripherals |
 | [tools/](tools/) | `gen_afe_samples.py` — generates the AFE vibration/fault capture |
 | [glitch_test/](glitch_test/) | **voltage-glitch fault injection** — can a VDD/GND-short bypass an already-detected fault? (reproduces the bypass + mitigations) |
+| [emfi_test/](emfi_test/) | **EMFI fault injection** — fuzzes physically-adjacent register banks (predicted regfile layout); maps which cause bypass vs. crash + mitigations |
+| [iomem_test/](iomem_test/) | **iomem-register fault injection** — faults the memory-mapped peripheral registers (SPI master / AFE); maps which bypass the AI verdict + mitigations |
 | [docs/](docs/) | PicoSoC customization, DUALPORT/QREGS deep-dives, **verification architecture + plan**, block diagrams |
 | [afe_test.md](afe_test.md) | how the AFE works and is tested (incl. the synthetic data model) |
 | [picorv32/](picorv32/) | Upstream PicoRV32/PicoSoC (vendored, unmodified) |

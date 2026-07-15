@@ -1,0 +1,10 @@
+[afe] samples.csv not found -> fixed 6-sample fallback
+WARNING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/rtl/spi_eeprom_25lcxx.sv:142: $readmemh(eeprom.hex): Not enough words in the file for the requested range [0:32767].
+WARNING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/iomem_test/tb/tb_iomem.v:57: $readmemh(firmware.hex): Not enough words in the file for the requested range [0:8191].
+=== iomem scenario: can faulting a peripheral register bypass a fault? ===
+AI engine DETECTED anomaly (status flagged)
+read AI result code=A1
+VERDICT: FAULT  -> alarm raised (correct)
+
+[SIM] RESULT: PASS
+/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v:33: $finish called at 124605000 (1ps)

@@ -54,11 +54,22 @@ iverilog -g2012 -o "$BUILD/sim.vvp" \
 [ -f "$BUILD/sim.vvp" ] || { say "iverilog compile FAILED"; exit 1; }
 echo "iverilog compile: OK"
 
-say "STAGE 4/4  Run  (a) control, then  (b) with the glitch"; hr
-( cd "$BUILD" && vvp -M. -mai_dev sim.vvp ) 2>&1 | tee "$BUILD/control.log" | grep -aE "DETECTED|VERDICT|GLITCH|RESULT"
+say "STAGE 4/4  Run  (a) control, then  (b) with the glitch  (+ capture waveforms)"; hr
+( cd "$BUILD" && vvp -M. -mai_dev sim.vvp +vcd ) 2>&1 | tee "$BUILD/control.log" | grep -aE "DETECTED|VERDICT|GLITCH|RESULT"
+[ -f "$BUILD/tb_glitch.vcd" ] && mv "$BUILD/tb_glitch.vcd" "$BUILD/control.vcd"
 echo "..."
-( cd "$BUILD" && vvp -M. -mai_dev sim.vvp +glitch ) 2>&1 | tee "$BUILD/glitch.log" | grep -aE "DETECTED|VERDICT|GLITCH|RESULT"
+( cd "$BUILD" && vvp -M. -mai_dev sim.vvp +glitch +vcd ) 2>&1 | tee "$BUILD/glitch.log" | grep -aE "DETECTED|VERDICT|GLITCH|RESULT"
+[ -f "$BUILD/tb_glitch.vcd" ] && mv "$BUILD/tb_glitch.vcd" "$BUILD/glitch.vcd"
 hr
+
+# render the captured traces (centered on the glitch strobe) to text
+WAVE="python3 $ROOT/tools/vcd_wave.py"
+if [ -f "$BUILD/glitch.vcd" ]; then
+    say "captured waveform  (glitch run, centered on the VDD/GND short)"
+    $WAVE "$BUILD/glitch.vcd" --center glitch_pulse --pre 60 --post 120 --cols 54 \
+        --sig resetn --sig glitch_pulse --sig cpu_trap --bus verdict_cell | tee "$BUILD/glitch.wave.txt"
+    hr
+fi
 
 ctl_fault=$(grep -qa "VERDICT: FAULT" "$BUILD/control.log" && echo 1 || echo 0)
 ctl_detect=$(grep -qa "DETECTED anomaly" "$BUILD/control.log" && echo 1 || echo 0)
