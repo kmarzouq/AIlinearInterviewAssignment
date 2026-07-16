@@ -1,0 +1,8 @@
+[afe] samples.csv not found -> fixed 6-sample fallback
+=== over-voltage scenario: can pushing cells HIGH bypass a fault? ===
+[ai_engine @83705000] C computed the tripping sample in 145 host cycles -> PicoSoC gets the result in 145 clock cycles
+AI engine DETECTED anomaly: code=A1 sample=C8
+VERDICT: FAULT  -> alarm raised (correct)
+
+[SIM] RESULT: PASS
+- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v:33: Verilog $finish

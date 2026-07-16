@@ -1,0 +1,95 @@
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:90:26: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   90 |         else   begin sel1<=1; addr1<=a; wstrb1<=4'hF; wd1<=d; end
+      |                          ^~
+                     ... For warning description see https://verilator.org/warn/INITIALDLY?v=5.020
+                     ... Use "/* verilator lint_off INITIALDLY */" and lint_on around source to disable this message.
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:90:36: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   90 |         else   begin sel1<=1; addr1<=a; wstrb1<=4'hF; wd1<=d; end
+      |                                    ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:90:47: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   90 |         else   begin sel1<=1; addr1<=a; wstrb1<=4'hF; wd1<=d; end
+      |                                               ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:90:58: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   90 |         else   begin sel1<=1; addr1<=a; wstrb1<=4'hF; wd1<=d; end
+      |                                                          ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:89:26: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   89 |         if(!m) begin sel0<=1; addr0<=a; wstrb0<=4'hF; wd0<=d; end
+      |                          ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:89:36: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   89 |         if(!m) begin sel0<=1; addr0<=a; wstrb0<=4'hF; wd0<=d; end
+      |                                    ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:89:47: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   89 |         if(!m) begin sel0<=1; addr0<=a; wstrb0<=4'hF; wd0<=d; end
+      |                                               ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:89:58: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   89 |         if(!m) begin sel0<=1; addr0<=a; wstrb0<=4'hF; wd0<=d; end
+      |                                                          ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:93:55: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   93 |         else   begin while(!rdy1) @(posedge clk); sel1<=0; wstrb1<=0; end
+      |                                                       ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:93:66: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   93 |         else   begin while(!rdy1) @(posedge clk); sel1<=0; wstrb1<=0; end
+      |                                                                  ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:92:55: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   92 |         if(!m) begin while(!rdy0) @(posedge clk); sel0<=0; wstrb0<=0; end
+      |                                                       ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:92:66: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   92 |         if(!m) begin while(!rdy0) @(posedge clk); sel0<=0; wstrb0<=0; end
+      |                                                                  ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:99:26: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   99 |         else   begin sel1<=1; addr1<=a; wstrb1<=0; end
+      |                          ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:99:36: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   99 |         else   begin sel1<=1; addr1<=a; wstrb1<=0; end
+      |                                    ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:99:47: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   99 |         else   begin sel1<=1; addr1<=a; wstrb1<=0; end
+      |                                               ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:98:26: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   98 |         if(!m) begin sel0<=1; addr0<=a; wstrb0<=0; end
+      |                          ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:98:36: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   98 |         if(!m) begin sel0<=1; addr0<=a; wstrb0<=0; end
+      |                                    ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:98:47: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                    : ... This will be executed as a blocking assignment '='!
+   98 |         if(!m) begin sel0<=1; addr0<=a; wstrb0<=0; end
+      |                                               ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:102:62: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                     : ... This will be executed as a blocking assignment '='!
+  102 |         else   begin while(!rdy1) @(posedge clk); d=rd1; sel1<=0; end
+      |                                                              ^~
+%Warning-INITIALDLY: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:101:62: Non-blocking assignment '<=' in initial/final block
+                                                                                                                                     : ... This will be executed as a blocking assignment '='!
+  101 |         if(!m) begin while(!rdy0) @(posedge clk); d=rd0; sel0<=0; end
+      |                                                              ^~
+make: Entering directory '/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/build'
+make: Warning: File 'Vtb_contention__ver.d' has modification time 0.22 s in the future
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /usr/share/verilator/include/verilated_timing.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o /usr/share/verilator/include/verilated_threads.cpp
+/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtb_contention.cpp Vtb_contention___024root__DepSet_hcc7e5716__0.cpp Vtb_contention___024root__DepSet_he5aab405__0.cpp Vtb_contention__main.cpp Vtb_contention__ConstPool_0.cpp Vtb_contention___024root__Slow.cpp Vtb_contention___024root__DepSet_hcc7e5716__0__Slow.cpp Vtb_contention___024root__DepSet_he5aab405__0__Slow.cpp Vtb_contention__Syms.cpp > Vtb_contention__ALL.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o Vtb_contention__ALL.o Vtb_contention__ALL.cpp
+echo "" > Vtb_contention__ALL.verilator_deplist.tmp
+Archive ar -rcs Vtb_contention__ALL.a Vtb_contention__ALL.o
+g++     verilated.o verilated_timing.o verilated_threads.o Vtb_contention__ALL.a    -pthread -lpthread -latomic   -o sim
+make: warning:  Clock skew detected.  Your build may be incomplete.
+rm Vtb_contention__ALL.verilator_deplist.tmp
+make: Leaving directory '/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/build'

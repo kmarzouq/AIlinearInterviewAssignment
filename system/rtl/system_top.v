@@ -89,7 +89,8 @@ module system_top #(
         .clk(clk), .resetn(resetn),
         .sel(sel_spi), .iomem_addr(iomem_addr), .iomem_wstrb(iomem_wstrb),
         .iomem_wdata(iomem_wdata), .ready(rdy_spi), .rdata(rd_spi),
-        .sck(sck), .mosi(mosi), .csb(csb), .miso(miso)
+        .sck(sck), .mosi(mosi), .csb(csb), .miso(miso),
+        .bus_req(), .bus_gnt(1'b1)          // single master: always granted
     );
 
     afe_stream afe (

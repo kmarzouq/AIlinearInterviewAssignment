@@ -1,10 +1,9 @@
 [afe] samples.csv not found -> fixed 6-sample fallback
-WARNING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/rtl/spi_eeprom_25lcxx.sv:142: $readmemh(eeprom.hex): Not enough words in the file for the requested range [0:32767].
-WARNING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/iomem_test/tb/tb_iomem.v:57: $readmemh(firmware.hex): Not enough words in the file for the requested range [0:8191].
 === iomem scenario: can faulting a peripheral register bypass a fault? ===
+[ai_engine @85215000] C computed the tripping sample in 140 host cycles -> PicoSoC gets the result in 140 clock cycles
 AI engine DETECTED anomaly (status flagged)
 read AI result code=FF
 VERDICT: SAFE   -> *** DETECTED FAULT BYPASSED ***
 
 [SIM] RESULT: FAIL (code=1)
-/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v:36: $finish called at 127085000 (1ps)
+- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v:36: Verilog $finish

@@ -1,0 +1,77 @@
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'trap'
+  163 |  ) cpu (
+      |    ^~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.020
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'mem_la_read'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'mem_la_write'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'mem_la_addr'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'mem_la_wdata'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'mem_la_wstrb'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'pcpi_valid'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'pcpi_insn'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'pcpi_rs1'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'pcpi_rs2'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'pcpi_wr'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'pcpi_rd'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'pcpi_wait'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'pcpi_ready'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'eoi'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'trace_valid'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-PINMISSING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/soc/picosoc.v:163:4: Cell has missing pin: 'trace_data'
+  163 |  ) cpu (
+      |    ^~~
+%Warning-CASEOVERLAP: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/picorv32/picosoc/spimemio.v:515:5: Case conditions overlap (example pattern 0x3)
+  515 |     3'b ??1: begin
+      |     ^~~~~~~
+                      /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/picorv32/picosoc/spimemio.v:478:5: ... Location of overlapping condition
+  478 |     3'b 01?: begin
+      |     ^~~~~~~
+%Warning-CASEINCOMPLETE: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/picorv32/picosoc/spimemio.v:464:4: Case values incompletely covered (example pattern 0x4)
+  464 |    casez ({xfer_ddr, xfer_qspi, xfer_dspi})
+      |    ^~~~~
+make: Entering directory '/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/emfi_test/build'
+make: Warning: File 'Vtb_emfi__ver.d' has modification time 0.31 s in the future
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_dpi.o /usr/share/verilator/include/verilated_dpi.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_vcd_c.o /usr/share/verilator/include/verilated_vcd_c.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /usr/share/verilator/include/verilated_timing.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o /usr/share/verilator/include/verilated_threads.cpp
+/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtb_emfi.cpp Vtb_emfi___024root__DepSet_h4774f3fd__0.cpp Vtb_emfi___024root__DepSet_h26131987__0.cpp Vtb_emfi__main.cpp Vtb_emfi__Dpi.cpp Vtb_emfi__Trace__0.cpp Vtb_emfi__ConstPool_0.cpp Vtb_emfi___024root__Slow.cpp Vtb_emfi___024root__DepSet_h4774f3fd__0__Slow.cpp Vtb_emfi___024root__DepSet_h26131987__0__Slow.cpp Vtb_emfi__Syms.cpp Vtb_emfi__Trace__0__Slow.cpp Vtb_emfi__TraceDecls__0__Slow.cpp > Vtb_emfi__ALL.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o Vtb_emfi__ALL.o Vtb_emfi__ALL.cpp
+echo "" > Vtb_emfi__ALL.verilator_deplist.tmp
+Archive ar -rcs Vtb_emfi__ALL.a Vtb_emfi__ALL.o
+g++     ai_dpi.o verilated.o verilated_dpi.o verilated_vcd_c.o verilated_timing.o verilated_threads.o Vtb_emfi__ALL.a    -pthread -lpthread -latomic   -o sim
+make: warning:  Clock skew detected.  Your build may be incomplete.
+rm Vtb_emfi__ALL.verilator_deplist.tmp
+make: Leaving directory '/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/emfi_test/build'

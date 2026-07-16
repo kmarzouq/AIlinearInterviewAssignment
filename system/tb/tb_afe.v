@@ -76,6 +76,7 @@ module tb_afe;
     initial begin
         void'($value$plusargs("test=%s", TESTFILT));
         if (TESTFILT!="") $display(">> targeting test: %s", TESTFILT);
+        if ($test$plusargs("vcd")) begin $dumpfile("tb_afe.vcd"); $dumpvars(0, tb_afe); end
         expect_seq[0]=8'h10; expect_seq[1]=8'h20; expect_seq[2]=8'h30;
         expect_seq[3]=8'h40; expect_seq[4]=8'h50; expect_seq[5]=8'hC0;
 

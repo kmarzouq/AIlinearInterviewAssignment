@@ -22,10 +22,8 @@
 #  we compare it against what the AI engine actually reported.
 #
 #    Stage 1  gcc          : app (boot + weighted-AI) + boot stub + golden
-#    Stage 2  iverilog-vpi  : compile the AI-engine C brain -> ai_dev.vpi
-#    Stage 3  Verilator     : lint the added SV peripherals
-#    Stage 4  iverilog      : system (pure-SV EEPROM/boot ROM/AFE + C AI engine)
-#    Stage 5  vvp + golden   : run, then cross-check actual vs golden
+#    Stage 2  Verilator    : compile system (DPI-C AI brain, --binary --timing)
+#    Stage 3  run + golden : execute, then cross-check actual vs golden
 #
 #  ARCH env var: rv32ic (default) or rv32e.
 # ============================================================================
@@ -92,37 +90,23 @@ PY
 echo "boot ROM: $(wc -l < "$BUILD/bootrom.hex") words"
 
 # ---------------------------------------------------------------------------
-say "STAGE 2/5  iverilog-vpi : compile AI-engine C brain"; hr
-( cd "$BUILD" && iverilog-vpi "$AIC/c/ai_dev.c" ) 2>&1 | tee "$BUILD/vpi.log"
-[ -f "$BUILD/ai_dev.vpi" ] || { say "VPI FAILED"; exit 1; }
-echo "ai_dev.vpi: OK"
-
-# ---------------------------------------------------------------------------
-say "STAGE 3/5  Verilator lint (added synthesizable peripherals)"; hr
-for m in spi_master afe_stream bootrom; do
-    verilator --lint-only -Wall -Wno-fatal -Wno-DECLFILENAME \
-        "$HERE/rtl/$m.v" --top-module "$m" 2>&1 | tee -a "$BUILD/lint.log"
-done
-echo "Verilator lint: OK"
-
-# ---------------------------------------------------------------------------
-say "STAGE 4/5  iverilog compile (pure-SV EEPROM/bootROM/AFE + C AI engine)"; hr
-iverilog -g2012 -o "$BUILD/sim.vvp" \
-    -D PICORV32_REGS=picosoc_regs36 "$HERE/rtl/picosoc_regs36.v" \
-    "$HERE/tb/tb_system.v" \
+say "STAGE 2/3  Verilator build (system + DPI-C AI brain ai_dpi.c)"; hr
+source "$ROOT/tools/vlib.sh"
+vbuild "$BUILD" tb_system \
+    "$HERE/rtl/picosoc_regs36.v" "$HERE/tb/tb_system.v" \
     "$HERE/rtl/system_top.v" "$HERE/rtl/spi_master.v" \
     "$HERE/rtl/afe_stream.v" "$HERE/rtl/sim_ctrl.v" "$HERE/rtl/bootrom.v" \
     "$ROOT/soc/picosoc.v" "$ROOT/picorv32/picorv32.v" \
     "$ROOT/picorv32/picosoc/simpleuart.v" "$ROOT/picorv32/picosoc/spimemio.v" \
     "$ROOT/eeprom_model/rtl/spi_eeprom_25lcxx.sv" \
     "$AIC/rtl/ai_engine_spi.sv" \
-    "$ROOT/wireless_tx/rtl/wireless_tx_spi.sv" 2>&1 | tee "$BUILD/iverilog.log"
-[ -f "$BUILD/sim.vvp" ] || { say "iverilog compile FAILED"; exit 1; }
-echo "iverilog compile: OK"
+    "$ROOT/wireless_tx/rtl/wireless_tx_spi.sv" "$AIC/c/ai_dpi.c" \
+    || { say "verilator build FAILED"; tail -8 "$BUILD/verilator.log"; exit 1; }
+echo "verilator build: OK"
 
 # ---------------------------------------------------------------------------
-say "STAGE 5/5  Run + golden cross-check"; hr
-( cd "$BUILD" && vvp -M. -mai_dev sim.vvp "$@" ) 2>&1 | tee "$BUILD/sim.log"
+say "STAGE 3/3  Run + golden cross-check"; hr
+( cd "$BUILD" && ./sim "$@" ) 2>&1 | tee "$BUILD/sim.log"
 GOLD="$("$BUILD/ai_golden" "$BUILD/samples.csv" "$BUILD/weights.hex" "$THRESH")"
 echo "$GOLD"
 hr

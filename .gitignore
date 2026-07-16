@@ -1,1 +1,5 @@
 CLAUDE.md
+email_to_Application_Engineers.docx
+
+# Ignore waveform dump files
+*.vcd

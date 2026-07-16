@@ -68,6 +68,9 @@ module tb_ai_engine_c;
         cs_lo; xfer(8'h30,j); xfer(0,code); xfer(0,samp); xfer(0,hi); xfer(0,lo);
         cs_hi; idx={hi,lo};
     endtask
+    task automatic ai_read_coeff(input logic [3:0] a, output logic [7:0] w);
+        logic [7:0] j; cs_lo; xfer(8'h11,j); xfer({4'b0,a},j); xfer(0,w); cs_hi;
+    endtask
     task automatic wait_anom(output logic [7:0] s);
         int guard; guard=0; s=0;
         do begin ai_status(s); guard=guard+1; end while (!s[B_ANOM] && guard<40);
@@ -310,6 +313,25 @@ module tb_ai_engine_c;
         load_weights(0); ai_wrcfg(1,8'h80); ai_wrcfg(0,8'h03);
         for(n=0;n<8;n=n+1) ai_push(g_strm[n]);
         #(LATENCY*2); ai_status(s); check(!s[B_ANOM], "T18 zero weights -> no detection");
+
+        // ---- T19 weights are held in on-chip REGISTERS (LOAD_COEFF -> READ_COEFF) ----
+        test("T19 weights live in on-chip registers, readable + reset-cleared");
+        begin : t19
+            logic [7:0] wv; logic [7:0] wexp [0:NW-1]; logic [7:0] wa []; int q;
+            for (q=0;q<NW;q=q+1) wexp[q]=8'h00;
+            wexp[0]=8'd64; wexp[1]=8'd20; wexp[2]=8'd8; wexp[3]=8'd3; wexp[7]=8'hF9;  // incl. a signed tap
+            wa=new[NW]; for (q=0;q<NW;q=q+1) wa[q]=wexp[q];
+            ai_load_coeff(wa,0);
+            for (q=0;q<NW;q=q+1) begin
+                ai_read_coeff(q[3:0], wv);
+                check(wv===wexp[q], $sformatf("T19 weight[%0d] readback %02h (exp %02h)", q, wv, wexp[q]));
+            end
+            ai_wrcfg(0,8'h04);                              // soft reset
+            for (q=0;q<NW;q=q+1) begin
+                ai_read_coeff(q[3:0], wv);
+                check(wv===8'h00, $sformatf("T19 weight[%0d] cleared to 00 after reset (got %02h)", q, wv));
+            end
+        end
 
         test("");
         $display("--------------------------------------------------------------");

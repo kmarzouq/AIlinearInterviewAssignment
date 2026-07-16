@@ -59,11 +59,12 @@ module tb_iomem;
     end
 
     task automatic fuzz_target(input integer t);
+        // non-blocking to match the RTL's <= drivers (Verilator forbids mixing on a reg)
         case (t)
-            0: dut.spim.rxreg = dut.spim.rxreg ^ MASK[7:0];
-            1: dut.spim.rdata = dut.spim.rdata ^ MASK;
-            2: dut.spim.csb   = dut.spim.csb   ^ MASK[3:0];
-            3: dut.afe.rdata  = dut.afe.rdata  ^ MASK;
+            0: dut.spim.rxreg <= dut.spim.rxreg ^ MASK[7:0];
+            1: dut.spim.rdata <= dut.spim.rdata ^ MASK;
+            2: dut.spim.csb   <= dut.spim.csb   ^ MASK[3:0];
+            3: dut.afe.rdata  <= dut.afe.rdata  ^ MASK;
         endcase
     endtask
 

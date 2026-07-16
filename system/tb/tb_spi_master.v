@@ -31,7 +31,8 @@ module tb_spi_master;
         .clk(clk), .resetn(resetn), .sel(sel), .iomem_addr(iomem_addr),
         .iomem_wstrb(iomem_wstrb), .iomem_wdata(iomem_wdata),
         .ready(ready), .rdata(rdata),
-        .sck(sck), .mosi(mosi), .csb(csb), .miso(miso));
+        .sck(sck), .mosi(mosi), .csb(csb), .miso(miso),
+        .bus_req(), .bus_gnt(1'b1));
 
     // real slaves on the shared bus
     spi_eeprom_25lcxx #(.TWC(20000.0), .TIMING_CHECKS(1'b0)) eep (
@@ -83,6 +84,7 @@ module tb_spi_master;
     initial begin
         void'($value$plusargs("test=%s", TESTFILT));
         if (TESTFILT!="") $display(">> targeting test: %s", TESTFILT);
+        if ($test$plusargs("vcd")) begin $dumpfile("tb_spi_master.vcd"); $dumpvars(0, tb_spi_master); end
         resetn = 0; repeat (10) @(posedge clk); resetn = 1;
         repeat (2) @(posedge clk);
         $display("============== SPI master verification ==============");

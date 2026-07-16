@@ -1,4 +1,4 @@
-VCD info: dumpfile /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/build/tb_spi_eeprom.vcd opened for output.
+-Info: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv:196: $dumpvar ignored, as Verilated without --trace
 ================ EEPROM verification ================
 T1  power-on status register
       ^-- 1 checks
@@ -23,7 +23,7 @@ T10 block protection via WRSR (BP1:BP0)
 T11 HOLD pauses a read then resumes correctly
       ^-- 2 checks
 T12 randomized soak (writes + reads, scoreboarded)
-      ^-- 266 checks
+      ^-- 263 checks
 T13 WPEN + WP status-register protection
       ^-- 4 checks
 T14 all BP combinations protect the right boundary
@@ -36,17 +36,17 @@ T17 no AC-timing violations on legal traffic
       ^-- 1 checks
 T18 deliberate tHI/tLO violation is flagged (NEGATIVE test)
     >>> the EEPROM TIMING messages below are INTENTIONAL <<<
-[4488804000] EEPROM TIMING: tHI violation (2.0 < 50.0 ns)
-[4488806000] EEPROM TIMING: tLO violation (2.0 < 50.0 ns)
-[4488808000] EEPROM TIMING: tHI violation (2.0 < 50.0 ns)
-[4488810000] EEPROM TIMING: tLO violation (2.0 < 50.0 ns)
-[4488812000] EEPROM TIMING: tHI violation (2.0 < 50.0 ns)
+[4479204000] EEPROM TIMING: tHI violation (2.0 < 50.0 ns)
+[4479206000] EEPROM TIMING: tLO violation (2.0 < 50.0 ns)
+[4479208000] EEPROM TIMING: tHI violation (2.0 < 50.0 ns)
+[4479210000] EEPROM TIMING: tLO violation (2.0 < 50.0 ns)
+[4479212000] EEPROM TIMING: tHI violation (2.0 < 50.0 ns)
     T14 OK: checker flagged 5 intentional violation(s)
       ^-- 1 checks
 =====================================================
 18 scenarios (T1-T18), each running many assertions:
-checks run : 501
+checks run : 498
 failures   : 0
 RESULT: ALL TESTS PASSED
 =====================================================
-/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv:422: $finish called at 4489312000 (1ps)
+- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv:422: Verilog $finish

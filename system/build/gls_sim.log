@@ -1,0 +1,2 @@
+[afe] loaded 64 samples from samples.csv
+ERROR: pnr/tb_gls.v:21: $readmemh: Unable to open firmware.hex for reading.

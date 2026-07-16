@@ -1,0 +1,3 @@
+Vtb_spi_eeprom___024root__DepSet_h645ffd88__1.o: \
+ Vtb_spi_eeprom___024root__DepSet_h645ffd88__1.cpp Vtb_spi_eeprom__pch.h \
+ Vtb_spi_eeprom__Syms.h Vtb_spi_eeprom___024root.h

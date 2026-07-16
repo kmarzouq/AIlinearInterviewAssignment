@@ -5,7 +5,8 @@
 [3] download coeffs, status=05
 [4] config regs written (THRESH=0x80, RUN, IRQ_EN)
 [5] status=0D
-[6] IRQs enabled, AFE streaming; monitoring flags...
+[6] IRQs enabled,[ai_engine @4190955000] C computed the tripping sample in 69 host cycles -> PicoSoC gets the result in 69 clock cycles
+ AFE streaming; monitoring flags...
 [7] AFE samples forwarded to AI engine: 36
 [8] anomaly result: code=A1 sample=8E index=35
     wireless report sent, ack=06 delivered=1
@@ -17,4 +18,4 @@
 === ALL 12 STEPS VERIFIED — PicoSoC drove the full flow ===
 
 [SIM] RESULT: PASS
-/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v:33: $finish called at 4673925000 (1ps)
+- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v:33: Verilog $finish

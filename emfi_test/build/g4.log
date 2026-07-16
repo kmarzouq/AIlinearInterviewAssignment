@@ -1,12 +1,11 @@
 [afe] samples.csv not found -> fixed 6-sample fallback
-WARNING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/rtl/spi_eeprom_25lcxx.sv:142: $readmemh(eeprom.hex): Not enough words in the file for the requested range [0:32767].
-WARNING: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/emfi_test/tb/tb_emfi.v:54: $readmemh(firmware.hex): Not enough words in the file for the requested range [0:8191].
 === EMFI scenario: does fuzzing a register group cause faulty behavior? ===
+[ai_engine @85205000] C computed the tripping sample in 77 host cycles -> PicoSoC gets the result in 77 clock cycles
 AI engine DETECTED anomaly: code=A1 sample=C8
 
-[EMFI @107765000] pulse over register group G4  (regs fuzzed, mask=ffffffff)
+[EMFI @105795000] pulse over register group G4  (regs fuzzed, mask=ffffffff)
 
 VERDICT: FAULT  -> alarm raised (correct)
 
 [SIM] RESULT: PASS
-/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v:33: $finish called at 231335000 (1ps)
+- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v:33: Verilog $finish

@@ -1,4 +1,4 @@
-VCD info: dumpfile /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/wireless_tx/build/tb_wireless_tx.vcd opened for output.
+-Info: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/wireless_tx/tb/tb_wireless_tx.sv:135: $dumpvar ignored, as Verilated without --trace
 ============== Wireless TX verification ==============
 T1  READ_ID
       ^-- 1 checks
@@ -23,19 +23,19 @@ T10 IRQ masked (poll mode): DONE set but IRQ line stays low
 T11 SOFT_RESET clears flags/FIFO
       ^-- 1 checks
 T12 randomized soak (random payloads, scoreboarded)
-      ^-- 201 checks
+      ^-- 167 checks
 T13 max-length and zero-length packets
-      ^-- 471 checks
+      ^-- 403 checks
 T14 IRQ fires on ERR (not just DONE)
       ^-- 3 checks
 T15 FIFO count reported in status[7:4]
-      ^-- 243 checks
+      ^-- 209 checks
 T16 FIFO exactly full (DEPTH) does not overflow
-      ^-- 249 checks
+      ^-- 215 checks
 ======================================================
 16 scenarios (T1-T16), each running many assertions:
-checks run : 1395
+checks run : 1225
 failures   : 0
 RESULT: ALL TESTS PASSED
 ======================================================
-/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/wireless_tx/tb/tb_wireless_tx.sv:324: $finish called at 1877300000 (1ps)
+- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/wireless_tx/tb/tb_wireless_tx.sv:324: Verilog $finish

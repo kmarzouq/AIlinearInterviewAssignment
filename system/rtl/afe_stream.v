@@ -37,17 +37,19 @@ module afe_stream #(
     integer    nsamp;
 
     integer fd, code, ai, av, i;
-    reg [8*256:1] line;
+    string  line;                 // SV string (portable $fgets/$sscanf across Verilator + iverilog)
     initial begin
         fd = $fopen("samples.csv", "r");
         if (fd) begin
             nsamp = 0;
-            while (!$feof(fd)) begin
+            // drive the loop off $fgets's return (0 at EOF) rather than $feof, so it
+            // behaves identically under Verilator and iverilog.
+            code = $fgets(line, fd);
+            while (code != 0) begin
+                if ($sscanf(line, "%d,%d", ai, av) == 2 && nsamp < MAXSAMP) begin
+                    samples[nsamp] = av[7:0]; nsamp = nsamp + 1;
+                end
                 code = $fgets(line, fd);
-                if (code != 0)
-                    if ($sscanf(line, "%d,%d", ai, av) == 2 && nsamp < MAXSAMP) begin
-                        samples[nsamp] = av[7:0]; nsamp = nsamp + 1;
-                    end
             end
             $fclose(fd);
             $display("[afe] loaded %0d samples from samples.csv", nsamp);
