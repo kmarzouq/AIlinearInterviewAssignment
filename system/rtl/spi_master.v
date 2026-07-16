@@ -115,5 +115,15 @@ module spi_master #(
             endcase
         end
     end
+
+    // ===================== FUNCTIONAL / STATE-MACHINE COVERAGE =====================
+    // Every FSM state, plus the states that only exist under bus contention.
+    cover property (@(posedge clk) state == S_IDLE);
+    cover property (@(posedge clk) state == S_LOW);
+    cover property (@(posedge clk) state == S_HIGH);
+    cover property (@(posedge clk) state == S_DONE);
+    cover property (@(posedge clk) hold);                         // this master owns the bus
+    cover property (@(posedge clk) bus_req && !bus_gnt);          // STALLED waiting for the bus
+    cover property (@(posedge clk) csb != 4'hF);                  // some slave selected
 endmodule
 `default_nettype wire

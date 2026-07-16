@@ -92,5 +92,10 @@ module afe_stream #(
             end
         end
     end
+
+    // ===================== FUNCTIONAL / STATE-MACHINE COVERAGE =====================
+    cover property (@(posedge clk) enabled);                      // T2  streaming
+    cover property (@(posedge clk) irq);                          // T2  sample ready (priority)
+    cover property (@(posedge clk) enabled && (idx == nsamp));    // T4  stream exhausted
 endmodule
 `default_nettype wire

@@ -1,3 +1,0 @@
-Vtb_spi_eeprom___024root__DepSet_hc49f7e92__2.o: \
- Vtb_spi_eeprom___024root__DepSet_hc49f7e92__2.cpp Vtb_spi_eeprom__pch.h \
- Vtb_spi_eeprom___024root.h

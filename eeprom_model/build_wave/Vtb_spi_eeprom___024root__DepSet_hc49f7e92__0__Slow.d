@@ -1,3 +1,0 @@
-Vtb_spi_eeprom___024root__DepSet_hc49f7e92__0__Slow.o: \
- Vtb_spi_eeprom___024root__DepSet_hc49f7e92__0__Slow.cpp \
- Vtb_spi_eeprom__pch.h Vtb_spi_eeprom___024root.h

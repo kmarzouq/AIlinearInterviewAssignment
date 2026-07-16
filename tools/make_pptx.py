@@ -518,11 +518,13 @@ table(s, [["Technique", "Implementation", "What it caught / proves"],
           ["Traffic simulation", "AFE streams a realistic bearing-fault capture; worst-case + 200-iteration stress", "Stable under load"],
           ["Functional coverage", "Directed × every instruction/corner, broadened by 170 randomized iterations", "See coverage slide"],
           ["State-machine coverage", "Every state + every error edge driven", "See FSM slide"],
-          ["Code coverage", "NOT yet automated — verilator --coverage is the next step", "Honest gap"]],
+          ["Code coverage", "verilator --coverage across all 7 runs; tools/run_code_coverage.sh merges + reports (DUT only)", "MEASURED: 68.4% line, 53.1% toggle"]],
       y=Inches(1.45), fs=10.5, widths=[2.6,6.2,4.2])
-callout(s, "I would rather show you **one honest gap** (code coverage) than claim a number I did not measure.", color=RED)
-notes(prs.slides[-1], "Do not skip the last row. Being straight about the one thing I did not do buys credibility "
-      "for the nine I did. Code coverage is a wiring job (verilator --coverage) - I would do it first if I had another week.")
+callout(s, "All ten are implemented — and the three coverage types are **measured, not asserted**: "
+           "`bash tools/run_code_coverage.sh` reproduces every number on this deck.")
+notes(prs.slides[-1], "Every technique is implemented. Code coverage needed real work: Verilator's --binary main "
+      "never writes coverage.dat, and writing it from a static destructor DEADLOCKS because main's context is already "
+      "gone - so I supply my own main (tools/cov_main.cpp) that writes it while the context is alive. No testbench changes.")
 
 # ---- waveform evidence slides
 def wave(title, kicker, svg, caption, note, cal=None):
@@ -600,25 +602,26 @@ notes(prs.slides[-1], "Numbers are live - re-run them in front of the team if as
       "engineering finding: it means ENABLE_REGS_16_31=0 is on the table for a smaller core, and I proved it rather "
       "than assumed it.")
 
-s = prs.slides.add_slide(BLANK); head(s, "Coverage discussion — and the honest gap", "verification coverage")
+s = prs.slides.add_slide(BLANK); head(s, "Coverage — measured, not asserted", "verification coverage")
+table(s, [["Type", "Mechanism", "Result"],
+          ["Code — line", "verilator --coverage, merged across all 7 instrumented runs, DUT only", "68.4%  (418/611)"],
+          ["Code — toggle", "same database", "53.1%  (4102/7729)"],
+          ["Functional + state-machine", "50 SVA cover points in the RTL (--coverage-user): every FSM state, every error edge, all BP combos, FIFO empty/exactly-full, IRQ masked, real bus contention", "50/50 = 100% hit"],
+          ["Timing", "Twc / T_AIR / AI latency timestamped in the bench; wait-states via RDCYCLE", "measured, + negative tests"]],
+      y=Inches(1.5), fs=11.5, widths=[2.6,7.4,2.4])
 bullets(s, [
-    "**Functional coverage.** Every instruction/command and every documented corner is hit by a directed test, then broadened by **170 constrained-random iterations** scored against independent goldens. Corners include: page wrap+overwrite, BP boundary off-by-one, exactly-full FIFO, threshold `>=` exactness, re-latch after read, zero weights.",
-    "**Timing coverage.** `Twc`, `T_AIR` and the AI result latency are **measured** in the bench, not assumed. AC-timing checkers are proven live (T17) and proven able to fire (T18). Wait-states measured with `RDCYCLE`.",
-    "**State-machine coverage.** Every state and every **error edge** driven (Twc-ignore, RUN→ERR, FIFO→ERR, wait-grant).",
-    "**Code coverage — NOT automated yet.** `verilator --coverage` is wired-in work, not research; it is the first thing I would add. I will not quote a number I did not measure.",
-    "",
-    "**What “coverage” cannot tell you:** all of this measures *my* model of the spec. The residual risk is a **spec misunderstanding**, which is why the pre-qualification questions matter more than another 500 checks.",
-], size=14)
-callout(s, "**Bugs this methodology actually caught — the real ROI:**", y=Inches(5.95), color=RED)
-bullets(s, [
-    "① stock 32-entry regfile **aliases q0–q3 onto x0–x3** with QREGS on · ② linker relaxation broke the ISR (`-mno-relax`) · "
-    "③ AFE held-level IRQ **double-latched** samples · ④ reset-time **X** latched as a spurious IRQ · "
-    "⑤ reading the AI result **clears** the latch → the verdict walked to the last impact · ⑥ the ISR's own SPI use "
-    "**pre-empted** main-code SPI (shared-bus re-entrancy)",
-], y=Inches(6.55), size=11.5)
-notes(prs.slides[-1], "The six bugs are the strongest evidence the methodology works - every one was found by running "
-      "it, and several are exactly the class of bug that escapes to silicon. Bug 1 is a design-time trap in the "
-      "upstream project; bug 6 is a genuine concurrency hazard in my own firmware.")
+    "**Reading the code numbers honestly:** `spimemio.v` (50%) and `simpleuart.v` (56%) are the **stock flash-XIP and UART blocks this design does not use** — instantiated but deliberately unexercised, and they drag the total down. Everything this project *adds* — `spi_master`, `spi_arbiter`, `bootrom`, `system_top`, `picosoc_regs36` — is at **100% line**. `picorv32.v` itself reaches **77.8%**. Toggle is structurally lower because 32-bit buses and a 32 KB array never see most bit patterns.",
+    "**Reaching 100% meant fixing two bugs of my own.** ① `WREN`/`WRDI`/`HOLD` were sampled on `posedge sck` — but WREN/WRDI execute on the **CS rising edge** and `HOLD` **stops the clock by definition**, so no SCK edge could ever observe them: the behaviour was passing all along (T2/T3/T11), the *coverpoints* were unobservable — the same trap as a checker that can never fire. ② my merge globbed its own previous `merged.dat` back in, so points from **edited-away source lines survived forever** and depressed the score.",
+    "**Remaining gap:** coverage is collected but **not gated in CI** — a regression could lower it silently. Enforcing a floor is the next step.",
+], y=Inches(3.9), size=13)
+callout(s, "**Bugs this methodology caught — the real ROI:** ① stock 32-entry regfile **aliases q0–q3 onto x0–x3** with QREGS on · "
+           "② linker relaxation broke the ISR (`-mno-relax`) · ③ AFE held-level IRQ **double-latched** samples · ④ reset-time **X** "
+           "latched as a spurious IRQ · ⑤ reading the AI result **clears** the latch → verdict walked to the last impact · "
+           "⑥ the ISR's own SPI use **pre-empted** main-code SPI", y=Inches(6.3), color=RED)
+notes(prs.slides[-1], "Lead with: all three coverage types are measured and reproducible with one command. Then be "
+      "honest about what the numbers mean - the low files are stock blocks we deliberately do not use. The unobservable-"
+      "coverpoint story is the strongest credibility moment in the deck: I found a bug in my own coverage, and it is the "
+      "same class of mistake as a checker that never fires.")
 
 s = prs.slides.add_slide(BLANK); head(s, "Traceability — every scenario you listed", "verification coverage")
 table(s, [["Scenario", "✔", "Where", "Scenario", "✔", "Where"],

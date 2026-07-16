@@ -241,4 +241,15 @@ module ai_engine_spi #(
         f_anom = 1'b1;
         if (ctrl_irq_en) irq = 1'b1;
     end
+
+    // ===================== FUNCTIONAL / STATE-MACHINE COVERAGE =====================
+    cover property (@(posedge sck) f_ready);                      // T2  idle/ready
+    cover property (@(posedge sck) f_coeff);                      // T5  coefficients loaded
+    cover property (@(posedge sck) f_run);                        // T8  RUNNING
+    cover property (@(posedge sck) f_busy);                       // T10 computing
+    cover property (@(posedge sck) f_anom);                       // T10 anomaly latched
+    cover property (@(posedge sck) f_err);                        // T4/T6/T7 error states
+    cover property (@(posedge sck) f_run && f_anom);              // anomaly while running
+    cover property (@(posedge sck) irq);                          // T10 IRQ asserted
+    cover property (@(posedge sck) f_anom && !irq);               // T11 masked IRQ
 endmodule

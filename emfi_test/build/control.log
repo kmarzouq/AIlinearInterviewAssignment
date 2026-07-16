@@ -1,8 +1,0 @@
-[afe] samples.csv not found -> fixed 6-sample fallback
-=== EMFI scenario: does fuzzing a register group cause faulty behavior? ===
-[ai_engine @85205000] C computed the tripping sample in 162 host cycles -> PicoSoC gets the result in 162 clock cycles
-AI engine DETECTED anomaly: code=A1 sample=C8
-VERDICT: FAULT  -> alarm raised (correct)
-
-[SIM] RESULT: PASS
-- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v:33: Verilog $finish

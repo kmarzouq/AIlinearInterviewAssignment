@@ -1,1 +1,0 @@
-/opt/riscv/gcc14-no-zcmp/lib/gcc/riscv32-unknown-elf/14.2.1/../../../../riscv32-unknown-elf/bin/ld: warning: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/build/firmware.elf has a LOAD segment with RWX permissions

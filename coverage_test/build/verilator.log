@@ -1,3 +1,0 @@
-make: Entering directory '/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/coverage_test/build'
-g++     ai_dpi.o verilated.o verilated_dpi.o verilated_timing.o verilated_threads.o Vtb_cov__ALL.a    -pthread -lpthread -latomic   -o sim
-make: Leaving directory '/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/coverage_test/build'

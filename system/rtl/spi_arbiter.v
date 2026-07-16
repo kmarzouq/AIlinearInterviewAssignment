@@ -71,5 +71,13 @@ module spi_arbiter (
     assign bus_csb  = lock[0] ? m0_csb  : lock[1] ? m1_csb  : 4'hF;
     assign m0_miso  = bus_miso;
     assign m1_miso  = bus_miso;
+
+    // ===================== FUNCTIONAL / STATE-MACHINE COVERAGE =====================
+    cover property (@(posedge clk) lock == 2'b00);                // bus free
+    cover property (@(posedge clk) lock == 2'b01);                // m0 owns it
+    cover property (@(posedge clk) lock == 2'b10);                // m1 owns it
+    cover property (@(posedge clk) m0_req && m1_req);             // REAL CONTENTION
+    cover property (@(posedge clk) m1_req && !m1_gnt);            // loser stalled
+    cover property (@(posedge clk) m0_req && !m0_gnt);            // priority master waiting
 endmodule
 `default_nettype wire

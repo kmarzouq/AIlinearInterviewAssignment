@@ -1,6 +1,0 @@
-============== SPI bus contention verification ==============
--------------------------------------------------------------
-checks run : 11   contended cycles=289  m1 stall cycles=291
-failures   : 0
-RESULT: ALL TESTS PASSED
-- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/tb/tb_contention.v:169: Verilog $finish

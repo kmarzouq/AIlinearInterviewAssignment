@@ -1,3 +1,0 @@
-make: Entering directory '/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/build'
-g++     verilated.o verilated_timing.o verilated_threads.o Vtb_contention__ALL.a    -pthread -lpthread -latomic   -o sim
-make: Leaving directory '/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/contention_test/build'

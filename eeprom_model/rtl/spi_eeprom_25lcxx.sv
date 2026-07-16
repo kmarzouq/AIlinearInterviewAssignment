@@ -348,4 +348,30 @@ module spi_eeprom_25lcxx #(
         end
     end
 
+
+    // ===================== FUNCTIONAL / STATE-MACHINE COVERAGE =====================
+    // Measured with `verilator --coverage` (--coverage-user); reported by
+    // tools/run_code_coverage.sh. This device has no system clock, so FSM state is
+    // sampled on the SPI clock itself. Each point names the scenario that hits it.
+    cover property (@(posedge sck) cs_n == 1'b0);                 // selected
+    cover property (@(posedge sck) cmd == CMD_READ);              // T4/T9/T15
+    cover property (@(posedge sck) cmd == CMD_WRITE);             // T4/T6/T7
+    // WREN/WRDI are single-byte commands that EXECUTE on the CS rising edge (see the
+    // end-of-frame block); CS goes high straight after the 8th bit, so there is no
+    // posedge sck at which cmd holds them -> sample where they actually act.
+    cover property (@(posedge cs_n) cmd == CMD_WREN);             // T2
+    cover property (@(posedge cs_n) cmd == CMD_WRDI);             // T3
+    cover property (@(posedge sck) cmd == CMD_RDSR);              // T1/T8/T16
+    cover property (@(posedge sck) cmd == CMD_WRSR);              // T10/T13/T14
+    cover property (@(posedge sck) wip);                          // T8  Twc in progress
+    cover property (@(posedge sck) wel);                          // T2  write armed
+    cover property (@(posedge sck) wip && (cmd == CMD_RDSR));     // T16 only RDSR during Twc
+    cover property (@(posedge sck) {bp1,bp0} == 2'b00);           // T14 no protection
+    cover property (@(posedge sck) {bp1,bp0} == 2'b01);           // T10/T14 upper quarter
+    cover property (@(posedge sck) {bp1,bp0} == 2'b10);           // T14 upper half
+    cover property (@(posedge sck) {bp1,bp0} == 2'b11);           // T14 whole array
+    cover property (@(posedge sck) wpen);                         // T13 status protect
+    // HOLD pauses the transfer by DEFINITION - the master stops clocking - so a
+    // posedge sck can never observe it. Sample on the HOLD edge itself instead.
+    cover property (@(negedge hold_n) cs_n == 1'b0);              // T11 HOLD asserted mid-frame
 endmodule

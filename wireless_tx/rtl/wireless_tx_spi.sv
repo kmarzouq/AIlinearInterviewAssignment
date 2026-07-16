@@ -237,4 +237,15 @@ module wireless_tx_spi #(
         if (irq_en) irq = 1'b1;
     end
 
+
+    // ===================== FUNCTIONAL / STATE-MACHINE COVERAGE =====================
+    cover property (@(posedge sck) f_idle);                       // T2  idle
+    cover property (@(posedge sck) f_busy);                       // T4  in flight (T_AIR)
+    cover property (@(posedge sck) f_done);                       // T4  delivered
+    cover property (@(posedge sck) f_err);                        // T7/T8/T9 error states
+    cover property (@(posedge sck) irq);                          // T4/T14 IRQ
+    cover property (@(posedge sck) tx_hold);                      // T7  FIFO fill mode
+    cover property (@(posedge sck) fifo_count == 0);              // empty
+    cover property (@(posedge sck) fifo_count == FIFO_DEPTH);          // T16 exactly full
+    cover property (@(posedge sck) f_err && (fifo_count == FIFO_DEPTH));// T7  overflow
 endmodule

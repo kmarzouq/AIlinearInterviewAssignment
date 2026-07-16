@@ -3,5 +3,39 @@ email_to_Application_Engineers.docx
 /.venv
 /.venv-pptx
 
-# Ignore waveform dump files
+# ---------------------------------------------------------------------------
+# Generated / regeneratable artifacts - nothing here belongs in the repo.
+# Everything below is rebuilt by:
+#   bash run_all_verification.sh          (device benches)
+#   bash system/run_system_verification.sh
+#   bash coverage_test/run_coverage_verification.sh
+#   bash contention_test/run_contention_verification.sh
+#   bash tools/gen_test_svgs.sh           (waveform SVGs)
+#   bash tools/run_code_coverage.sh       (coverage database + report)
+#   .venv-pptx/bin/python tools/make_pptx.py   (presentation + docs/png)
+# ---------------------------------------------------------------------------
+
+# Verilator build output (obj dirs, precompiled headers, sim binaries, logs).
+# These reached 70+ MB per file (.gch) and ~1 GB total - never commit them.
+build/
+build_*/
+*/build/
+*/build_*/
+
+# Simulation dumps
 *.vcd
+
+# Coverage database (regenerate with tools/run_code_coverage.sh).
+# report.txt is kept: it is a small, human-readable deliverable.
+docs/coverage/runs/
+docs/coverage/merged.dat
+docs/coverage/annotated/
+
+# Rasterised copies of docs/waveforms/*.svg, made at pptx build time
+docs/png/
+
+# Office lock/temp files
+~$*
+
+# NOTE: docs/waveforms/*.svg ARE tracked on purpose - README.md embeds all 93 of
+# them, so GitHub needs them present to render the documentation.

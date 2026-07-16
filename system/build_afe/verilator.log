@@ -1,3 +1,0 @@
-make: Entering directory '/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/build_afe'
-g++     verilated.o verilated_timing.o verilated_threads.o Vtb_afe__ALL.a    -pthread -lpthread -latomic   -o sim
-make: Leaving directory '/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/build_afe'

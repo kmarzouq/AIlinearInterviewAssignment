@@ -34,6 +34,9 @@ simulator through **DPI-C**.
 - [7. Security fault-injection experiments](#7-security-fault-injection-experiments)
 - [8. Coverage tests (the harder scenarios)](#8-coverage-tests-the-harder-scenarios)
 - [9. Coverage & assignment-scenario traceability](#9-coverage--assignment-scenario-traceability)
+- [10. State-machine diagrams](#10-state-machine-diagrams)
+- [11. Engineering assumptions](#11-engineering-assumptions)
+- [12. Questions I would ask before product qualification](#12-questions-i-would-ask-before-product-qualification)
 
 ---
 
@@ -817,14 +820,57 @@ single-owner. This is exactly the class of defect the verification exists to cat
 | System integration | 12-step flow + golden | offline golden cross-check |
 | Coverage suite | 10 scenarios + brown-out | self-checking `cov_fw` + `tb_cov` |
 
-- **Functional coverage** — every instruction/command and corner case is hit by directed
-  tests, broadened by constrained-random soaks (170 combined iterations) against golden models.
+All three coverage types the assignment asks for are **measured**, not asserted — run
+`bash tools/run_code_coverage.sh` to reproduce (report lands in
+[docs/coverage/report.txt](docs/coverage/), annotated sources in `docs/coverage/annotated/`).
+
+**Code coverage — measured** (`verilator --coverage`, merged across all 7 instrumented runs,
+**DUT only**: covering your own testbench proves nothing):
+
+| RTL | Line | Toggle | | RTL | Line | Toggle |
+|---|--:|--:|---|---|--:|--:|
+| `picorv32.v` (the CPU) | **77.8 %** | 68.3 % | | `spi_master.v` | **100 %** | 47.3 % |
+| `picosoc.v` | 100 % | 65.4 % | | `spi_arbiter.v` | **100 %** | **100 %** |
+| `picosoc_regs36.v` | 100 % | 99.1 % | | `afe_stream.v` | 75.0 % | 42.8 % |
+| `spi_eeprom_25lcxx.sv` | 70.6 % | 38.3 % | | `bootrom.v` | 100 % | 76.1 % |
+| `ai_engine_spi.sv` | 67.1 % | 47.2 % | | `system_top.v` | 100 % | 62.8 % |
+| `wireless_tx_spi.sv` | 51.4 % | 28.0 % | | `sim_ctrl.v` | 100 % | 47.8 % |
+| `spimemio.v` | 50.0 % | 32.9 % | | `simpleuart.v` | 55.6 % | 50.2 % |
+| | | | | **TOTAL** | **68.4 %** (418/611) | **53.1 %** (4102/7729) |
+
+*Reading the numbers honestly:* `spimemio.v`/`simpleuart.v` are the **stock flash-XIP and UART
+blocks this design does not use** — they are instantiated but deliberately unexercised, and they
+drag the total down. The blocks this project actually adds (`spi_master`, `spi_arbiter`,
+`bootrom`, `system_top`, `picosoc_regs36`) are at **100 % line**. Toggle coverage is
+structurally lower because wide datapaths (32-bit buses, a 32 KB memory array) never see most
+bit patterns — that is expected, not a defect.
+
+**Functional + state-machine coverage — measured** via **50 SVA `cover` points** embedded in the
+RTL (`--coverage-user`): every FSM state, every error edge, every BP combination, FIFO
+empty/exactly-full, IRQ masked/unmasked, and real bus contention (`m0_req && m1_req`).
+**50/50 = 100 % of distinct cover points are hit** across the suite.
+
+*(Per-**instance** the raw number is 104/151 ≈ 69 %, because a model is instantiated in several
+benches — the EEPROM's `HOLD` point exists in the system instance too, and the system never
+uses HOLD. Hit-somewhere is the meaningful metric; the per-instance figure is reported by
+`tools/cov_report.py` as-is rather than massaged.)*
+
+> **Getting to 100 % took fixing two bugs of my own — both worth the story.**
+> **(1) Unobservable coverpoints.** `WREN`, `WRDI` and `HOLD` were sampled on `posedge sck` —
+> but WREN/WRDI are single-byte commands that execute on the **CS rising edge** (CS goes high
+> straight after the 8th bit, so `cmd` never holds them at an SCK edge), and `HOLD` *stops the
+> clock by definition*, so no SCK edge can ever observe it. The behaviour was tested and passing
+> all along (T2/T3/T11); the **coverpoints** were unobservable — the same trap as a checker that
+> can never fire, which is exactly why the timing checkers carry deliberate negative tests (T18).
+> **(2) A merge that ate its own output.** `verilator_coverage --write $OUT/merged.dat $OUT/*.dat`
+> globbed the *previous* `merged.dat` back in, so coverage points from **edited-away source lines
+> survived forever** and quietly depressed the score. Per-run databases now live in
+> `docs/coverage/runs/` so a merge can never re-absorb itself.
+
 - **Timing coverage** — datasheet/spec envelopes enforced with proven checkers; `Twc`/`T_AIR`
   and the AI result latency are **measured**; wait-states measured with `RDCYCLE`.
-- **State-machine coverage** — each device's states (idle → armed → busy → done/anom →
-  cleared, plus fault/reset) are driven and checked.
-- **Honest gap** — line/toggle/FSM **code coverage** is not yet auto-collected; wiring
-  Verilator `--coverage` in is the next step.
+- **Remaining gap** — coverage is collected but there is **no enforced threshold in CI**; a
+  regression could lower it silently. Gating the regression on a minimum is the next step.
 
 **Assignment-scenario traceability** (✅ done · ⚠️ by-design):
 
@@ -855,3 +901,138 @@ single-owner. This is exactly the class of defect the verification exists to cat
 The only item not marked ✅ is honestly **by-design**: it would require adding a
 power-management unit (clock gating) — hardware the PicoSoC does not have and that the
 assignment does not ask us to invent.
+
+---
+
+## 10. State-machine diagrams
+
+Every state below is driven and checked by the benches in §5 — including the transitions
+that only exist to go wrong (they are the ones firmware gets caught by).
+
+**SPI EEPROM — instruction FSM.** The `Twc` state is the hazard: for up to **5 ms** the array
+is unreadable and every command except `RDSR` is ignored.
+
+```mermaid
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> CMD: CS low
+    CMD --> ADDR: READ / WRITE
+    CMD --> STATUS: RDSR / WRSR
+    CMD --> LATCH: WREN / WRDI
+    ADDR --> DATA
+    DATA --> IDLE: CS high (READ)
+    DATA --> TWC: CS high (WRITE + WEL)
+    TWC --> TWC: any cmd except RDSR IGNORED (T16)
+    TWC --> IDLE: self-timed Twc elapses, WIP clears (T8)
+    LATCH --> IDLE
+    STATUS --> IDLE
+    DATA --> IDLE: no WREN -> write dropped (T5)
+    note right of TWC: WIP=1, array unreadable\nonly RDSR serviced
+```
+
+**AI Processing Engine — operating FSM.** `RUN` without coefficients is an error, not a
+best-effort guess — an engine that "detects" on garbage is worse than one that refuses.
+
+```mermaid
+stateDiagram-v2
+    [*] --> RESET
+    RESET --> READY: power-on / SOFT_RESET (T12)
+    READY --> ERR: RUN without coefficients (T4)
+    READY --> COEFF_LOADED: LOAD_COEFF ok
+    READY --> ERR: bad checksum / bad length (T6, T7)
+    COEFF_LOADED --> RUNNING: RUN (T8)
+    RUNNING --> RUNNING: PUSH_SAMPLE, score < THRESH (T9)
+    RUNNING --> BUSY: score >= THRESH (T15)
+    BUSY --> ANOMALY: after measured compute latency -> IRQ (T10)
+    ANOMALY --> RUNNING: READ_RESULT clears the latch (T16)
+    ERR --> READY: SOFT_RESET
+    RUNNING --> READY: stop
+    note right of ANOMALY: READ_RESULT CLEARS it —\nthe re-latch bug lived here
+```
+
+**Wireless Transmitter — transmit FSM.** Overflow and CRC failure must be *reported*, never
+silently dropped.
+
+```mermaid
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> RX_PKT: WRITE_PKT
+    RX_PKT --> ERR: bad CRC -> not delivered (T8)
+    RX_PKT --> ERR: FIFO full -> overflow (T7)
+    RX_PKT --> FIFO: queued (exactly-full is OK, T16)
+    FIFO --> BUSY: transmit starts
+    BUSY --> DONE: T_AIR elapses -> IRQ (T4)
+    BUSY --> ERR: link down -> NAK (T9)
+    DONE --> IDLE: READ_ACK clears DONE/ERR/IRQ (T5)
+    ERR --> IDLE: READ_ACK
+    note right of BUSY: self-timed airtime;\nFIFO drains in order (T6)
+```
+
+**SPI master — transfer FSM (with bus arbitration).** `WAIT_GRANT` is what turns bus
+contention into a bounded wait-state instead of an electrical collision.
+
+```mermaid
+stateDiagram-v2
+    [*] --> S_IDLE
+    S_IDLE --> WAIT_GRANT: CS-assert write, bus_gnt low
+    WAIT_GRANT --> WAIT_GRANT: stall CPU (ready held low)
+    WAIT_GRANT --> S_IDLE: bus_gnt -> take the bus (hold=1)
+    S_IDLE --> S_LOW: XFER write (bus granted)
+    S_LOW --> S_HIGH: half-bit elapsed, SCK rises
+    S_HIGH --> S_LOW: sample MISO, shift, bitcnt++
+    S_HIGH --> S_DONE: bitcnt == 7
+    S_DONE --> S_IDLE: assert ready -> CPU resumes
+    S_IDLE --> [*]: CS-deassert -> release bus (hold=0)
+```
+
+**Firmware — system flow (the 12 self-checked steps).**
+
+```mermaid
+stateDiagram-v2
+    [*] --> BOOT
+    BOOT --> INIT_AI: stub copies app from EEPROM to RAM, jumps
+    INIT_AI --> READ_COEFFS: READ_ID == A1E00001 (1)
+    READ_COEFFS --> DOWNLOAD: 16 weights from EEPROM 0x2000 (2)
+    DOWNLOAD --> CONFIG: COEFF_LOADED, no ERR (3)
+    CONFIG --> STATUS: THRESH / RUN / IRQ_EN (4)
+    STATUS --> ACQUIRE: RUNNING + COEFF_LOADED (5)
+    ACQUIRE --> ACQUIRE: irq_5 -> ISR relays sample to AI (6,7)
+    ACQUIRE --> REPORT: irq_6 anomaly -> READ_RESULT once
+    REPORT --> LOG: forward to wireless -> ACK 0x06 (8)
+    LOG --> ROBUSTNESS: EEPROM write-back + read (9)
+    ROBUSTNESS --> RECOVERY: AI config r/w (10)
+    RECOVERY --> DONE: link-down->recover (11), bad coeff->recover (12)
+    DONE --> [*]: SIM_EXIT = 0 (PASS)
+```
+
+---
+
+## 11. Engineering assumptions
+
+| # | Assumption | Basis / impact if wrong |
+|---|---|---|
+| 1 | **“3-wire SPI” means three *shared* wires** (SCK, MOSI, MISO) plus a per-slave chip-select not counted in the name — **not** half-duplex | Confirmed against DS22040A: the part has separate SI and SO pins, and §3.1 explicitly says a deselected device holds SO high-Z *“allowing multiple parts to share the same SPI bus.”* This corrected my initial guess. If it truly meant a half-duplex 3-wire bus, the SPI master and all three slave models change. |
+| 2 | **The AFE delivers samples on its own port with an interrupt**, not as a fourth SPI slave | The assignment requires the AFE have **priority**; priority is impossible if it queues behind a 5 ms EEPROM write on a shared bus. If the AFE must sit on the SPI bus, the priority requirement needs re-negotiation (or a second bus). |
+| 3 | **The AI engine's SPI protocol** (READ_ID / STATUS / CFG / LOAD_COEFF+len+checksum / PUSH_SAMPLE / READ_RESULT, IRQ on anomaly) | Its internals are explicitly out of scope, so I designed a plausible ARM-style register/command interface. The real protocol changes the firmware driver, **not** the verification architecture. |
+| 4 | **The detector**: 16-tap matched filter, `score[n]=Σ w[k]·(x[n−k]−64)`, fault when `(score>>5) ≥ THRESH` | Chosen to be **deterministic** so a golden model can predict the engine exactly. Real iADE coefficients change the numbers, not the method. |
+| 5 | **One 25LC256-class EEPROM holds the firmware image *and* the weights; there is no flash** | Drives the boot-ROM decision (§3.4). If a flash exists, XIP boot returns and the boot ROM can be dropped. |
+| 6 | **Twc = 5 ms max, SPI ≤ 10 MHz** (25LC256 class) | Scaled down in simulation for runtime; what the tests actually exercise is the **ratio** of Twc to the sample period. |
+| 7 | **Sample rate, sample width and the anomaly-latency budget are unspecified** | So I **measure** latency rather than asserting a limit — see question 1 in §12. |
+| 8 | **Simulation-only environment**: BFMs stand in for silicon; `sim_ctrl` is a simulation-only peripheral | The SPI-master BFM has a physical twin (FT232H) so the same vectors could run on a bench. `sim_ctrl` would be compiled out of a real build. |
+
+---
+
+## 12. Questions I would ask before product qualification
+
+| # | Question | Why it changes the verification |
+|---|---|---|
+| 1 | What is the **hard real-time budget** — sample rate, sample width, and the maximum acceptable anomaly-to-wireless latency? | Today I *measure* latency; given a number I can **assert** it and fail the regression when it regresses. **The single most valuable missing input.** |
+| 2 | Can a sample ever be **dropped**, or is the stream lossless? What buffer depth is required? | Decides whether overflow is a bug or documented behaviour — and whether the AFE needs a deeper FIFO or DMA. |
+| 3 | What is the **real** AI engine's SPI protocol, maximum clock, and IRQ semantics (level vs pulse, clear-on-read)? | Clear-on-read already produced a real bug here: reading the result cleared the latch and the verdict walked to the last impact. |
+| 4 | How large are the ML coefficient sets, and are they updated **in the field**? | Field update makes EEPROM write endurance, power-loss-during-write, and image integrity qualification items. |
+| 5 | What is the **power and clock budget** — will there be clock gating or a PMU? | Would turn the one ⚠️ row in §9 (power management) into a real, exercisable verification target. |
+| 6 | What are the **environmental and safety requirements** (temperature, EMI, functional-safety level)? | Decides how far the fault-injection work in §7 must go, and whether fail-closed + redundancy become mandatory rather than advisory. |
+| 7 | Is **hardware-in-the-loop** in scope (e.g. FT232H as a bench SPI master, real MEMS capture)? | My SPI-master BFM has a physical twin; the same vectors could run against real silicon. |
+| 8 | What is the **brown-out / reset specification**, and is there an external supervisor? | I inject a dip and prove recovery; the real threshold and hold-time should become qualification limits. |
+| 9 | Is the **anomaly verdict safety-relevant** (does a missed/false anomaly have a cost)? | Determines whether the fail-open verdict found in §7 is a blocker or an accepted risk. |
+| 10 | Which **PicoSoC configuration** ships — is `ENABLE_REGS_16_31=0` (RV32E) acceptable for the area saving? | I proved the firmware is 16-register-clean; the decision is yours, and it changes what gets qualified. |
