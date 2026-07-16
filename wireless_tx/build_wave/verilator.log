@@ -1,0 +1,3 @@
+make: Entering directory '/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/wireless_tx/build_wave'
+g++     verilated.o verilated_vcd_c.o verilated_timing.o verilated_threads.o Vtb_wireless_tx__ALL.a    -pthread -lpthread -latomic   -o sim
+make: Leaving directory '/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/wireless_tx/build_wave'

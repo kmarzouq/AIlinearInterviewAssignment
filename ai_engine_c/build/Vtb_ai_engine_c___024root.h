@@ -26,10 +26,8 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_ai_engine_c___024root final : public Veri
         CData/*0:0*/ tb_ai_engine_c__DOT__g_found;
         CData/*7:0*/ tb_ai_engine_c__DOT__g_osamp;
         CData/*7:0*/ tb_ai_engine_c__DOT__s;
-        CData/*7:0*/ tb_ai_engine_c__DOT__d;
         CData/*7:0*/ tb_ai_engine_c__DOT__code;
         CData/*7:0*/ tb_ai_engine_c__DOT__samp;
-        CData/*7:0*/ tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__wv;
         CData/*0:0*/ tb_ai_engine_c__DOT__so__en0;
         CData/*0:0*/ tb_ai_engine_c__DOT__dut__DOT__f_ready;
         CData/*0:0*/ tb_ai_engine_c__DOT__dut__DOT__f_busy;
@@ -53,17 +51,19 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_ai_engine_c___024root final : public Veri
         CData/*0:0*/ tb_ai_engine_c__DOT__dut__DOT__so_bit;
         CData/*7:0*/ tb_ai_engine_c__DOT__dut__DOT__unnamedblk2__DOT__datasum;
         CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__120__mosi;
-        CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__ai_push__219__s;
+        CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__222__mosi;
         CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__292__mosi;
-        CData/*2:0*/ __Vtask_tb_ai_engine_c__DOT__ai_wrcfg__482__a;
         CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__ai_wrcfg__482__d;
+        CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__485__mosi;
         CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__561__mosi;
         CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__ai_push__628__s;
+        CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__630__mosi;
         CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__706__mosi;
-        CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__764__mosi;
-        CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__782__mosi;
+        CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__765__mosi;
+        CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__765__miso;
+        CData/*3:0*/ __Vtask_tb_ai_engine_c__DOT__ai_read_coeff__778__a;
+        CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__780__mosi;
         CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__782__miso;
-        CData/*3:0*/ __Vtask_tb_ai_engine_c__DOT__ai_read_coeff__791__a;
         CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__795__miso;
         CData/*0:0*/ __VstlFirstIteration;
         CData/*0:0*/ __Vtrigprevexpr___TOP__tb_ai_engine_c__DOT__cs_n__0;
@@ -79,17 +79,12 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_ai_engine_c___024root final : public Veri
         IData/*31:0*/ tb_ai_engine_c__DOT__checks;
         IData/*31:0*/ tb_ai_engine_c__DOT__t_prev;
         IData/*31:0*/ tb_ai_engine_c__DOT__g_slen;
-        IData/*31:0*/ tb_ai_engine_c__DOT__id;
-        IData/*31:0*/ tb_ai_engine_c__DOT__i;
-    };
-    struct {
-        IData/*31:0*/ tb_ai_engine_c__DOT__k;
         IData/*31:0*/ tb_ai_engine_c__DOT__n;
         IData/*31:0*/ tb_ai_engine_c__DOT__iter;
-        IData/*31:0*/ tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__q;
+    };
+    struct {
         IData/*31:0*/ tb_ai_engine_c__DOT__dut__DOT__res;
         IData/*31:0*/ tb_ai_engine_c__DOT__dut__DOT__proc_cycles;
-        IData/*31:0*/ tb_ai_engine_c__DOT__dut__DOT__unnamedblk1__DOT__i;
         IData/*31:0*/ __Vtask_tb_ai_engine_c__DOT__load_weights__481__mode;
         IData/*31:0*/ __VactIterCount;
         VlUnpacked<CData/*7:0*/, 16> tb_ai_engine_c__DOT__g_w;
@@ -97,7 +92,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_ai_engine_c___024root final : public Veri
         VlUnpacked<CData/*7:0*/, 16> tb_ai_engine_c__DOT__dut__DOT__weights;
         VlUnpacked<CData/*7:0*/, 8> tb_ai_engine_c__DOT__dut__DOT__cfg;
         VlUnpacked<CData/*7:0*/, 8> tb_ai_engine_c__DOT__dut__DOT__obuf;
-        VlUnpacked<CData/*0:0*/, 8> __Vm_traceActivity;
     };
     VlEvent tb_ai_engine_c__DOT__dut__DOT__ev_proc;
     VlQueue<CData/*7:0*/> tb_ai_engine_c__DOT__g_strm;

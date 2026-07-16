@@ -91,8 +91,6 @@ VL_INLINE_OPT VlCoroutine Vtb_glitch___024root___eval_initial__TOP__Vtiming__0(V
     Vtb_glitch__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_glitch___024root___eval_initial__TOP__Vtiming__0\n"); );
     // Init
-    IData/*31:0*/ tb_glitch__DOT__i;
-    tb_glitch__DOT__i = 0;
     VlWide<4>/*127:0*/ __Vtemp_1;
     VlWide<3>/*95:0*/ __Vtemp_3;
     // Body
@@ -105,13 +103,13 @@ VL_INLINE_OPT VlCoroutine Vtb_glitch___024root___eval_initial__TOP__Vtiming__0(V
         __Vtemp_1[2U] = 0x625f676cU;
         __Vtemp_1[3U] = 0x74U;
         vlSymsp->_vm_contextp__->dumpfile(VL_CVT_PACK_STR_NW(4, __Vtemp_1));
-        VL_PRINTF_MT("-Info: glitch_test/tb/tb_glitch.v:43: $dumpvar ignored, as Verilated without --trace\n");
+        vlSymsp->_traceDumpOpen();
     }
-    tb_glitch__DOT__i = 0U;
-    while (VL_GTS_III(32, 0x2000U, tb_glitch__DOT__i)) {
+    vlSelf->tb_glitch__DOT__i = 0U;
+    while (VL_GTS_III(32, 0x2000U, vlSelf->tb_glitch__DOT__i)) {
         vlSelf->tb_glitch__DOT__dut__DOT__soc__DOT__memory__DOT__mem[(0x1fffU 
-                                                                      & tb_glitch__DOT__i)] = 0U;
-        tb_glitch__DOT__i = ((IData)(1U) + tb_glitch__DOT__i);
+                                                                      & vlSelf->tb_glitch__DOT__i)] = 0U;
+        vlSelf->tb_glitch__DOT__i = ((IData)(1U) + vlSelf->tb_glitch__DOT__i);
     }
     __Vtemp_3[0U] = 0x2e686578U;
     __Vtemp_3[1U] = 0x77617265U;
@@ -190,27 +188,29 @@ void Vtb_glitch___024root___eval_triggers__act(Vtb_glitch___024root* vlSelf) {
                                     & (~ (IData)(vlSelf->tb_glitch__DOT__dut__DOT__wtx__DOT__f_busy)));
     vlSelf->__VactTriggered.set(0U, ((IData)(vlSelf->tb_glitch__DOT__clk) 
                                      & (~ (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_glitch__DOT__clk__0))));
-    vlSelf->__VactTriggered.set(1U, ((~ (IData)(vlSelf->tb_glitch__DOT__dut__DOT____Vcellinp__eeprom__cs_n)) 
+    vlSelf->__VactTriggered.set(1U, ((~ (IData)(vlSelf->tb_glitch__DOT__clk)) 
+                                     & (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_glitch__DOT__clk__0)));
+    vlSelf->__VactTriggered.set(2U, ((~ (IData)(vlSelf->tb_glitch__DOT__dut__DOT____Vcellinp__eeprom__cs_n)) 
                                      & (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_glitch__DOT__dut__DOT____Vcellinp__eeprom__cs_n__0)));
-    vlSelf->__VactTriggered.set(2U, ((IData)(vlSelf->tb_glitch__DOT__dut__DOT__sck) 
+    vlSelf->__VactTriggered.set(3U, ((IData)(vlSelf->tb_glitch__DOT__dut__DOT__sck) 
                                      & (~ (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_glitch__DOT__dut__DOT__sck__0))));
-    vlSelf->__VactTriggered.set(3U, ((~ (IData)(vlSelf->tb_glitch__DOT__dut__DOT__sck)) 
+    vlSelf->__VactTriggered.set(4U, ((~ (IData)(vlSelf->tb_glitch__DOT__dut__DOT__sck)) 
                                      & (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_glitch__DOT__dut__DOT__sck__0)));
-    vlSelf->__VactTriggered.set(4U, ((IData)(vlSelf->tb_glitch__DOT__dut__DOT____Vcellinp__eeprom__cs_n) 
+    vlSelf->__VactTriggered.set(5U, ((IData)(vlSelf->tb_glitch__DOT__dut__DOT____Vcellinp__eeprom__cs_n) 
                                      & (~ (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_glitch__DOT__dut__DOT____Vcellinp__eeprom__cs_n__0))));
-    vlSelf->__VactTriggered.set(5U, ((~ (IData)(vlSelf->tb_glitch__DOT__dut__DOT____Vcellinp__aieng__cs_n)) 
+    vlSelf->__VactTriggered.set(6U, ((~ (IData)(vlSelf->tb_glitch__DOT__dut__DOT____Vcellinp__aieng__cs_n)) 
                                      & (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_glitch__DOT__dut__DOT____Vcellinp__aieng__cs_n__0)));
-    vlSelf->__VactTriggered.set(6U, ((IData)(vlSelf->tb_glitch__DOT__dut__DOT____Vcellinp__aieng__cs_n) 
+    vlSelf->__VactTriggered.set(7U, ((IData)(vlSelf->tb_glitch__DOT__dut__DOT____Vcellinp__aieng__cs_n) 
                                      & (~ (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_glitch__DOT__dut__DOT____Vcellinp__aieng__cs_n__0))));
-    vlSelf->__VactTriggered.set(7U, ((~ (IData)(vlSelf->tb_glitch__DOT__dut__DOT____Vcellinp__wtx__cs_n)) 
+    vlSelf->__VactTriggered.set(8U, ((~ (IData)(vlSelf->tb_glitch__DOT__dut__DOT____Vcellinp__wtx__cs_n)) 
                                      & (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_glitch__DOT__dut__DOT____Vcellinp__wtx__cs_n__0)));
-    vlSelf->__VactTriggered.set(8U, ((IData)(vlSelf->tb_glitch__DOT__dut__DOT____Vcellinp__wtx__cs_n) 
+    vlSelf->__VactTriggered.set(9U, ((IData)(vlSelf->tb_glitch__DOT__dut__DOT____Vcellinp__wtx__cs_n) 
                                      & (~ (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_glitch__DOT__dut__DOT____Vcellinp__wtx__cs_n__0))));
-    vlSelf->__VactTriggered.set(9U, vlSelf->__VdlySched.awaitingCurrentTime());
-    vlSelf->__VactTriggered.set(0xaU, ((IData)(__Vtrigcurrexpr_hf4dbeb34__0) 
+    vlSelf->__VactTriggered.set(0xaU, vlSelf->__VdlySched.awaitingCurrentTime());
+    vlSelf->__VactTriggered.set(0xbU, ((IData)(__Vtrigcurrexpr_hf4dbeb34__0) 
                                        != (IData)(vlSelf->__Vtrigprevexpr_hf4dbeb34__0)));
-    vlSelf->__VactTriggered.set(0xbU, vlSelf->tb_glitch__DOT__dut__DOT__eeprom__DOT__ev_twc.isFired());
-    vlSelf->__VactTriggered.set(0xcU, vlSelf->tb_glitch__DOT__dut__DOT__aieng__DOT__ev_proc.isFired());
+    vlSelf->__VactTriggered.set(0xcU, vlSelf->tb_glitch__DOT__dut__DOT__eeprom__DOT__ev_twc.isFired());
+    vlSelf->__VactTriggered.set(0xdU, vlSelf->tb_glitch__DOT__dut__DOT__aieng__DOT__ev_proc.isFired());
     vlSelf->__Vtrigprevexpr___TOP__tb_glitch__DOT__clk__0 
         = vlSelf->tb_glitch__DOT__clk;
     vlSelf->__Vtrigprevexpr___TOP__tb_glitch__DOT__dut__DOT____Vcellinp__eeprom__cs_n__0 
@@ -232,7 +232,7 @@ void Vtb_glitch___024root___eval_triggers__act(Vtb_glitch___024root* vlSelf) {
     }
     if (VL_UNLIKELY((1U & (~ (IData)(vlSelf->__VactDidInit))))) {
         vlSelf->__VactDidInit = 1U;
-        vlSelf->__VactTriggered.set(0xaU, 1U);
+        vlSelf->__VactTriggered.set(0xbU, 1U);
     }
 #ifdef VL_DEBUG
     if (VL_UNLIKELY(vlSymsp->_vm_contextp__->debug())) {

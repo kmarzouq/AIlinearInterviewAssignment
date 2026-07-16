@@ -1,4 +1,4 @@
--Info: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv:141: $dumpvar ignored, as Verilated without --trace
+-Info: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv:143: $dumpvar ignored, as Verilated without --trace
 ============== AI engine (C-backed) verification ==============
 T1  READ_ID
       ^-- 1 checks
@@ -19,101 +19,101 @@ T8  RUN with coefficients -> RUNNING
 T9  benign stream -> no anomaly
       ^-- 2 checks
 T10 anomaly -> BUSY -> ANOMALY + IRQ, correct record
-[ai_engine @401200000] C computed the tripping sample in 55 host cycles -> PicoSoC gets the result in 55 clock cycles
+[ai_engine @401200000] C computed the tripping sample in 189 host cycles -> PicoSoC gets the result in 189 clock cycles
       ^-- 8 checks
 T11 IRQ masked -> ANOM set but IRQ line low
-[ai_engine @498100000] C computed the tripping sample in 57 host cycles -> PicoSoC gets the result in 57 clock cycles
+[ai_engine @498100000] C computed the tripping sample in 187 host cycles -> PicoSoC gets the result in 187 clock cycles
       ^-- 3 checks
 T12 SOFT_RESET clears flags
       ^-- 1 checks
 T13 randomized soak
-[ai_engine @608300000] C computed the tripping sample in 53 host cycles -> PicoSoC gets the result in 53 clock cycles
-[ai_engine @755900000] C computed the tripping sample in 56 host cycles -> PicoSoC gets the result in 56 clock cycles
-[ai_engine @915200000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
-[ai_engine @1175900000] C computed the tripping sample in 49 host cycles -> PicoSoC gets the result in 49 clock cycles
-[ai_engine @1335200000] C computed the tripping sample in 51 host cycles -> PicoSoC gets the result in 51 clock cycles
-[ai_engine @1541300000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @1837100000] C computed the tripping sample in 51 host cycles -> PicoSoC gets the result in 51 clock cycles
-[ai_engine @1976900000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @2396100000] C computed the tripping sample in 51 host cycles -> PicoSoC gets the result in 51 clock cycles
-[ai_engine @2617800000] C computed the tripping sample in 51 host cycles -> PicoSoC gets the result in 51 clock cycles
-[ai_engine @2804400000] C computed the tripping sample in 55 host cycles -> PicoSoC gets the result in 55 clock cycles
-[ai_engine @3045600000] C computed the tripping sample in 55 host cycles -> PicoSoC gets the result in 55 clock cycles
-[ai_engine @3216600000] C computed the tripping sample in 53 host cycles -> PicoSoC gets the result in 53 clock cycles
-[ai_engine @3465600000] C computed the tripping sample in 57 host cycles -> PicoSoC gets the result in 57 clock cycles
-[ai_engine @3597600000] C computed the tripping sample in 59 host cycles -> PicoSoC gets the result in 59 clock cycles
-[ai_engine @3823200000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
-[ai_engine @3986400000] C computed the tripping sample in 59 host cycles -> PicoSoC gets the result in 59 clock cycles
-[ai_engine @4200300000] C computed the tripping sample in 71 host cycles -> PicoSoC gets the result in 71 clock cycles
-[ai_engine @4433700000] C computed the tripping sample in 59 host cycles -> PicoSoC gets the result in 59 clock cycles
-[ai_engine @4632000000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @4892700000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @5036400000] C computed the tripping sample in 65 host cycles -> PicoSoC gets the result in 65 clock cycles
-[ai_engine @5258100000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @5802100000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @5953600000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @6198700000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
-[ai_engine @6389200000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @6560200000] C computed the tripping sample in 67 host cycles -> PicoSoC gets the result in 67 clock cycles
-[ai_engine @6778000000] C computed the tripping sample in 59 host cycles -> PicoSoC gets the result in 59 clock cycles
-[ai_engine @6855400000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
-[ai_engine @7096600000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
-[ai_engine @7314400000] C computed the tripping sample in 59 host cycles -> PicoSoC gets the result in 59 clock cycles
-[ai_engine @7647800000] C computed the tripping sample in 55 host cycles -> PicoSoC gets the result in 55 clock cycles
-[ai_engine @7896800000] C computed the tripping sample in 59 host cycles -> PicoSoC gets the result in 59 clock cycles
-[ai_engine @8141900000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
-[ai_engine @8344100000] C computed the tripping sample in 78 host cycles -> PicoSoC gets the result in 78 clock cycles
-[ai_engine @8565800000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
-[ai_engine @8799200000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @9013100000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
-[ai_engine @9180200000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @9331700000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @9541700000] C computed the tripping sample in 75 host cycles -> PicoSoC gets the result in 75 clock cycles
-[ai_engine @9767300000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
-[ai_engine @9903200000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @10128800000] C computed the tripping sample in 59 host cycles -> PicoSoC gets the result in 59 clock cycles
-[ai_engine @10366100000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
-[ai_engine @10486400000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
-[ai_engine @10630100000] C computed the tripping sample in 67 host cycles -> PicoSoC gets the result in 67 clock cycles
-[ai_engine @10851800000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @11077400000] C computed the tripping sample in 59 host cycles -> PicoSoC gets the result in 59 clock cycles
-[ai_engine @11232800000] C computed the tripping sample in 75 host cycles -> PicoSoC gets the result in 75 clock cycles
-[ai_engine @11601300000] C computed the tripping sample in 65 host cycles -> PicoSoC gets the result in 65 clock cycles
-[ai_engine @11826900000] C computed the tripping sample in 70 host cycles -> PicoSoC gets the result in 70 clock cycles
-[ai_engine @11923800000] C computed the tripping sample in 69 host cycles -> PicoSoC gets the result in 69 clock cycles
-[ai_engine @12204000000] C computed the tripping sample in 67 host cycles -> PicoSoC gets the result in 67 clock cycles
-[ai_engine @12390600000] C computed the tripping sample in 81 host cycles -> PicoSoC gets the result in 81 clock cycles
-[ai_engine @12557700000] C computed the tripping sample in 67 host cycles -> PicoSoC gets the result in 67 clock cycles
-[ai_engine @12709200000] C computed the tripping sample in 65 host cycles -> PicoSoC gets the result in 65 clock cycles
-[ai_engine @12930900000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @13090200000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @13583500000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @13766200000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @14072300000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @14251100000] C computed the tripping sample in 65 host cycles -> PicoSoC gets the result in 65 clock cycles
-[ai_engine @14480600000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
-[ai_engine @14714000000] C computed the tripping sample in 67 host cycles -> PicoSoC gets the result in 67 clock cycles
-[ai_engine @14959100000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
-[ai_engine @15393900000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @15576600000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @15728100000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @15883500000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
-[ai_engine @16120800000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
-[ai_engine @16358100000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
+[ai_engine @608300000] C computed the tripping sample in 178 host cycles -> PicoSoC gets the result in 178 clock cycles
+[ai_engine @755900000] C computed the tripping sample in 211 host cycles -> PicoSoC gets the result in 211 clock cycles
+[ai_engine @915200000] C computed the tripping sample in 167 host cycles -> PicoSoC gets the result in 167 clock cycles
+[ai_engine @1175900000] C computed the tripping sample in 183 host cycles -> PicoSoC gets the result in 183 clock cycles
+[ai_engine @1335200000] C computed the tripping sample in 169 host cycles -> PicoSoC gets the result in 169 clock cycles
+[ai_engine @1541300000] C computed the tripping sample in 276 host cycles -> PicoSoC gets the result in 276 clock cycles
+[ai_engine @1837100000] C computed the tripping sample in 181 host cycles -> PicoSoC gets the result in 181 clock cycles
+[ai_engine @1976900000] C computed the tripping sample in 213 host cycles -> PicoSoC gets the result in 213 clock cycles
+[ai_engine @2396100000] C computed the tripping sample in 179 host cycles -> PicoSoC gets the result in 179 clock cycles
+[ai_engine @2617800000] C computed the tripping sample in 180 host cycles -> PicoSoC gets the result in 180 clock cycles
+[ai_engine @2804400000] C computed the tripping sample in 173 host cycles -> PicoSoC gets the result in 173 clock cycles
+[ai_engine @3045600000] C computed the tripping sample in 167 host cycles -> PicoSoC gets the result in 167 clock cycles
+[ai_engine @3216600000] C computed the tripping sample in 175 host cycles -> PicoSoC gets the result in 175 clock cycles
+[ai_engine @3465600000] C computed the tripping sample in 221 host cycles -> PicoSoC gets the result in 221 clock cycles
+[ai_engine @3597600000] C computed the tripping sample in 168 host cycles -> PicoSoC gets the result in 168 clock cycles
+[ai_engine @3823200000] C computed the tripping sample in 173 host cycles -> PicoSoC gets the result in 173 clock cycles
+[ai_engine @3986400000] C computed the tripping sample in 187 host cycles -> PicoSoC gets the result in 187 clock cycles
+[ai_engine @4200300000] C computed the tripping sample in 207 host cycles -> PicoSoC gets the result in 207 clock cycles
+[ai_engine @4433700000] C computed the tripping sample in 177 host cycles -> PicoSoC gets the result in 177 clock cycles
+[ai_engine @4632000000] C computed the tripping sample in 175 host cycles -> PicoSoC gets the result in 175 clock cycles
+[ai_engine @4892700000] C computed the tripping sample in 165 host cycles -> PicoSoC gets the result in 165 clock cycles
+[ai_engine @5036400000] C computed the tripping sample in 158 host cycles -> PicoSoC gets the result in 158 clock cycles
+[ai_engine @5258100000] C computed the tripping sample in 154 host cycles -> PicoSoC gets the result in 154 clock cycles
+[ai_engine @5802100000] C computed the tripping sample in 218 host cycles -> PicoSoC gets the result in 218 clock cycles
+[ai_engine @5953600000] C computed the tripping sample in 126 host cycles -> PicoSoC gets the result in 126 clock cycles
+[ai_engine @6198700000] C computed the tripping sample in 136 host cycles -> PicoSoC gets the result in 136 clock cycles
+[ai_engine @6389200000] C computed the tripping sample in 118 host cycles -> PicoSoC gets the result in 118 clock cycles
+[ai_engine @6560200000] C computed the tripping sample in 163 host cycles -> PicoSoC gets the result in 163 clock cycles
+[ai_engine @6778000000] C computed the tripping sample in 118 host cycles -> PicoSoC gets the result in 118 clock cycles
+[ai_engine @6855400000] C computed the tripping sample in 116 host cycles -> PicoSoC gets the result in 116 clock cycles
+[ai_engine @7096600000] C computed the tripping sample in 108 host cycles -> PicoSoC gets the result in 108 clock cycles
+[ai_engine @7314400000] C computed the tripping sample in 108 host cycles -> PicoSoC gets the result in 108 clock cycles
+[ai_engine @7647800000] C computed the tripping sample in 106 host cycles -> PicoSoC gets the result in 106 clock cycles
+[ai_engine @7896800000] C computed the tripping sample in 104 host cycles -> PicoSoC gets the result in 104 clock cycles
+[ai_engine @8141900000] C computed the tripping sample in 95 host cycles -> PicoSoC gets the result in 95 clock cycles
+[ai_engine @8344100000] C computed the tripping sample in 94 host cycles -> PicoSoC gets the result in 94 clock cycles
+[ai_engine @8565800000] C computed the tripping sample in 89 host cycles -> PicoSoC gets the result in 89 clock cycles
+[ai_engine @8799200000] C computed the tripping sample in 85 host cycles -> PicoSoC gets the result in 85 clock cycles
+[ai_engine @9013100000] C computed the tripping sample in 85 host cycles -> PicoSoC gets the result in 85 clock cycles
+[ai_engine @9180200000] C computed the tripping sample in 83 host cycles -> PicoSoC gets the result in 83 clock cycles
+[ai_engine @9331700000] C computed the tripping sample in 82 host cycles -> PicoSoC gets the result in 82 clock cycles
+[ai_engine @9541700000] C computed the tripping sample in 108 host cycles -> PicoSoC gets the result in 108 clock cycles
+[ai_engine @9767300000] C computed the tripping sample in 75 host cycles -> PicoSoC gets the result in 75 clock cycles
+[ai_engine @9903200000] C computed the tripping sample in 69 host cycles -> PicoSoC gets the result in 69 clock cycles
+[ai_engine @10128800000] C computed the tripping sample in 73 host cycles -> PicoSoC gets the result in 73 clock cycles
+[ai_engine @10366100000] C computed the tripping sample in 77 host cycles -> PicoSoC gets the result in 77 clock cycles
+[ai_engine @10486400000] C computed the tripping sample in 71 host cycles -> PicoSoC gets the result in 71 clock cycles
+[ai_engine @10630100000] C computed the tripping sample in 65 host cycles -> PicoSoC gets the result in 65 clock cycles
+[ai_engine @10851800000] C computed the tripping sample in 71 host cycles -> PicoSoC gets the result in 71 clock cycles
+[ai_engine @11077400000] C computed the tripping sample in 63 host cycles -> PicoSoC gets the result in 63 clock cycles
+[ai_engine @11232800000] C computed the tripping sample in 78 host cycles -> PicoSoC gets the result in 78 clock cycles
+[ai_engine @11601300000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
+[ai_engine @11826900000] C computed the tripping sample in 59 host cycles -> PicoSoC gets the result in 59 clock cycles
+[ai_engine @11923800000] C computed the tripping sample in 59 host cycles -> PicoSoC gets the result in 59 clock cycles
+[ai_engine @12204000000] C computed the tripping sample in 57 host cycles -> PicoSoC gets the result in 57 clock cycles
+[ai_engine @12390600000] C computed the tripping sample in 57 host cycles -> PicoSoC gets the result in 57 clock cycles
+[ai_engine @12557700000] C computed the tripping sample in 53 host cycles -> PicoSoC gets the result in 53 clock cycles
+[ai_engine @12709200000] C computed the tripping sample in 57 host cycles -> PicoSoC gets the result in 57 clock cycles
+[ai_engine @12930900000] C computed the tripping sample in 57 host cycles -> PicoSoC gets the result in 57 clock cycles
+[ai_engine @13090200000] C computed the tripping sample in 65 host cycles -> PicoSoC gets the result in 65 clock cycles
+[ai_engine @13583500000] C computed the tripping sample in 51 host cycles -> PicoSoC gets the result in 51 clock cycles
+[ai_engine @13766200000] C computed the tripping sample in 51 host cycles -> PicoSoC gets the result in 51 clock cycles
+[ai_engine @14072300000] C computed the tripping sample in 49 host cycles -> PicoSoC gets the result in 49 clock cycles
+[ai_engine @14251100000] C computed the tripping sample in 53 host cycles -> PicoSoC gets the result in 53 clock cycles
+[ai_engine @14480600000] C computed the tripping sample in 49 host cycles -> PicoSoC gets the result in 49 clock cycles
+[ai_engine @14714000000] C computed the tripping sample in 53 host cycles -> PicoSoC gets the result in 53 clock cycles
+[ai_engine @14959100000] C computed the tripping sample in 51 host cycles -> PicoSoC gets the result in 51 clock cycles
+[ai_engine @15393900000] C computed the tripping sample in 51 host cycles -> PicoSoC gets the result in 51 clock cycles
+[ai_engine @15576600000] C computed the tripping sample in 49 host cycles -> PicoSoC gets the result in 49 clock cycles
+[ai_engine @15728100000] C computed the tripping sample in 53 host cycles -> PicoSoC gets the result in 53 clock cycles
+[ai_engine @15883500000] C computed the tripping sample in 51 host cycles -> PicoSoC gets the result in 51 clock cycles
+[ai_engine @16120800000] C computed the tripping sample in 51 host cycles -> PicoSoC gets the result in 51 clock cycles
+[ai_engine @16358100000] C computed the tripping sample in 52 host cycles -> PicoSoC gets the result in 52 clock cycles
       ^-- 379 checks
 T14 PUSH while not RUNNING is ignored
       ^-- 2 checks
 T15 detection threshold is exact (>=)
-[ai_engine @16592400000] C computed the tripping sample in 67 host cycles -> PicoSoC gets the result in 67 clock cycles
+[ai_engine @16592400000] C computed the tripping sample in 150 host cycles -> PicoSoC gets the result in 150 clock cycles
       ^-- 5 checks
 T16 re-latch after READ_RESULT clears the anomaly
-[ai_engine @16765900000] C computed the tripping sample in 65 host cycles -> PicoSoC gets the result in 65 clock cycles
+[ai_engine @16765900000] C computed the tripping sample in 120 host cycles -> PicoSoC gets the result in 120 clock cycles
 [ai_engine @16798000000] C computed the tripping sample in 57 host cycles -> PicoSoC gets the result in 57 clock cycles
       ^-- 3 checks
 T17 READ_RESULT before any anomaly -> default record
       ^-- 2 checks
 T18 detection is weight-dependent (reload changes result)
-[ai_engine @16909100000] C computed the tripping sample in 77 host cycles -> PicoSoC gets the result in 77 clock cycles
+[ai_engine @16909100000] C computed the tripping sample in 59 host cycles -> PicoSoC gets the result in 59 clock cycles
       ^-- 4 checks
 T19 weights live in on-chip registers, readable + reset-cleared
       ^-- 32 checks
@@ -121,4 +121,4 @@ T19 weights live in on-chip registers, readable + reset-cleared
 checks run : 455
 failures   : 0
 RESULT: ALL TESTS PASSED
-- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv:342: Verilog $finish
+- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv:344: Verilog $finish

@@ -10,14 +10,10 @@ VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__0__11(Vtb_ai
     Vtb_ai_engine_c__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__0__11\n"); );
     // Init
+    CData/*7:0*/ tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__wv;
+    tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__wv = 0;
     CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__ai_read_coeff__791__w;
     __Vtask_tb_ai_engine_c__DOT__ai_read_coeff__791__w = 0;
-    CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__793__miso;
-    __Vtask_tb_ai_engine_c__DOT__xfer__793__miso = 0;
-    CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__794__mosi;
-    __Vtask_tb_ai_engine_c__DOT__xfer__794__mosi = 0;
-    CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__794__miso;
-    __Vtask_tb_ai_engine_c__DOT__xfer__794__miso = 0;
     CData/*7:0*/ __Vtask_tb_ai_engine_c__DOT__xfer__795__mosi;
     __Vtask_tb_ai_engine_c__DOT__xfer__795__mosi = 0;
     CData/*0:0*/ __Vtask_tb_ai_engine_c__DOT__check__797__cond;
@@ -28,139 +24,12 @@ VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__0__11(Vtb_ai
     __Vfunc_tb_ai_engine_c__DOT__tmatch__799__Vfuncout = 0;
     std::string __Vfunc_tb_ai_engine_c__DOT__tmatch__799__nm;
     // Body
-    vlSelf->tb_ai_engine_c__DOT__sck = 1U;
-    __Vtask_tb_ai_engine_c__DOT__xfer__793__miso = 
-        ((0xfeU & (IData)(__Vtask_tb_ai_engine_c__DOT__xfer__793__miso)) 
-         | ((IData)(vlSelf->tb_ai_engine_c__DOT__so__en0) 
-            & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 0U;
-    __Vtask_tb_ai_engine_c__DOT__xfer__794__mosi = vlSelf->__Vtask_tb_ai_engine_c__DOT__ai_read_coeff__791__a;
-    vlSelf->tb_ai_engine_c__DOT__si = (1U & ((IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__mosi) 
-                                             >> 7U));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 1U;
-    __Vtask_tb_ai_engine_c__DOT__xfer__794__miso = 
-        ((0x7fU & (IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__miso)) 
-         | (((IData)(vlSelf->tb_ai_engine_c__DOT__so__en0) 
-             & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)) 
-            << 7U));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 0U;
-    vlSelf->tb_ai_engine_c__DOT__si = (1U & ((IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__mosi) 
-                                             >> 6U));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 1U;
-    __Vtask_tb_ai_engine_c__DOT__xfer__794__miso = 
-        ((0xbfU & (IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__miso)) 
-         | (((IData)(vlSelf->tb_ai_engine_c__DOT__so__en0) 
-             & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)) 
-            << 6U));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 0U;
-    vlSelf->tb_ai_engine_c__DOT__si = (1U & ((IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__mosi) 
-                                             >> 5U));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 1U;
-    __Vtask_tb_ai_engine_c__DOT__xfer__794__miso = 
-        ((0xdfU & (IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__miso)) 
-         | (((IData)(vlSelf->tb_ai_engine_c__DOT__so__en0) 
-             & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)) 
-            << 5U));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 0U;
-    vlSelf->tb_ai_engine_c__DOT__si = (1U & ((IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__mosi) 
-                                             >> 4U));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 1U;
-    __Vtask_tb_ai_engine_c__DOT__xfer__794__miso = 
-        ((0xefU & (IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__miso)) 
-         | (((IData)(vlSelf->tb_ai_engine_c__DOT__so__en0) 
-             & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)) 
-            << 4U));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 0U;
-    vlSelf->tb_ai_engine_c__DOT__si = (1U & ((IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__mosi) 
-                                             >> 3U));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 1U;
-    __Vtask_tb_ai_engine_c__DOT__xfer__794__miso = 
-        ((0xf7U & (IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__miso)) 
-         | (((IData)(vlSelf->tb_ai_engine_c__DOT__so__en0) 
-             & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)) 
-            << 3U));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 0U;
-    vlSelf->tb_ai_engine_c__DOT__si = (1U & ((IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__mosi) 
-                                             >> 2U));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 1U;
-    __Vtask_tb_ai_engine_c__DOT__xfer__794__miso = 
-        ((0xfbU & (IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__miso)) 
-         | (((IData)(vlSelf->tb_ai_engine_c__DOT__so__en0) 
-             & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)) 
-            << 2U));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 0U;
-    vlSelf->tb_ai_engine_c__DOT__si = (1U & ((IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__mosi) 
-                                             >> 1U));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 1U;
-    __Vtask_tb_ai_engine_c__DOT__xfer__794__miso = 
-        ((0xfdU & (IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__miso)) 
-         | (((IData)(vlSelf->tb_ai_engine_c__DOT__so__en0) 
-             & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)) 
-            << 1U));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 0U;
-    vlSelf->tb_ai_engine_c__DOT__si = (1U & (IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__mosi));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
-    vlSelf->tb_ai_engine_c__DOT__sck = 1U;
-    __Vtask_tb_ai_engine_c__DOT__xfer__794__miso = 
-        ((0xfeU & (IData)(__Vtask_tb_ai_engine_c__DOT__xfer__794__miso)) 
-         | ((IData)(vlSelf->tb_ai_engine_c__DOT__so__en0) 
-            & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)));
-    co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       33);
     vlSelf->tb_ai_engine_c__DOT__sck = 0U;
     __Vtask_tb_ai_engine_c__DOT__xfer__795__mosi = 0U;
     vlSelf->tb_ai_engine_c__DOT__si = (1U & ((IData)(__Vtask_tb_ai_engine_c__DOT__xfer__795__mosi) 
                                              >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 1U;
     vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__795__miso 
@@ -169,13 +38,13 @@ VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__0__11(Vtb_ai
                & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)) 
               << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 0U;
     vlSelf->tb_ai_engine_c__DOT__si = (1U & ((IData)(__Vtask_tb_ai_engine_c__DOT__xfer__795__mosi) 
                                              >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 1U;
     vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__795__miso 
@@ -184,13 +53,13 @@ VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__0__11(Vtb_ai
                & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)) 
               << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 0U;
     vlSelf->tb_ai_engine_c__DOT__si = (1U & ((IData)(__Vtask_tb_ai_engine_c__DOT__xfer__795__mosi) 
                                              >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 1U;
     vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__795__miso 
@@ -199,13 +68,13 @@ VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__0__11(Vtb_ai
                & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)) 
               << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 0U;
     vlSelf->tb_ai_engine_c__DOT__si = (1U & ((IData)(__Vtask_tb_ai_engine_c__DOT__xfer__795__mosi) 
                                              >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 1U;
     vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__795__miso 
@@ -214,13 +83,13 @@ VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__0__11(Vtb_ai
                & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)) 
               << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 0U;
     vlSelf->tb_ai_engine_c__DOT__si = (1U & ((IData)(__Vtask_tb_ai_engine_c__DOT__xfer__795__mosi) 
                                              >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 1U;
     vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__795__miso 
@@ -229,13 +98,13 @@ VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__0__11(Vtb_ai
                & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)) 
               << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 0U;
     vlSelf->tb_ai_engine_c__DOT__si = (1U & ((IData)(__Vtask_tb_ai_engine_c__DOT__xfer__795__mosi) 
                                              >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 1U;
     vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__795__miso 
@@ -244,13 +113,13 @@ VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__0__11(Vtb_ai
                & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)) 
               << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 0U;
     vlSelf->tb_ai_engine_c__DOT__si = (1U & ((IData)(__Vtask_tb_ai_engine_c__DOT__xfer__795__mosi) 
                                              >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 1U;
     vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__795__miso 
@@ -259,12 +128,12 @@ VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__0__11(Vtb_ai
                & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)) 
               << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 0U;
     vlSelf->tb_ai_engine_c__DOT__si = (1U & (IData)(__Vtask_tb_ai_engine_c__DOT__xfer__795__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 1U;
     vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__795__miso 
@@ -272,25 +141,25 @@ VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__0__11(Vtb_ai
            | ((IData)(vlSelf->tb_ai_engine_c__DOT__so__en0) 
               & (IData)(vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        33);
     vlSelf->tb_ai_engine_c__DOT__sck = 0U;
     __Vtask_tb_ai_engine_c__DOT__ai_read_coeff__791__w 
         = vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__795__miso;
     co_await vlSelf->__VdlySched.delay(0x493e0ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        37);
     vlSelf->tb_ai_engine_c__DOT__cs_n = 1U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
                                        37);
-    vlSelf->tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__wv 
+    tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__wv 
         = __Vtask_tb_ai_engine_c__DOT__ai_read_coeff__791__w;
     __Vtask_tb_ai_engine_c__DOT__check__797__msg = VL_SFORMATF_NX("T19 weight[15] cleared to 00 after reset (got %02x)",
                                                                   8,
-                                                                  vlSelf->tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__wv) ;
+                                                                  tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__wv) ;
     __Vtask_tb_ai_engine_c__DOT__check__797__cond = 
-        (0U == (IData)(vlSelf->tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__wv));
+        (0U == (IData)(tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__wv));
     if (vlSelf->tb_ai_engine_c__DOT__TSEL) {
         vlSelf->tb_ai_engine_c__DOT__checks = ((IData)(1U) 
                                                + vlSelf->tb_ai_engine_c__DOT__checks);
@@ -300,7 +169,6 @@ VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__0__11(Vtb_ai
             VL_WRITEF("  [FAIL] %@\n",-1,&(__Vtask_tb_ai_engine_c__DOT__check__797__msg));
         }
     }
-    vlSelf->tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__q = 0x10U;
     __Vtask_tb_ai_engine_c__DOT__test__798__name = 
         std::string{""};
     if (VL_UNLIKELY(((std::string{""} != vlSelf->tb_ai_engine_c__DOT__t_name) 
@@ -346,7 +214,7 @@ VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__0__11(Vtb_ai
     } else {
         VL_WRITEF("RESULT: %0d FAILURES\n",32,vlSelf->tb_ai_engine_c__DOT__errors);
     }
-    VL_FINISH_MT("ai_engine_c/tb/tb_ai_engine_c.sv", 342, "");
+    VL_FINISH_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 344, "");
 }
 
 VL_INLINE_OPT VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__1(Vtb_ai_engine_c___024root* vlSelf) {
@@ -355,10 +223,10 @@ VL_INLINE_OPT VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__1\n"); );
     // Body
     co_await vlSelf->__VdlySched.delay(0x746a528800ULL, 
-                                       nullptr, "ai_engine_c/tb/tb_ai_engine_c.sv", 
-                                       345);
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 
+                                       347);
     VL_WRITEF("RESULT: FAIL (watchdog)\n");
-    VL_FINISH_MT("ai_engine_c/tb/tb_ai_engine_c.sv", 345, "");
+    VL_FINISH_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 347, "");
 }
 
 VL_INLINE_OPT VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming__2(Vtb_ai_engine_c___024root* vlSelf) {
@@ -370,7 +238,7 @@ VL_INLINE_OPT VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming
         co_await vlSelf->__VtrigSched_h44776240__0.trigger(0U, 
                                                            nullptr, 
                                                            "@([event] tb_ai_engine_c.dut.ev_proc)", 
-                                                           "ai_engine_c/rtl/ai_engine_spi.sv", 
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/rtl/ai_engine_spi.sv", 
                                                            237);
         vlSelf->tb_ai_engine_c__DOT__dut__DOT__f_busy = 1U;
         co_await vlSelf->__VdlySched.delay(VL_RTOIROUND_Q_D(
@@ -378,7 +246,7 @@ VL_INLINE_OPT VlCoroutine Vtb_ai_engine_c___024root___eval_initial__TOP__Vtiming
                                                              * 
                                                              VL_ITOR_D_I(32, vlSelf->tb_ai_engine_c__DOT__dut__DOT__proc_cycles))), 
                                            nullptr, 
-                                           "ai_engine_c/rtl/ai_engine_spi.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/rtl/ai_engine_spi.sv", 
                                            239);
         vlSelf->tb_ai_engine_c__DOT__dut__DOT__f_busy = 0U;
         vlSelf->tb_ai_engine_c__DOT__dut__DOT__f_anom = 1U;
@@ -794,7 +662,6 @@ void Vtb_ai_engine_c___024root___eval_nba(Vtb_ai_engine_c___024root* vlSelf) {
     }
     if ((2ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_ai_engine_c___024root___nba_sequent__TOP__3(vlSelf);
-        vlSelf->__Vm_traceActivity[7U] = 1U;
     }
     if ((0x1bULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_ai_engine_c___024root___act_sequent__TOP__0(vlSelf);
@@ -886,7 +753,7 @@ void Vtb_ai_engine_c___024root___eval(Vtb_ai_engine_c___024root* vlSelf) {
 #ifdef VL_DEBUG
             Vtb_ai_engine_c___024root___dump_triggers__nba(vlSelf);
 #endif
-            VL_FATAL_MT("ai_engine_c/tb/tb_ai_engine_c.sv", 15, "", "NBA region did not converge.");
+            VL_FATAL_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 15, "", "NBA region did not converge.");
         }
         __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
         __VnbaContinue = 0U;
@@ -897,7 +764,7 @@ void Vtb_ai_engine_c___024root___eval(Vtb_ai_engine_c___024root* vlSelf) {
 #ifdef VL_DEBUG
                 Vtb_ai_engine_c___024root___dump_triggers__act(vlSelf);
 #endif
-                VL_FATAL_MT("ai_engine_c/tb/tb_ai_engine_c.sv", 15, "", "Active region did not converge.");
+                VL_FATAL_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 15, "", "Active region did not converge.");
             }
             vlSelf->__VactIterCount = ((IData)(1U) 
                                        + vlSelf->__VactIterCount);

@@ -17,7 +17,6 @@ void Vtb_afe___024root___eval_initial(Vtb_afe___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_afe___024root___eval_initial\n"); );
     // Body
     Vtb_afe___024root___eval_initial__TOP(vlSelf);
-    vlSelf->__Vm_traceActivity[1U] = 1U;
     Vtb_afe___024root___eval_initial__TOP__Vtiming__0(vlSelf);
     Vtb_afe___024root___eval_initial__TOP__Vtiming__1(vlSelf);
     Vtb_afe___024root___eval_initial__TOP__Vtiming__2(vlSelf);
@@ -36,7 +35,7 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__2(Vtb_
     while (1U) {
         co_await vlSelf->__VdlySched.delay(0x1388ULL, 
                                            nullptr, 
-                                           "system/tb/tb_afe.v", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
                                            21);
         vlSelf->tb_afe__DOT__clk = (1U & (~ (IData)(vlSelf->tb_afe__DOT__clk)));
     }
@@ -51,16 +50,16 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__3(Vtb_
         co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_afe.clk)", 
-                                                           "system/tb/tb_afe.v", 
-                                                           65);
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                           66);
         if (((IData)(vlSelf->tb_afe__DOT__resetn) & (IData)(vlSelf->tb_afe__DOT__irq))) {
             vlSelf->tb_afe__DOT__irq_pulses = ((IData)(1U) 
                                                + vlSelf->tb_afe__DOT__irq_pulses);
             co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                                nullptr, 
                                                                "@(posedge tb_afe.clk)", 
-                                                               "system/tb/tb_afe.v", 
-                                                               68);
+                                                               "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                               69);
             if (vlSelf->tb_afe__DOT__irq) {
                 vlSelf->tb_afe__DOT__irq_wide = ((IData)(1U) 
                                                  + vlSelf->tb_afe__DOT__irq_wide);
@@ -153,7 +152,6 @@ void Vtb_afe___024root___eval_nba(Vtb_afe___024root* vlSelf) {
     // Body
     if ((1ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_afe___024root___nba_sequent__TOP__0(vlSelf);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
     }
 }
 
@@ -245,7 +243,7 @@ void Vtb_afe___024root___eval(Vtb_afe___024root* vlSelf) {
 #ifdef VL_DEBUG
             Vtb_afe___024root___dump_triggers__nba(vlSelf);
 #endif
-            VL_FATAL_MT("system/tb/tb_afe.v", 14, "", "NBA region did not converge.");
+            VL_FATAL_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 14, "", "NBA region did not converge.");
         }
         __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
         __VnbaContinue = 0U;
@@ -256,7 +254,7 @@ void Vtb_afe___024root___eval(Vtb_afe___024root* vlSelf) {
 #ifdef VL_DEBUG
                 Vtb_afe___024root___dump_triggers__act(vlSelf);
 #endif
-                VL_FATAL_MT("system/tb/tb_afe.v", 14, "", "Active region did not converge.");
+                VL_FATAL_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 14, "", "Active region did not converge.");
             }
             vlSelf->__VactIterCount = ((IData)(1U) 
                                        + vlSelf->__VactIterCount);

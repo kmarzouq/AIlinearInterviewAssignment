@@ -38,6 +38,7 @@ VL_ATTR_COLD void Vtb_emfi___024root___eval_static__TOP(Vtb_emfi___024root* vlSe
     vlSelf->tb_emfi__DOT__GROUP = 0xffffffffU;
     vlSelf->tb_emfi__DOT__MASK = 0xffffffffU;
     vlSelf->tb_emfi__DOT__injected = 0U;
+    vlSelf->tb_emfi__DOT__dut__DOT__simc__DOT__step = 0U;
 }
 
 void Vtb_emfi___024root____Vdpiimwrap_tb_emfi__DOT__dut__DOT__aieng__DOT__ai_reset_TOP();
@@ -1587,6 +1588,7 @@ VL_ATTR_COLD void Vtb_emfi___024root___ctor_var_reset(Vtb_emfi___024root* vlSelf
     vlSelf->tb_emfi__DOT__dut__DOT__afe__DOT__valid = VL_RAND_RESET_I(1);
     vlSelf->tb_emfi__DOT__dut__DOT__afe__DOT__cnt = VL_RAND_RESET_I(16);
     vlSelf->tb_emfi__DOT__dut__DOT__afe__DOT__idx = VL_RAND_RESET_I(32);
+    vlSelf->tb_emfi__DOT__dut__DOT__simc__DOT__step = VL_RAND_RESET_I(32);
     vlSelf->tb_emfi__DOT__dut__DOT__eeprom__DOT__timing_err_count = VL_RAND_RESET_I(32);
     for (int __Vi0 = 0; __Vi0 < 32768; ++__Vi0) {
         vlSelf->tb_emfi__DOT__dut__DOT__eeprom__DOT__mem[__Vi0] = VL_RAND_RESET_I(8);

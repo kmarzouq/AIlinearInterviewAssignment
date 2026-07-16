@@ -333,6 +333,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_cov___024root final : public VerilatedMod
         IData/*31:0*/ tb_cov__DOT__dut__DOT__afe__DOT__code;
         IData/*31:0*/ tb_cov__DOT__dut__DOT__afe__DOT__av;
         IData/*31:0*/ tb_cov__DOT__dut__DOT__afe__DOT__idx;
+        IData/*31:0*/ tb_cov__DOT__dut__DOT__simc__DOT__step;
         IData/*23:0*/ tb_cov__DOT__dut__DOT__eeprom__DOT__addr;
         IData/*31:0*/ tb_cov__DOT__dut__DOT__eeprom__DOT__wcount;
         IData/*23:0*/ tb_cov__DOT__dut__DOT__eeprom__DOT__waddr;
@@ -344,9 +345,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_cov___024root final : public VerilatedMod
         IData/*31:0*/ tb_cov__DOT__dut__DOT__wtx__DOT__air_count;
         IData/*31:0*/ tb_cov__DOT__dut__DOT__wtx__DOT__pcount;
         IData/*31:0*/ tb_cov__DOT__dut__DOT__wtx__DOT__unnamedblk2__DOT__i;
-        IData/*31:0*/ tb_cov__DOT__dut__DOT__wtx__DOT__unnamedblk2__DOT__nbytes;
     };
     struct {
+        IData/*31:0*/ tb_cov__DOT__dut__DOT__wtx__DOT__unnamedblk2__DOT__nbytes;
         IData/*31:0*/ tb_cov__DOT__dut__DOT__wtx__DOT__unnamedblk2__DOT__slot;
         IData/*31:0*/ tb_cov__DOT__dut__DOT__wtx__DOT__unnamedblk3__DOT__i;
         IData/*31:0*/ __VactIterCount;

@@ -6,12 +6,12 @@ COV buffer underflow (empty read): PASS
 COV sleep/wake (wake on IRQ): PASS
 COV acq + EEPROM access: PASS
 COV concurrent TX + acquisition: PASS
-[ai_engine @870845000] C computed the tripping sample in 61 host cycles -> PicoSoC gets the result in 61 clock cycles
+[ai_engine @871165000] C computed the tripping sample in 152 host cycles -> PicoSoC gets the result in 152 clock cycles
 COV interrupt collisions (AFE+AI): PASS
-[ai_engine @1092185000] C computed the tripping sample in 112 host cycles -> PicoSoC gets the result in 112 clock cycles
+[ai_engine @1093595000] C computed the tripping sample in 142 host cycles -> PicoSoC gets the result in 142 clock cycles
 COV worst-case traffic: PASS
 COV long-duration stress (200x): PASS
 === COVERAGE FIRMWARE COMPLETE ===
 
 [SIM] RESULT: PASS
-- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v:33: Verilog $finish
+- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v:41: Verilog $finish

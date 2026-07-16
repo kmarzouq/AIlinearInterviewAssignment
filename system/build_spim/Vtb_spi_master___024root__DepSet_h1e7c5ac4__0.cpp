@@ -11,6 +11,18 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     Vtb_spi_master__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_spi_master___024root___eval_initial__TOP__Vtiming__0\n"); );
     // Init
+    CData/*7:0*/ tb_spi_master__DOT__st;
+    tb_spi_master__DOT__st = 0;
+    CData/*7:0*/ tb_spi_master__DOT__b0;
+    tb_spi_master__DOT__b0 = 0;
+    CData/*7:0*/ tb_spi_master__DOT__b1;
+    tb_spi_master__DOT__b1 = 0;
+    CData/*7:0*/ tb_spi_master__DOT__b2;
+    tb_spi_master__DOT__b2 = 0;
+    CData/*7:0*/ tb_spi_master__DOT__b3;
+    tb_spi_master__DOT__b3 = 0;
+    IData/*31:0*/ tb_spi_master__DOT__id;
+    tb_spi_master__DOT__id = 0;
     IData/*31:0*/ tb_spi_master__DOT____Vrepeat2;
     tb_spi_master__DOT____Vrepeat2 = 0;
     CData/*3:0*/ __Vtask_tb_spi_master__DOT__spi_cs__0__mask;
@@ -27,8 +39,6 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     std::string __Vfunc_tb_spi_master__DOT__tmatch__3__nm;
     CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__4__b;
     __Vtask_tb_spi_master__DOT__spi_byte__4__b = 0;
-    CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__4__r;
-    __Vtask_tb_spi_master__DOT__spi_byte__4__r = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__spi_byte__4__t;
     __Vtask_tb_spi_master__DOT__spi_byte__4__t = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__io_write__5__a;
@@ -73,8 +83,6 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     __Vtask_tb_spi_master__DOT__io_write__15__d = 0;
     CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__16__b;
     __Vtask_tb_spi_master__DOT__spi_byte__16__b = 0;
-    CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__16__r;
-    __Vtask_tb_spi_master__DOT__spi_byte__16__r = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__spi_byte__16__t;
     __Vtask_tb_spi_master__DOT__spi_byte__16__t = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__io_write__17__a;
@@ -99,8 +107,6 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     __Vtask_tb_spi_master__DOT__io_write__22__d = 0;
     CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__23__b;
     __Vtask_tb_spi_master__DOT__spi_byte__23__b = 0;
-    CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__23__r;
-    __Vtask_tb_spi_master__DOT__spi_byte__23__r = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__spi_byte__23__t;
     __Vtask_tb_spi_master__DOT__spi_byte__23__t = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__io_write__24__a;
@@ -145,8 +151,6 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     __Vtask_tb_spi_master__DOT__io_write__34__d = 0;
     CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__35__b;
     __Vtask_tb_spi_master__DOT__spi_byte__35__b = 0;
-    CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__35__r;
-    __Vtask_tb_spi_master__DOT__spi_byte__35__r = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__spi_byte__35__t;
     __Vtask_tb_spi_master__DOT__spi_byte__35__t = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__io_write__36__a;
@@ -171,8 +175,6 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     __Vtask_tb_spi_master__DOT__io_write__41__d = 0;
     CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__42__b;
     __Vtask_tb_spi_master__DOT__spi_byte__42__b = 0;
-    CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__42__r;
-    __Vtask_tb_spi_master__DOT__spi_byte__42__r = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__spi_byte__42__t;
     __Vtask_tb_spi_master__DOT__spi_byte__42__t = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__io_write__43__a;
@@ -185,8 +187,6 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     __Vtask_tb_spi_master__DOT__io_read__44__d = 0;
     CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__45__b;
     __Vtask_tb_spi_master__DOT__spi_byte__45__b = 0;
-    CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__45__r;
-    __Vtask_tb_spi_master__DOT__spi_byte__45__r = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__spi_byte__45__t;
     __Vtask_tb_spi_master__DOT__spi_byte__45__t = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__io_write__46__a;
@@ -199,8 +199,6 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     __Vtask_tb_spi_master__DOT__io_read__47__d = 0;
     CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__48__b;
     __Vtask_tb_spi_master__DOT__spi_byte__48__b = 0;
-    CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__48__r;
-    __Vtask_tb_spi_master__DOT__spi_byte__48__r = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__spi_byte__48__t;
     __Vtask_tb_spi_master__DOT__spi_byte__48__t = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__io_write__49__a;
@@ -213,8 +211,6 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     __Vtask_tb_spi_master__DOT__io_read__50__d = 0;
     CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__51__b;
     __Vtask_tb_spi_master__DOT__spi_byte__51__b = 0;
-    CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__51__r;
-    __Vtask_tb_spi_master__DOT__spi_byte__51__r = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__spi_byte__51__t;
     __Vtask_tb_spi_master__DOT__spi_byte__51__t = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__io_write__52__a;
@@ -239,8 +235,6 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     __Vtask_tb_spi_master__DOT__io_write__57__d = 0;
     CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__58__b;
     __Vtask_tb_spi_master__DOT__spi_byte__58__b = 0;
-    CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__58__r;
-    __Vtask_tb_spi_master__DOT__spi_byte__58__r = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__spi_byte__58__t;
     __Vtask_tb_spi_master__DOT__spi_byte__58__t = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__io_write__59__a;
@@ -253,8 +247,6 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     __Vtask_tb_spi_master__DOT__io_read__60__d = 0;
     CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__61__b;
     __Vtask_tb_spi_master__DOT__spi_byte__61__b = 0;
-    CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__61__r;
-    __Vtask_tb_spi_master__DOT__spi_byte__61__r = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__spi_byte__61__t;
     __Vtask_tb_spi_master__DOT__spi_byte__61__t = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__io_write__62__a;
@@ -267,8 +259,6 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     __Vtask_tb_spi_master__DOT__io_read__63__d = 0;
     CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__64__b;
     __Vtask_tb_spi_master__DOT__spi_byte__64__b = 0;
-    CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__64__r;
-    __Vtask_tb_spi_master__DOT__spi_byte__64__r = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__spi_byte__64__t;
     __Vtask_tb_spi_master__DOT__spi_byte__64__t = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__io_write__65__a;
@@ -319,8 +309,6 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     std::string __Vfunc_tb_spi_master__DOT__tmatch__77__nm;
     CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__78__b;
     __Vtask_tb_spi_master__DOT__spi_byte__78__b = 0;
-    CData/*7:0*/ __Vtask_tb_spi_master__DOT__spi_byte__78__r;
-    __Vtask_tb_spi_master__DOT__spi_byte__78__r = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__spi_byte__78__t;
     __Vtask_tb_spi_master__DOT__spi_byte__78__t = 0;
     IData/*31:0*/ __Vtask_tb_spi_master__DOT__io_write__79__a;
@@ -425,82 +413,70 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
         __Vtemp_1[3U] = 0x625f7370U;
         __Vtemp_1[4U] = 0x74U;
         vlSymsp->_vm_contextp__->dumpfile(VL_CVT_PACK_STR_NW(5, __Vtemp_1));
-        vlSymsp->_traceDumpOpen();
+        VL_PRINTF_MT("-Info: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v:88: $dumpvar ignored, as Verilated without --trace\n");
     }
     vlSelf->tb_spi_master__DOT__resetn = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       88);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       89);
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       88);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       89);
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       88);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       89);
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       88);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       89);
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       88);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       89);
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       88);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       89);
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       88);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       89);
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       88);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       89);
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       88);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       89);
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       88);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       89);
     vlSelf->tb_spi_master__DOT__resetn = 1U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       89);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       90);
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       89);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       90);
     VL_WRITEF("============== SPI master verification ==============\n");
     __Vtask_tb_spi_master__DOT__spi_cs__0__mask = 0xeU;
     __Vtask_tb_spi_master__DOT__io_write__1__d = __Vtask_tb_spi_master__DOT__spi_cs__0__mask;
@@ -508,9 +484,8 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__1__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -518,25 +493,22 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__check__2__m = VL_SFORMATF_NX("T1 CS decode: exp E got %x",
                                                              4,
                                                              vlSelf->tb_spi_master__DOT__csb) ;
@@ -583,9 +555,8 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__5__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -593,70 +564,59 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__6__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__6__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__6__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__4__t = __Vtask_tb_spi_master__DOT__io_read__6__d;
-    __Vtask_tb_spi_master__DOT__spi_byte__4__r = (0xffU 
-                                                  & __Vtask_tb_spi_master__DOT__spi_byte__4__t);
-    vlSelf->tb_spi_master__DOT__j = __Vtask_tb_spi_master__DOT__spi_byte__4__r;
     __Vtask_tb_spi_master__DOT__spi_byte__7__b = 0U;
     __Vtask_tb_spi_master__DOT__io_write__8__d = __Vtask_tb_spi_master__DOT__spi_byte__7__b;
     __Vtask_tb_spi_master__DOT__io_write__8__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__8__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -664,70 +624,62 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__9__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__9__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__9__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__7__t = __Vtask_tb_spi_master__DOT__io_read__9__d;
     __Vtask_tb_spi_master__DOT__spi_byte__7__r = (0xffU 
                                                   & __Vtask_tb_spi_master__DOT__spi_byte__7__t);
-    vlSelf->tb_spi_master__DOT__st = __Vtask_tb_spi_master__DOT__spi_byte__7__r;
+    tb_spi_master__DOT__st = __Vtask_tb_spi_master__DOT__spi_byte__7__r;
     __Vtask_tb_spi_master__DOT__spi_cs__10__mask = 0xfU;
     __Vtask_tb_spi_master__DOT__io_write__11__d = __Vtask_tb_spi_master__DOT__spi_cs__10__mask;
     __Vtask_tb_spi_master__DOT__io_write__11__a = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__11__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -735,30 +687,27 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__check__12__m = VL_SFORMATF_NX("T2 EEPROM status exp 00 got %02x",
                                                               8,
-                                                              vlSelf->tb_spi_master__DOT__st) ;
+                                                              tb_spi_master__DOT__st) ;
     __Vtask_tb_spi_master__DOT__check__12__cond = (0U 
-                                                   == (IData)(vlSelf->tb_spi_master__DOT__st));
+                                                   == (IData)(tb_spi_master__DOT__st));
     if (([&]() {
                 __Vfunc_tb_spi_master__DOT__tmatch__13__nm 
                     = __Vtask_tb_spi_master__DOT__check__12__m;
@@ -800,9 +749,8 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__15__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -810,34 +758,30 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__spi_byte__16__b = 6U;
     __Vtask_tb_spi_master__DOT__io_write__17__d = __Vtask_tb_spi_master__DOT__spi_byte__16__b;
     __Vtask_tb_spi_master__DOT__io_write__17__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__17__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -845,70 +789,59 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__18__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__18__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__18__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__16__t = __Vtask_tb_spi_master__DOT__io_read__18__d;
-    __Vtask_tb_spi_master__DOT__spi_byte__16__r = (0xffU 
-                                                   & __Vtask_tb_spi_master__DOT__spi_byte__16__t);
-    vlSelf->tb_spi_master__DOT__j = __Vtask_tb_spi_master__DOT__spi_byte__16__r;
     __Vtask_tb_spi_master__DOT__spi_cs__19__mask = 0xfU;
     __Vtask_tb_spi_master__DOT__io_write__20__d = __Vtask_tb_spi_master__DOT__spi_cs__19__mask;
     __Vtask_tb_spi_master__DOT__io_write__20__a = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__20__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -916,34 +849,30 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__spi_cs__21__mask = 0xeU;
     __Vtask_tb_spi_master__DOT__io_write__22__d = __Vtask_tb_spi_master__DOT__spi_cs__21__mask;
     __Vtask_tb_spi_master__DOT__io_write__22__a = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__22__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -951,34 +880,30 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__spi_byte__23__b = 5U;
     __Vtask_tb_spi_master__DOT__io_write__24__d = __Vtask_tb_spi_master__DOT__spi_byte__23__b;
     __Vtask_tb_spi_master__DOT__io_write__24__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__24__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -986,70 +911,59 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__25__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__25__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__25__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__23__t = __Vtask_tb_spi_master__DOT__io_read__25__d;
-    __Vtask_tb_spi_master__DOT__spi_byte__23__r = (0xffU 
-                                                   & __Vtask_tb_spi_master__DOT__spi_byte__23__t);
-    vlSelf->tb_spi_master__DOT__j = __Vtask_tb_spi_master__DOT__spi_byte__23__r;
     __Vtask_tb_spi_master__DOT__spi_byte__26__b = 0U;
     __Vtask_tb_spi_master__DOT__io_write__27__d = __Vtask_tb_spi_master__DOT__spi_byte__26__b;
     __Vtask_tb_spi_master__DOT__io_write__27__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__27__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1057,70 +971,62 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__28__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__28__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__28__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__26__t = __Vtask_tb_spi_master__DOT__io_read__28__d;
     __Vtask_tb_spi_master__DOT__spi_byte__26__r = (0xffU 
                                                    & __Vtask_tb_spi_master__DOT__spi_byte__26__t);
-    vlSelf->tb_spi_master__DOT__st = __Vtask_tb_spi_master__DOT__spi_byte__26__r;
+    tb_spi_master__DOT__st = __Vtask_tb_spi_master__DOT__spi_byte__26__r;
     __Vtask_tb_spi_master__DOT__spi_cs__29__mask = 0xfU;
     __Vtask_tb_spi_master__DOT__io_write__30__d = __Vtask_tb_spi_master__DOT__spi_cs__29__mask;
     __Vtask_tb_spi_master__DOT__io_write__30__a = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__30__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1128,28 +1034,25 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__check__31__m = std::string{"T3 WEL not set via master"};
     __Vtask_tb_spi_master__DOT__check__31__cond = (1U 
-                                                   & ((IData)(vlSelf->tb_spi_master__DOT__st) 
+                                                   & ((IData)(tb_spi_master__DOT__st) 
                                                       >> 1U));
     if (([&]() {
                 __Vfunc_tb_spi_master__DOT__tmatch__32__nm 
@@ -1192,9 +1095,8 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__34__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1202,34 +1104,30 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__spi_byte__35__b = 6U;
     __Vtask_tb_spi_master__DOT__io_write__36__d = __Vtask_tb_spi_master__DOT__spi_byte__35__b;
     __Vtask_tb_spi_master__DOT__io_write__36__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__36__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1237,70 +1135,59 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__37__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__37__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__37__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__35__t = __Vtask_tb_spi_master__DOT__io_read__37__d;
-    __Vtask_tb_spi_master__DOT__spi_byte__35__r = (0xffU 
-                                                   & __Vtask_tb_spi_master__DOT__spi_byte__35__t);
-    vlSelf->tb_spi_master__DOT__j = __Vtask_tb_spi_master__DOT__spi_byte__35__r;
     __Vtask_tb_spi_master__DOT__spi_cs__38__mask = 0xfU;
     __Vtask_tb_spi_master__DOT__io_write__39__d = __Vtask_tb_spi_master__DOT__spi_cs__38__mask;
     __Vtask_tb_spi_master__DOT__io_write__39__a = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__39__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1308,34 +1195,30 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__spi_cs__40__mask = 0xeU;
     __Vtask_tb_spi_master__DOT__io_write__41__d = __Vtask_tb_spi_master__DOT__spi_cs__40__mask;
     __Vtask_tb_spi_master__DOT__io_write__41__a = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__41__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1343,34 +1226,30 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__spi_byte__42__b = 2U;
     __Vtask_tb_spi_master__DOT__io_write__43__d = __Vtask_tb_spi_master__DOT__spi_byte__42__b;
     __Vtask_tb_spi_master__DOT__io_write__43__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__43__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1378,70 +1257,59 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__44__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__44__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__44__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__42__t = __Vtask_tb_spi_master__DOT__io_read__44__d;
-    __Vtask_tb_spi_master__DOT__spi_byte__42__r = (0xffU 
-                                                   & __Vtask_tb_spi_master__DOT__spi_byte__42__t);
-    vlSelf->tb_spi_master__DOT__j = __Vtask_tb_spi_master__DOT__spi_byte__42__r;
     __Vtask_tb_spi_master__DOT__spi_byte__45__b = 1U;
     __Vtask_tb_spi_master__DOT__io_write__46__d = __Vtask_tb_spi_master__DOT__spi_byte__45__b;
     __Vtask_tb_spi_master__DOT__io_write__46__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__46__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1449,70 +1317,59 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__47__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__47__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__47__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__45__t = __Vtask_tb_spi_master__DOT__io_read__47__d;
-    __Vtask_tb_spi_master__DOT__spi_byte__45__r = (0xffU 
-                                                   & __Vtask_tb_spi_master__DOT__spi_byte__45__t);
-    vlSelf->tb_spi_master__DOT__j = __Vtask_tb_spi_master__DOT__spi_byte__45__r;
     __Vtask_tb_spi_master__DOT__spi_byte__48__b = 0x23U;
     __Vtask_tb_spi_master__DOT__io_write__49__d = __Vtask_tb_spi_master__DOT__spi_byte__48__b;
     __Vtask_tb_spi_master__DOT__io_write__49__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__49__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1520,70 +1377,59 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__50__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__50__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__50__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__48__t = __Vtask_tb_spi_master__DOT__io_read__50__d;
-    __Vtask_tb_spi_master__DOT__spi_byte__48__r = (0xffU 
-                                                   & __Vtask_tb_spi_master__DOT__spi_byte__48__t);
-    vlSelf->tb_spi_master__DOT__j = __Vtask_tb_spi_master__DOT__spi_byte__48__r;
     __Vtask_tb_spi_master__DOT__spi_byte__51__b = 0x7eU;
     __Vtask_tb_spi_master__DOT__io_write__52__d = __Vtask_tb_spi_master__DOT__spi_byte__51__b;
     __Vtask_tb_spi_master__DOT__io_write__52__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__52__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1591,70 +1437,59 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__53__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__53__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__53__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__51__t = __Vtask_tb_spi_master__DOT__io_read__53__d;
-    __Vtask_tb_spi_master__DOT__spi_byte__51__r = (0xffU 
-                                                   & __Vtask_tb_spi_master__DOT__spi_byte__51__t);
-    vlSelf->tb_spi_master__DOT__j = __Vtask_tb_spi_master__DOT__spi_byte__51__r;
     __Vtask_tb_spi_master__DOT__spi_cs__54__mask = 0xfU;
     __Vtask_tb_spi_master__DOT__io_write__55__d = __Vtask_tb_spi_master__DOT__spi_cs__54__mask;
     __Vtask_tb_spi_master__DOT__io_write__55__a = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__55__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1662,33 +1497,29 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     tb_spi_master__DOT____Vrepeat2 = 0xbb8U;
     while (VL_LTS_III(32, 0U, tb_spi_master__DOT____Vrepeat2)) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           113);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           118);
         tb_spi_master__DOT____Vrepeat2 = (tb_spi_master__DOT____Vrepeat2 
                                           - (IData)(1U));
     }
@@ -1698,9 +1529,8 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__57__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1708,34 +1538,30 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__spi_byte__58__b = 3U;
     __Vtask_tb_spi_master__DOT__io_write__59__d = __Vtask_tb_spi_master__DOT__spi_byte__58__b;
     __Vtask_tb_spi_master__DOT__io_write__59__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__59__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1743,70 +1569,59 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__60__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__60__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__60__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__58__t = __Vtask_tb_spi_master__DOT__io_read__60__d;
-    __Vtask_tb_spi_master__DOT__spi_byte__58__r = (0xffU 
-                                                   & __Vtask_tb_spi_master__DOT__spi_byte__58__t);
-    vlSelf->tb_spi_master__DOT__j = __Vtask_tb_spi_master__DOT__spi_byte__58__r;
     __Vtask_tb_spi_master__DOT__spi_byte__61__b = 1U;
     __Vtask_tb_spi_master__DOT__io_write__62__d = __Vtask_tb_spi_master__DOT__spi_byte__61__b;
     __Vtask_tb_spi_master__DOT__io_write__62__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__62__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1814,70 +1629,59 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__63__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__63__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__63__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__61__t = __Vtask_tb_spi_master__DOT__io_read__63__d;
-    __Vtask_tb_spi_master__DOT__spi_byte__61__r = (0xffU 
-                                                   & __Vtask_tb_spi_master__DOT__spi_byte__61__t);
-    vlSelf->tb_spi_master__DOT__j = __Vtask_tb_spi_master__DOT__spi_byte__61__r;
     __Vtask_tb_spi_master__DOT__spi_byte__64__b = 0x23U;
     __Vtask_tb_spi_master__DOT__io_write__65__d = __Vtask_tb_spi_master__DOT__spi_byte__64__b;
     __Vtask_tb_spi_master__DOT__io_write__65__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__65__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1885,70 +1689,59 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__66__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__66__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__66__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__64__t = __Vtask_tb_spi_master__DOT__io_read__66__d;
-    __Vtask_tb_spi_master__DOT__spi_byte__64__r = (0xffU 
-                                                   & __Vtask_tb_spi_master__DOT__spi_byte__64__t);
-    vlSelf->tb_spi_master__DOT__j = __Vtask_tb_spi_master__DOT__spi_byte__64__r;
     __Vtask_tb_spi_master__DOT__spi_byte__67__b = 0U;
     __Vtask_tb_spi_master__DOT__io_write__68__d = __Vtask_tb_spi_master__DOT__spi_byte__67__b;
     __Vtask_tb_spi_master__DOT__io_write__68__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__68__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -1956,70 +1749,62 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__69__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__69__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__69__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__67__t = __Vtask_tb_spi_master__DOT__io_read__69__d;
     __Vtask_tb_spi_master__DOT__spi_byte__67__r = (0xffU 
                                                    & __Vtask_tb_spi_master__DOT__spi_byte__67__t);
-    vlSelf->tb_spi_master__DOT__b0 = __Vtask_tb_spi_master__DOT__spi_byte__67__r;
+    tb_spi_master__DOT__b0 = __Vtask_tb_spi_master__DOT__spi_byte__67__r;
     __Vtask_tb_spi_master__DOT__spi_cs__70__mask = 0xfU;
     __Vtask_tb_spi_master__DOT__io_write__71__d = __Vtask_tb_spi_master__DOT__spi_cs__70__mask;
     __Vtask_tb_spi_master__DOT__io_write__71__a = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__71__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -2027,30 +1812,27 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__check__72__m = VL_SFORMATF_NX("T4 read-back exp 7E got %02x",
                                                               8,
-                                                              vlSelf->tb_spi_master__DOT__b0) ;
+                                                              tb_spi_master__DOT__b0) ;
     __Vtask_tb_spi_master__DOT__check__72__cond = (0x7eU 
-                                                   == (IData)(vlSelf->tb_spi_master__DOT__b0));
+                                                   == (IData)(tb_spi_master__DOT__b0));
     if (([&]() {
                 __Vfunc_tb_spi_master__DOT__tmatch__73__nm 
                     = __Vtask_tb_spi_master__DOT__check__72__m;
@@ -2092,9 +1874,8 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__75__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -2102,25 +1883,22 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__check__76__m = VL_SFORMATF_NX("T5 CS1 decode exp D got %x",
                                                               4,
                                                               vlSelf->tb_spi_master__DOT__csb) ;
@@ -2167,9 +1945,8 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__79__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -2177,70 +1954,59 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__80__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__80__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__80__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__78__t = __Vtask_tb_spi_master__DOT__io_read__80__d;
-    __Vtask_tb_spi_master__DOT__spi_byte__78__r = (0xffU 
-                                                   & __Vtask_tb_spi_master__DOT__spi_byte__78__t);
-    vlSelf->tb_spi_master__DOT__j = __Vtask_tb_spi_master__DOT__spi_byte__78__r;
     __Vtask_tb_spi_master__DOT__spi_byte__81__b = 0U;
     __Vtask_tb_spi_master__DOT__io_write__82__d = __Vtask_tb_spi_master__DOT__spi_byte__81__b;
     __Vtask_tb_spi_master__DOT__io_write__82__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__82__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -2248,70 +2014,62 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__83__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__83__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__83__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__81__t = __Vtask_tb_spi_master__DOT__io_read__83__d;
     __Vtask_tb_spi_master__DOT__spi_byte__81__r = (0xffU 
                                                    & __Vtask_tb_spi_master__DOT__spi_byte__81__t);
-    vlSelf->tb_spi_master__DOT__b3 = __Vtask_tb_spi_master__DOT__spi_byte__81__r;
+    tb_spi_master__DOT__b3 = __Vtask_tb_spi_master__DOT__spi_byte__81__r;
     __Vtask_tb_spi_master__DOT__spi_byte__84__b = 0U;
     __Vtask_tb_spi_master__DOT__io_write__85__d = __Vtask_tb_spi_master__DOT__spi_byte__84__b;
     __Vtask_tb_spi_master__DOT__io_write__85__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__85__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -2319,70 +2077,62 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__86__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__86__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__86__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__84__t = __Vtask_tb_spi_master__DOT__io_read__86__d;
     __Vtask_tb_spi_master__DOT__spi_byte__84__r = (0xffU 
                                                    & __Vtask_tb_spi_master__DOT__spi_byte__84__t);
-    vlSelf->tb_spi_master__DOT__b2 = __Vtask_tb_spi_master__DOT__spi_byte__84__r;
+    tb_spi_master__DOT__b2 = __Vtask_tb_spi_master__DOT__spi_byte__84__r;
     __Vtask_tb_spi_master__DOT__spi_byte__87__b = 0U;
     __Vtask_tb_spi_master__DOT__io_write__88__d = __Vtask_tb_spi_master__DOT__spi_byte__87__b;
     __Vtask_tb_spi_master__DOT__io_write__88__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__88__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -2390,70 +2140,62 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__89__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__89__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__89__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__87__t = __Vtask_tb_spi_master__DOT__io_read__89__d;
     __Vtask_tb_spi_master__DOT__spi_byte__87__r = (0xffU 
                                                    & __Vtask_tb_spi_master__DOT__spi_byte__87__t);
-    vlSelf->tb_spi_master__DOT__b1 = __Vtask_tb_spi_master__DOT__spi_byte__87__r;
+    tb_spi_master__DOT__b1 = __Vtask_tb_spi_master__DOT__spi_byte__87__r;
     __Vtask_tb_spi_master__DOT__spi_byte__90__b = 0U;
     __Vtask_tb_spi_master__DOT__io_write__91__d = __Vtask_tb_spi_master__DOT__spi_byte__90__b;
     __Vtask_tb_spi_master__DOT__io_write__91__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__91__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -2461,70 +2203,62 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     __Vtask_tb_spi_master__DOT__io_read__92__a = 4U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       66);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       67);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_read__92__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       67);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       68);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           67);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           68);
     }
     __Vtask_tb_spi_master__DOT__io_read__92__d = vlSelf->tb_spi_master__DOT__rdata;
     vlSelf->tb_spi_master__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       68);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       69);
     __Vtask_tb_spi_master__DOT__spi_byte__90__t = __Vtask_tb_spi_master__DOT__io_read__92__d;
     __Vtask_tb_spi_master__DOT__spi_byte__90__r = (0xffU 
                                                    & __Vtask_tb_spi_master__DOT__spi_byte__90__t);
-    vlSelf->tb_spi_master__DOT__b0 = __Vtask_tb_spi_master__DOT__spi_byte__90__r;
+    tb_spi_master__DOT__b0 = __Vtask_tb_spi_master__DOT__spi_byte__90__r;
     __Vtask_tb_spi_master__DOT__spi_cs__93__mask = 0xfU;
     __Vtask_tb_spi_master__DOT__io_write__94__d = __Vtask_tb_spi_master__DOT__spi_cs__93__mask;
     __Vtask_tb_spi_master__DOT__io_write__94__a = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__94__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -2532,36 +2266,33 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->tb_spi_master__DOT__id = (((IData)(vlSelf->tb_spi_master__DOT__b3) 
-                                       << 0x18U) | 
-                                      (((IData)(vlSelf->tb_spi_master__DOT__b2) 
-                                        << 0x10U) | 
-                                       (((IData)(vlSelf->tb_spi_master__DOT__b1) 
-                                         << 8U) | (IData)(vlSelf->tb_spi_master__DOT__b0))));
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
+    tb_spi_master__DOT__id = (((IData)(tb_spi_master__DOT__b3) 
+                               << 0x18U) | (((IData)(tb_spi_master__DOT__b2) 
+                                             << 0x10U) 
+                                            | (((IData)(tb_spi_master__DOT__b1) 
+                                                << 8U) 
+                                               | (IData)(tb_spi_master__DOT__b0))));
     __Vtask_tb_spi_master__DOT__check__95__m = VL_SFORMATF_NX("T5 wireless READ_ID exp 57130001 got %08x",
                                                               32,
-                                                              vlSelf->tb_spi_master__DOT__id) ;
+                                                              tb_spi_master__DOT__id) ;
     __Vtask_tb_spi_master__DOT__check__95__cond = (0x57130001U 
-                                                   == vlSelf->tb_spi_master__DOT__id);
+                                                   == tb_spi_master__DOT__id);
     if (([&]() {
                 __Vfunc_tb_spi_master__DOT__tmatch__96__nm 
                     = __Vtask_tb_spi_master__DOT__check__95__m;
@@ -2603,9 +2334,8 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       61);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       62);
     vlSelf->tb_spi_master__DOT__sel = 1U;
     vlSelf->tb_spi_master__DOT__iomem_addr = __Vtask_tb_spi_master__DOT__io_write__98__a;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0xfU;
@@ -2613,37 +2343,32 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       62);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       63);
     while ((1U & (~ (IData)(vlSelf->tb_spi_master__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_spi_master.clk)", 
-                                                           "system/tb/tb_spi_master.v", 
-                                                           62);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                           63);
     }
     vlSelf->tb_spi_master__DOT__sel = 0U;
     vlSelf->tb_spi_master__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       63);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       64);
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       131);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       138);
     co_await vlSelf->__VtrigSched_ha5cae6dd__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_spi_master.clk)", 
-                                                       "system/tb/tb_spi_master.v", 
-                                                       131);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                                       138);
     __Vtask_tb_spi_master__DOT__check__99__m = std::string{"T6 MISO not pulled high with all slaves deselected"};
     __Vtask_tb_spi_master__DOT__check__99__cond = (1U 
                                                    & ((~ 
@@ -2697,12 +2422,11 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
         VL_WRITEF("RESULT: FAILED (%0d)\n",32,vlSelf->tb_spi_master__DOT__errors);
     }
     if (VL_UNLIKELY((0U != vlSelf->tb_spi_master__DOT__errors))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_spi_master.v:139: Assertion failed in %Ntb_spi_master: spi_master tests failed\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_spi_master.v:146: Assertion failed in %Ntb_spi_master: spi_master tests failed\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("system/tb/tb_spi_master.v", 139, "");
+        VL_STOP_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 146, "");
     }
-    VL_FINISH_MT("system/tb/tb_spi_master.v", 140, "");
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+    VL_FINISH_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 147, "");
 }
 
 VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming__1(Vtb_spi_master___024root* vlSelf) {
@@ -2711,11 +2435,11 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_spi_master___024root___eval_initial__TOP__Vtiming__1\n"); );
     // Body
     co_await vlSelf->__VdlySched.delay(0xba43b7400ULL, 
-                                       nullptr, "system/tb/tb_spi_master.v", 
-                                       143);
-    VL_WRITEF("RESULT: FAILED (timeout)\n[%0t] %%Fatal: tb_spi_master.v:143: Assertion failed in %Ntb_spi_master: watchdog\n",
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
+                                       150);
+    VL_WRITEF("RESULT: FAILED (timeout)\n[%0t] %%Fatal: tb_spi_master.v:150: Assertion failed in %Ntb_spi_master: watchdog\n",
               64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-    VL_STOP_MT("system/tb/tb_spi_master.v", 143, "");
+    VL_STOP_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 150, "");
 }
 
 #ifdef VL_DEBUG

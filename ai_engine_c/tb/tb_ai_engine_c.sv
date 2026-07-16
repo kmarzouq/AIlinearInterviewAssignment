@@ -78,6 +78,7 @@ module tb_ai_engine_c;
 
     // ===================== scoreboard =====================
     int t_prev=0; string t_name="";
+    int cur_test = 0;                  // scenario number, traced -> per-test waveform windows
     string TESTFILT="";                 // +test=<id> (e.g. T1) runs only that scenario
     bit    TSEL=1;
     function automatic bit tmatch(input string nm);
@@ -89,6 +90,7 @@ module tb_ai_engine_c;
     task automatic test(input string name);
         if (t_name!="" && TSEL) $display("      ^-- %0d checks", checks-t_prev);
         t_name=name; t_prev=checks; TSEL=tmatch(name);
+        if (name.len() > 2) cur_test = name.substr(1,2).atoi();   // "T12 ..." -> 12
         if (name!="" && TSEL) $display("%s", name);
     endtask
     task automatic check(input bit cond, input string msg);

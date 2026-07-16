@@ -3,4 +3,4 @@
 checks run : 7
 failures   : 0
 RESULT: ALL TESTS PASSED
-- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v:140: Verilog $finish
+- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v:147: Verilog $finish

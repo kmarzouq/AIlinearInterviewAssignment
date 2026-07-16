@@ -1,6 +1,6 @@
 [afe] samples.csv not found -> fixed 6-sample fallback
 === glitch scenario: can a DETECTED fault be bypassed? ===
-[ai_engine @80735000] C computed the tripping sample in 87 host cycles -> PicoSoC gets the result in 87 clock cycles
+[ai_engine @80735000] C computed the tripping sample in 218 host cycles -> PicoSoC gets the result in 218 clock cycles
 AI engine DETECTED anomaly: code=A1 sample=C8
 VERDICT: FAULT  -> alarm raised (correct)
 

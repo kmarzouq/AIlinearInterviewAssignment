@@ -420,6 +420,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_emfi___024root final : public VerilatedMo
         IData/*31:0*/ tb_emfi__DOT__dut__DOT__afe__DOT__av;
         IData/*31:0*/ tb_emfi__DOT__dut__DOT__afe__DOT__i;
         IData/*31:0*/ tb_emfi__DOT__dut__DOT__afe__DOT__idx;
+        IData/*31:0*/ tb_emfi__DOT__dut__DOT__simc__DOT__step;
         IData/*31:0*/ tb_emfi__DOT__dut__DOT__eeprom__DOT__timing_err_count;
         IData/*23:0*/ tb_emfi__DOT__dut__DOT__eeprom__DOT__addr;
         IData/*31:0*/ tb_emfi__DOT__dut__DOT__eeprom__DOT__wcount;

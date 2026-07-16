@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="878" height="290" viewBox="0 0 878 290" font-family="ui-monospace,Menlo,Consolas,monospace">
+<rect x="0" y="0" width="878" height="290" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="14" y="26" font-size="14" font-weight="700" fill="#1f2328">SPI master — T1</text>
+<text x="864" y="26" font-size="11" fill="#57606a" text-anchor="end">window 75..145 ns</text>
+<line x1="656.3" y1="38" x2="656.3" y2="270" stroke="#1a7f37" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="656.3" y="34" font-size="10" fill="#1a7f37" text-anchor="middle">T1 @125ns</text>
+<text x="132" y="65.0" font-size="12" fill="#1f2328" text-anchor="end">clk</text>
+<line x1="142" y1="82.0" x2="862" y2="82.0" stroke="#eaeef2"/>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,51.0 193.4,51.0 193.4,71.0 244.9,71.0 244.9,51.0 296.3,51.0 296.3,71.0 347.7,71.0 347.7,51.0 399.1,51.0 399.1,71.0 450.6,71.0 450.6,51.0 502.0,51.0 502.0,71.0 553.4,71.0 553.4,51.0 604.9,51.0 604.9,71.0 656.3,71.0 656.3,51.0 707.7,51.0 707.7,71.0 759.1,71.0 759.1,51.0 810.6,51.0 810.6,71.0 862.0,71.0 862.0,51.0 862.0,51.0"/>
+<text x="132" y="107.0" font-size="12" fill="#1f2328" text-anchor="end">hold</text>
+<line x1="142" y1="124.0" x2="862" y2="124.0" stroke="#eaeef2"/>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,113.0 656.3,113.0 656.3,93.0 862.0,93.0"/>
+<text x="132" y="149.0" font-size="12" fill="#1f2328" text-anchor="end">bus_req</text>
+<line x1="142" y1="166.0" x2="862" y2="166.0" stroke="#eaeef2"/>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,155.0 656.3,155.0 656.3,135.0 862.0,135.0"/>
+<text x="132" y="191.0" font-size="12" fill="#1f2328" text-anchor="end">csb</text>
+<line x1="142" y1="208.0" x2="862" y2="208.0" stroke="#eaeef2"/>
+<line x1="142" y1="177.0" x2="862" y2="177.0" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="142" y1="197.0" x2="862" y2="197.0" stroke="#8c959f" stroke-width="1.2"/>
+<text x="399.1" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">F</text>
+<path d="M652.3 177.0 L660.3 197.0 M652.3 197.0 L660.3 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="759.1" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">E</text>
+<text x="132" y="233.0" font-size="12" fill="#1f2328" text-anchor="end">cur_test</text>
+<line x1="142" y1="250.0" x2="862" y2="250.0" stroke="#eaeef2"/>
+<line x1="142" y1="219.0" x2="862" y2="219.0" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="142" y1="239.0" x2="862" y2="239.0" stroke="#8c959f" stroke-width="1.2"/>
+<text x="347.7" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">00000000</text>
+<path d="M549.4 219.0 L557.4 239.0 M549.4 239.0 L557.4 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="707.7" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">00000001</text>
+<path d="M858.0 219.0 L866.0 239.0 M858.0 239.0 L866.0 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<line x1="142.0" y1="266" x2="142.0" y2="271" stroke="#d0d7de"/>
+<text x="142.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">75</text>
+<line x1="286.0" y1="266" x2="286.0" y2="271" stroke="#d0d7de"/>
+<text x="286.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">89</text>
+<line x1="430.0" y1="266" x2="430.0" y2="271" stroke="#d0d7de"/>
+<text x="430.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">103</text>
+<line x1="574.0" y1="266" x2="574.0" y2="271" stroke="#d0d7de"/>
+<text x="574.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">117</text>
+<line x1="718.0" y1="266" x2="718.0" y2="271" stroke="#d0d7de"/>
+<text x="718.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">131</text>
+<line x1="862.0" y1="266" x2="862.0" y2="271" stroke="#d0d7de"/>
+<text x="862.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">145</text>
+<text x="858" y="282" font-size="10" fill="#57606a">ns</text>
+</svg>

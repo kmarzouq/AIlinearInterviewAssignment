@@ -13,14 +13,6 @@ VL_ATTR_COLD void Vtb_spi_master___024root___eval_static(Vtb_spi_master___024roo
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_spi_master___024root___eval_static\n"); );
     // Body
     Vtb_spi_master___024root___eval_static__TOP(vlSelf);
-    vlSelf->__Vm_traceActivity[7U] = 1U;
-    vlSelf->__Vm_traceActivity[6U] = 1U;
-    vlSelf->__Vm_traceActivity[5U] = 1U;
-    vlSelf->__Vm_traceActivity[4U] = 1U;
-    vlSelf->__Vm_traceActivity[3U] = 1U;
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->__Vm_traceActivity[1U] = 1U;
-    vlSelf->__Vm_traceActivity[0U] = 1U;
 }
 
 VL_ATTR_COLD void Vtb_spi_master___024root___eval_static__TOP(Vtb_spi_master___024root* vlSelf) {
@@ -44,6 +36,8 @@ VL_ATTR_COLD void Vtb_spi_master___024root___eval_initial__TOP(Vtb_spi_master___
     Vtb_spi_master__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_spi_master___024root___eval_initial__TOP\n"); );
     // Init
+    IData/*31:0*/ tb_spi_master__DOT__eep__DOT__unnamedblk1__DOT__i;
+    tb_spi_master__DOT__eep__DOT__unnamedblk1__DOT__i = 0;
     IData/*31:0*/ __Vilp;
     // Body
     vlSelf->tb_spi_master__DOT__eep__DOT__wip = 0U;
@@ -69,13 +63,12 @@ VL_ATTR_COLD void Vtb_spi_master___024root___eval_initial__TOP(Vtb_spi_master___
         vlSelf->tb_spi_master__DOT__eep__DOT__wtouch[__Vilp] = 0U;
         __Vilp = ((IData)(1U) + __Vilp);
     }
-    vlSelf->tb_spi_master__DOT__eep__DOT__timing_err_count = 0U;
-    vlSelf->tb_spi_master__DOT__eep__DOT__unnamedblk1__DOT__i = 0U;
-    while (VL_GTS_III(32, 0x8000U, vlSelf->tb_spi_master__DOT__eep__DOT__unnamedblk1__DOT__i)) {
+    tb_spi_master__DOT__eep__DOT__unnamedblk1__DOT__i = 0U;
+    while (VL_GTS_III(32, 0x8000U, tb_spi_master__DOT__eep__DOT__unnamedblk1__DOT__i)) {
         vlSelf->tb_spi_master__DOT__eep__DOT__mem[(0x7fffU 
-                                                   & vlSelf->tb_spi_master__DOT__eep__DOT__unnamedblk1__DOT__i)] = 0xffU;
-        vlSelf->tb_spi_master__DOT__eep__DOT__unnamedblk1__DOT__i 
-            = ((IData)(1U) + vlSelf->tb_spi_master__DOT__eep__DOT__unnamedblk1__DOT__i);
+                                                   & tb_spi_master__DOT__eep__DOT__unnamedblk1__DOT__i)] = 0xffU;
+        tb_spi_master__DOT__eep__DOT__unnamedblk1__DOT__i 
+            = ((IData)(1U) + tb_spi_master__DOT__eep__DOT__unnamedblk1__DOT__i);
     }
     vlSelf->tb_spi_master__DOT__wl__DOT__cfg[0U] = 0U;
     vlSelf->tb_spi_master__DOT__wl__DOT__cfg[1U] = 0U;
@@ -85,7 +78,6 @@ VL_ATTR_COLD void Vtb_spi_master___024root___eval_initial__TOP(Vtb_spi_master___
     vlSelf->tb_spi_master__DOT__wl__DOT__cfg[5U] = 0U;
     vlSelf->tb_spi_master__DOT__wl__DOT__cfg[6U] = 0U;
     vlSelf->tb_spi_master__DOT__wl__DOT__cfg[7U] = 0U;
-    vlSelf->tb_spi_master__DOT__wl__DOT__unnamedblk1__DOT__i = 8U;
     vlSelf->tb_spi_master__DOT__wl__DOT__f_busy = 0U;
     vlSelf->tb_spi_master__DOT__wl__DOT__f_done = 0U;
     vlSelf->tb_spi_master__DOT__wl__DOT__f_err = 0U;
@@ -106,9 +98,6 @@ VL_ATTR_COLD void Vtb_spi_master___024root___eval_initial__TOP(Vtb_spi_master___
     vlSelf->tb_spi_master__DOT__wl__DOT__tx_cnt = 0U;
     vlSelf->tb_spi_master__DOT__wl__DOT__so_oe = 0U;
     vlSelf->tb_spi_master__DOT__wl__DOT__so_bit = 0U;
-    vlSelf->tb_spi_master__DOT__wl__DOT__irq = 0U;
-    vlSelf->tb_spi_master__DOT__eep__DOT__t_si_change 
-        = VL_TIME_UNITED_D(1000);
 }
 
 VL_ATTR_COLD void Vtb_spi_master___024root___eval_final(Vtb_spi_master___024root* vlSelf) {
@@ -138,7 +127,7 @@ VL_ATTR_COLD void Vtb_spi_master___024root___eval_settle(Vtb_spi_master___024roo
 #ifdef VL_DEBUG
             Vtb_spi_master___024root___dump_triggers__stl(vlSelf);
 #endif
-            VL_FATAL_MT("system/tb/tb_spi_master.v", 14, "", "Settle region did not converge.");
+            VL_FATAL_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 14, "", "Settle region did not converge.");
         }
         __VstlIterCount = ((IData)(1U) + __VstlIterCount);
         __VstlContinue = 0U;
@@ -207,14 +196,6 @@ VL_ATTR_COLD void Vtb_spi_master___024root___eval_stl(Vtb_spi_master___024root* 
     // Body
     if ((1ULL & vlSelf->__VstlTriggered.word(0U))) {
         Vtb_spi_master___024root___stl_sequent__TOP__0(vlSelf);
-        vlSelf->__Vm_traceActivity[7U] = 1U;
-        vlSelf->__Vm_traceActivity[6U] = 1U;
-        vlSelf->__Vm_traceActivity[5U] = 1U;
-        vlSelf->__Vm_traceActivity[4U] = 1U;
-        vlSelf->__Vm_traceActivity[3U] = 1U;
-        vlSelf->__Vm_traceActivity[2U] = 1U;
-        vlSelf->__Vm_traceActivity[1U] = 1U;
-        vlSelf->__Vm_traceActivity[0U] = 1U;
     }
 }
 
@@ -338,14 +319,6 @@ VL_ATTR_COLD void Vtb_spi_master___024root___ctor_var_reset(Vtb_spi_master___024
     vlSelf->tb_spi_master__DOT____Vcellinp__wl__cs_n = VL_RAND_RESET_I(1);
     vlSelf->tb_spi_master__DOT__checks = VL_RAND_RESET_I(32);
     vlSelf->tb_spi_master__DOT__errors = VL_RAND_RESET_I(32);
-    vlSelf->tb_spi_master__DOT__j = VL_RAND_RESET_I(8);
-    vlSelf->tb_spi_master__DOT__st = VL_RAND_RESET_I(8);
-    vlSelf->tb_spi_master__DOT__b0 = VL_RAND_RESET_I(8);
-    vlSelf->tb_spi_master__DOT__b1 = VL_RAND_RESET_I(8);
-    vlSelf->tb_spi_master__DOT__b2 = VL_RAND_RESET_I(8);
-    vlSelf->tb_spi_master__DOT__b3 = VL_RAND_RESET_I(8);
-    vlSelf->tb_spi_master__DOT__id = VL_RAND_RESET_I(32);
-    vlSelf->tb_spi_master__DOT__i = VL_RAND_RESET_I(32);
     vlSelf->tb_spi_master__DOT__so__en0 = 0;
     vlSelf->tb_spi_master__DOT__so__en1 = 0;
     vlSelf->tb_spi_master__DOT__spim__DOT__state = VL_RAND_RESET_I(2);
@@ -353,8 +326,6 @@ VL_ATTR_COLD void Vtb_spi_master___024root___ctor_var_reset(Vtb_spi_master___024
     vlSelf->tb_spi_master__DOT__spim__DOT__shreg = VL_RAND_RESET_I(8);
     vlSelf->tb_spi_master__DOT__spim__DOT__rxreg = VL_RAND_RESET_I(8);
     vlSelf->tb_spi_master__DOT__spim__DOT__dc = VL_RAND_RESET_I(16);
-    vlSelf->tb_spi_master__DOT__spim__DOT__hold = VL_RAND_RESET_I(1);
-    vlSelf->tb_spi_master__DOT__eep__DOT__timing_err_count = VL_RAND_RESET_I(32);
     for (int __Vi0 = 0; __Vi0 < 32768; ++__Vi0) {
         vlSelf->tb_spi_master__DOT__eep__DOT__mem[__Vi0] = VL_RAND_RESET_I(8);
     }
@@ -383,16 +354,7 @@ VL_ATTR_COLD void Vtb_spi_master___024root___ctor_var_reset(Vtb_spi_master___024
     }
     vlSelf->tb_spi_master__DOT__eep__DOT__wcount = 0;
     vlSelf->tb_spi_master__DOT__eep__DOT__waddr = VL_RAND_RESET_I(24);
-    vlSelf->tb_spi_master__DOT__eep__DOT__t_cs_fall = 0;
-    vlSelf->tb_spi_master__DOT__eep__DOT__t_sck_rise = 0;
-    vlSelf->tb_spi_master__DOT__eep__DOT__t_sck_fall = 0;
-    vlSelf->tb_spi_master__DOT__eep__DOT__t_si_change = 0;
-    vlSelf->tb_spi_master__DOT__eep__DOT__first_sck = VL_RAND_RESET_I(1);
-    vlSelf->tb_spi_master__DOT__eep__DOT__unnamedblk1__DOT__i = VL_RAND_RESET_I(32);
-    vlSelf->tb_spi_master__DOT__eep__DOT__unnamedblk2__DOT__i = VL_RAND_RESET_I(32);
-    vlSelf->tb_spi_master__DOT__eep__DOT__unnamedblk3__DOT__i = VL_RAND_RESET_I(32);
     vlSelf->tb_spi_master__DOT__eep__DOT__unnamedblk3__DOT__base = 0;
-    vlSelf->tb_spi_master__DOT__wl__DOT__irq = VL_RAND_RESET_I(1);
     for (int __Vi0 = 0; __Vi0 < 8; ++__Vi0) {
         vlSelf->tb_spi_master__DOT__wl__DOT__cfg[__Vi0] = VL_RAND_RESET_I(8);
     }
@@ -431,7 +393,6 @@ VL_ATTR_COLD void Vtb_spi_master___024root___ctor_var_reset(Vtb_spi_master___024
     vlSelf->tb_spi_master__DOT__wl__DOT__tx_cnt = VL_RAND_RESET_I(3);
     vlSelf->tb_spi_master__DOT__wl__DOT__so_oe = VL_RAND_RESET_I(1);
     vlSelf->tb_spi_master__DOT__wl__DOT__so_bit = VL_RAND_RESET_I(1);
-    vlSelf->tb_spi_master__DOT__wl__DOT__unnamedblk1__DOT__i = VL_RAND_RESET_I(32);
     vlSelf->tb_spi_master__DOT__wl__DOT__unnamedblk2__DOT__i = VL_RAND_RESET_I(32);
     vlSelf->tb_spi_master__DOT__wl__DOT__unnamedblk2__DOT__nbytes = 0;
     vlSelf->tb_spi_master__DOT__wl__DOT__unnamedblk2__DOT__slot = 0;
@@ -446,7 +407,4 @@ VL_ATTR_COLD void Vtb_spi_master___024root___ctor_var_reset(Vtb_spi_master___024
     vlSelf->__Vtrigprevexpr___TOP__tb_spi_master__DOT____Vcellinp__wl__cs_n__0 = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigprevexpr_hbaf5837c__0 = VL_RAND_RESET_I(1);
     vlSelf->__VactDidInit = 0;
-    for (int __Vi0 = 0; __Vi0 < 8; ++__Vi0) {
-        vlSelf->__Vm_traceActivity[__Vi0] = 0;
-    }
 }

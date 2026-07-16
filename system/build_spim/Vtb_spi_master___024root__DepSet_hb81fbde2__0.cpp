@@ -18,7 +18,6 @@ void Vtb_spi_master___024root___eval_initial(Vtb_spi_master___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_spi_master___024root___eval_initial\n"); );
     // Body
     Vtb_spi_master___024root___eval_initial__TOP(vlSelf);
-    vlSelf->__Vm_traceActivity[1U] = 1U;
     Vtb_spi_master___024root___eval_initial__TOP__Vtiming__0(vlSelf);
     Vtb_spi_master___024root___eval_initial__TOP__Vtiming__1(vlSelf);
     Vtb_spi_master___024root___eval_initial__TOP__Vtiming__2(vlSelf);
@@ -62,13 +61,13 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
             co_await vlSelf->__VtrigSched_h2ac2bc0e__0.trigger(1U, 
                                                                nullptr, 
                                                                "@([changed] (((~ (tb_spi_master.wl.cfg[3'h0])[2]) & (32'sh0 < tb_spi_master.wl.fifo_count)) & (~ tb_spi_master.wl.f_busy)))", 
-                                                               "wireless_tx/rtl/wireless_tx_spi.sv", 
+                                                               "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/wireless_tx/rtl/wireless_tx_spi.sv", 
                                                                222);
         }
         vlSelf->tb_spi_master__DOT__wl__DOT__f_busy = 1U;
         co_await vlSelf->__VdlySched.delay(0x1312d00ULL, 
                                            nullptr, 
-                                           "wireless_tx/rtl/wireless_tx_spi.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/wireless_tx/rtl/wireless_tx_spi.sv", 
                                            224);
         if ((1U == vlSelf->tb_spi_master__DOT__wl__DOT__cfg
              [1U])) {
@@ -103,10 +102,6 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
             = (vlSelf->tb_spi_master__DOT__wl__DOT__fifo_count 
                - (IData)(1U));
         vlSelf->tb_spi_master__DOT__wl__DOT__f_busy = 0U;
-        if ((1U & vlSelf->tb_spi_master__DOT__wl__DOT__cfg
-             [0U])) {
-            vlSelf->tb_spi_master__DOT__wl__DOT__irq = 1U;
-        }
     }
 }
 
@@ -118,7 +113,7 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
     while (1U) {
         co_await vlSelf->__VdlySched.delay(0x1388ULL, 
                                            nullptr, 
-                                           "system/tb/tb_spi_master.v", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 
                                            16);
         vlSelf->tb_spi_master__DOT__clk = (1U & (~ (IData)(vlSelf->tb_spi_master__DOT__clk)));
     }
@@ -133,12 +128,12 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_master___024root___eval_initial__TOP__Vtiming_
         co_await vlSelf->__VtrigSched_h6cc28c14__0.trigger(0U, 
                                                            nullptr, 
                                                            "@([event] tb_spi_master.eep.ev_twc)", 
-                                                           "eeprom_model/rtl/spi_eeprom_25lcxx.sv", 
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/rtl/spi_eeprom_25lcxx.sv", 
                                                            288);
         vlSelf->tb_spi_master__DOT__eep__DOT__wip = 1U;
         co_await vlSelf->__VdlySched.delay(0x1312d00ULL, 
                                            nullptr, 
-                                           "eeprom_model/rtl/spi_eeprom_25lcxx.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/rtl/spi_eeprom_25lcxx.sv", 
                                            290);
         vlSelf->tb_spi_master__DOT__eep__DOT__wip = 0U;
         vlSelf->tb_spi_master__DOT__eep__DOT__wel = 0U;
@@ -224,11 +219,9 @@ VL_INLINE_OPT void Vtb_spi_master___024root___nba_sequent__TOP__0(Vtb_spi_master
                     if ((0xfU != (0xfU & vlSelf->tb_spi_master__DOT__iomem_wdata))) {
                         __Vdly__tb_spi_master__DOT__csb 
                             = (0xfU & vlSelf->tb_spi_master__DOT__iomem_wdata);
-                        vlSelf->tb_spi_master__DOT__spim__DOT__hold = 1U;
                         __Vdly__tb_spi_master__DOT__ready = 1U;
                     } else {
                         __Vdly__tb_spi_master__DOT__csb = 0xfU;
-                        vlSelf->tb_spi_master__DOT__spim__DOT__hold = 0U;
                         vlSelf->tb_spi_master__DOT__rdata = 0xfU;
                         __Vdly__tb_spi_master__DOT__ready = 1U;
                     }
@@ -296,7 +289,6 @@ VL_INLINE_OPT void Vtb_spi_master___024root___nba_sequent__TOP__0(Vtb_spi_master
         __Vdly__tb_spi_master__DOT__spim__DOT__bitcnt = 0U;
         __Vdly__tb_spi_master__DOT__spim__DOT__dc = 0U;
         vlSelf->tb_spi_master__DOT__rdata = 0U;
-        vlSelf->tb_spi_master__DOT__spim__DOT__hold = 0U;
     }
     vlSelf->tb_spi_master__DOT__ready = __Vdly__tb_spi_master__DOT__ready;
     vlSelf->tb_spi_master__DOT__spim__DOT__bitcnt = __Vdly__tb_spi_master__DOT__spim__DOT__bitcnt;
@@ -313,7 +305,6 @@ VL_INLINE_OPT void Vtb_spi_master___024root___nba_sequent__TOP__1(Vtb_spi_master
     // Init
     IData/*31:0*/ __Vilp;
     // Body
-    vlSelf->tb_spi_master__DOT__eep__DOT__unnamedblk2__DOT__i = 0x40U;
     __Vilp = 0U;
     while ((__Vilp <= 0x3fU)) {
         vlSelf->tb_spi_master__DOT__eep__DOT__wtouch[__Vilp] = 0U;
@@ -1785,7 +1776,6 @@ VL_INLINE_OPT void Vtb_spi_master___024root___nba_sequent__TOP__2(Vtb_spi_master
                     = vlSelf->tb_spi_master__DOT__eep__DOT__wbuf
                     [0U];
             }
-            vlSelf->tb_spi_master__DOT__eep__DOT__unnamedblk3__DOT__i = 0x40U;
             vlSelf->tb_spi_master__DOT__eep__DOT__ev_twc.fire();
             if (vlSelf->tb_spi_master__DOT__eep__DOT__wtouch
                 [1U]) {
@@ -2361,17 +2351,9 @@ VL_INLINE_OPT void Vtb_spi_master___024root___nba_sequent__TOP__4(Vtb_spi_master
                 != (IData)(vlSelf->tb_spi_master__DOT__wl__DOT__unnamedblk2__DOT__crc_rx)))) {
             vlSelf->tb_spi_master__DOT__wl__DOT__f_err = 1U;
             vlSelf->tb_spi_master__DOT__wl__DOT__rescode = 0x15U;
-            if ((1U & vlSelf->tb_spi_master__DOT__wl__DOT__cfg
-                 [0U])) {
-                vlSelf->tb_spi_master__DOT__wl__DOT__irq = 1U;
-            }
         } else if (VL_LTES_III(32, 4U, vlSelf->tb_spi_master__DOT__wl__DOT__fifo_count)) {
             vlSelf->tb_spi_master__DOT__wl__DOT__f_err = 1U;
             vlSelf->tb_spi_master__DOT__wl__DOT__rescode = 0x15U;
-            if ((1U & vlSelf->tb_spi_master__DOT__wl__DOT__cfg
-                 [0U])) {
-                vlSelf->tb_spi_master__DOT__wl__DOT__irq = 1U;
-            }
         } else {
             vlSelf->tb_spi_master__DOT__wl__DOT__unnamedblk2__DOT__slot 
                 = VL_MODDIVS_III(32, (vlSelf->tb_spi_master__DOT__wl__DOT__fifo_head 
@@ -2397,7 +2379,6 @@ VL_INLINE_OPT void Vtb_spi_master___024root___nba_sequent__TOP__4(Vtb_spi_master
     } else if ((0x50U == (IData)(vlSelf->tb_spi_master__DOT__wl__DOT__cmd))) {
         vlSelf->tb_spi_master__DOT__wl__DOT__f_done = 0U;
         vlSelf->tb_spi_master__DOT__wl__DOT__f_err = 0U;
-        vlSelf->tb_spi_master__DOT__wl__DOT__irq = 0U;
     }
     vlSelf->tb_spi_master__DOT__wl__DOT__cmd = 0U;
 }
@@ -2526,14 +2507,10 @@ VL_INLINE_OPT void Vtb_spi_master___024root___nba_sequent__TOP__6(Vtb_spi_master
                                 vlSelf->tb_spi_master__DOT__wl__DOT__f_done = 0U;
                                 vlSelf->tb_spi_master__DOT__wl__DOT__f_err = 0U;
                                 vlSelf->tb_spi_master__DOT__wl__DOT__rescode = 0U;
-                                vlSelf->tb_spi_master__DOT__wl__DOT__irq = 0U;
                             }
                             vlSelf->tb_spi_master__DOT__wl__DOT__cfg[0U] 
                                 = (0xfdU & vlSelf->tb_spi_master__DOT__wl__DOT__cfg
                                    [0U]);
-                            if ((1U & (~ (IData)(__Vtask_tb_spi_master__DOT__wl__DOT__apply_cfg__104__d)))) {
-                                vlSelf->tb_spi_master__DOT__wl__DOT__irq = 0U;
-                            }
                         }
                     } else {
                         vlSelf->tb_spi_master__DOT__wl__DOT__cfg_addr 
@@ -2749,35 +2726,30 @@ void Vtb_spi_master___024root___eval_nba(Vtb_spi_master___024root* vlSelf) {
     // Body
     if ((1ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_spi_master___024root___nba_sequent__TOP__0(vlSelf);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
     }
     if ((2ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_spi_master___024root___nba_sequent__TOP__1(vlSelf);
     }
     if ((0x10ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_spi_master___024root___nba_sequent__TOP__2(vlSelf);
-        vlSelf->__Vm_traceActivity[4U] = 1U;
     }
     if ((0x20ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_spi_master___024root___nba_sequent__TOP__3(vlSelf);
     }
     if ((0x40ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_spi_master___024root___nba_sequent__TOP__4(vlSelf);
-        vlSelf->__Vm_traceActivity[5U] = 1U;
     }
     if ((8ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_spi_master___024root___nba_sequent__TOP__5(vlSelf);
     }
     if ((4ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_spi_master___024root___nba_sequent__TOP__6(vlSelf);
-        vlSelf->__Vm_traceActivity[6U] = 1U;
     }
     if ((0x1c4ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_spi_master___024root___act_comb__TOP__0(vlSelf);
     }
     if ((1ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_spi_master___024root___nba_sequent__TOP__7(vlSelf);
-        vlSelf->__Vm_traceActivity[7U] = 1U;
     }
     if ((0x290ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_spi_master___024root___act_comb__TOP__1(vlSelf);
@@ -2884,7 +2856,7 @@ void Vtb_spi_master___024root___eval(Vtb_spi_master___024root* vlSelf) {
 #ifdef VL_DEBUG
             Vtb_spi_master___024root___dump_triggers__nba(vlSelf);
 #endif
-            VL_FATAL_MT("system/tb/tb_spi_master.v", 14, "", "NBA region did not converge.");
+            VL_FATAL_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 14, "", "NBA region did not converge.");
         }
         __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
         __VnbaContinue = 0U;
@@ -2895,7 +2867,7 @@ void Vtb_spi_master___024root___eval(Vtb_spi_master___024root* vlSelf) {
 #ifdef VL_DEBUG
                 Vtb_spi_master___024root___dump_triggers__act(vlSelf);
 #endif
-                VL_FATAL_MT("system/tb/tb_spi_master.v", 14, "", "Active region did not converge.");
+                VL_FATAL_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_spi_master.v", 14, "", "Active region did not converge.");
             }
             vlSelf->__VactIterCount = ((IData)(1U) 
                                        + vlSelf->__VactIterCount);

@@ -29,7 +29,7 @@ simulator through **DPI-C**.
   - [5.4 Analog Front End (AFE)](#54-analog-front-end-afe)
   - [5.5 Boot ROM + boot stub](#55-boot-rom--boot-stub)
   - [5.6 SPI master](#56-spi-master)
-  - [5.7 SPI bus arbiter + contention test](#57-spi-bus-arbiter--contention-test)
+  - [5.7 SPI bus arbiter + contention](#57-spi-bus-arbiter--contention)
 - [6. Firmware & system integration](#6-firmware--system-integration)
 - [7. Security fault-injection experiments](#7-security-fault-injection-experiments)
 - [8. Coverage tests (the harder scenarios)](#8-coverage-tests-the-harder-scenarios)
@@ -72,6 +72,14 @@ SPI-master 7, contention 11 checks — 0 failures); the system run passes on **r
 rv32e** with the golden match `8E@35`; all four fault-injection studies reproduce their
 vulnerability; and the coverage suite passes all ten hard scenarios plus brown-out/reset
 recovery.
+
+**Every test has a captured waveform.** All **93** waveforms in this document are rendered
+from real Verilator VCDs by [tools/vcd_wave.py](tools/vcd_wave.py) and windowed to the exact
+scenario they illustrate — 67 per-test (EEPROM 18, AI 19, wireless 16, AFE 4, SPI-master 6,
+contention 4), 11 per firmware step, 10 per coverage scenario, and 5 fault injections.
+Regenerate them all with `bash tools/gen_test_svgs.sh`. Each testbench traces a scenario
+marker (`cur_test` in the device benches; `sim_ctrl`'s `STEP` register, stamped by the
+firmware, for the system and coverage runs) which is what the renderer windows on.
 
 ---
 
@@ -240,9 +248,30 @@ SV `string` + a `$fgets`-driven loop. UVM was ruled out (needs a commercial simu
 
 ## 5. Component designs, interfaces, tests & waveforms
 
-Each subsection gives the **design**, an **I/O table** (every port and what it wires to),
-the **tests** (what, why, expected behavior, how implemented — including fault injection),
-and a **waveform** (rendered from a Verilator VCD, with `clk`).
+Each subsection gives the **design**, an **I/O table** naming every interface and what it
+wires to, and a **per-test table** — for every scenario: what defect it is hunting, how it
+is implemented, and the expected result — followed by **one captured waveform per test**.
+
+Every waveform is rendered from a real Verilator VCD by
+[tools/vcd_wave.py](tools/vcd_wave.py), windowed to exactly that scenario via a traced
+`cur_test` marker (see [tools/gen_test_svgs.sh](tools/gen_test_svgs.sh)); regenerate them
+all with `bash tools/gen_test_svgs.sh`.
+
+**What each waveform shows.** The clock, plus **every signal that actually changes in that
+window — interface *and* internal**. Each render is handed a generous pool of candidates (the
+device pins, but also the state machines, latches, counters and shift registers inside the
+DUT) and `--active-only` drops any lane that is constant across the window. So the lanes
+differ from test to test *because the behaviour does*: the EEPROM's write test surfaces the
+`wel` latch, `cmd`, `bit_cnt` and the `rx` shift register; its `Twc` test surfaces `wip`; the
+AI engine's detection test surfaces `f_anom`/`res`/`proc_cycles`. Nothing constant is drawn,
+so no waveform is padded with flat lines.
+
+**A note on the clock lane:** the EEPROM / AI / wireless benches are *pure SPI* benches with
+no system clock — **`sck` is the clock** and is shown on every one of their waveforms. The
+AFE / SPI-master / contention / system / coverage benches are synchronous and show the system
+**`clk`**. In the system and coverage runs, peripheral internals are named by instance
+(`eeprom.wip`, `aieng.f_anom`, `wtx.fifo_count`, `spim.state`, `afe.idx`) since several
+modules share leaf signal names.
 
 ### 5.1 SPI EEPROM (Microchip 25LCxxx)
 
@@ -257,24 +286,63 @@ block protection (BP1:BP0), the `HOLD` pause, `WPEN`+`WP̅` status protection, a
 checkers. On real silicon `Twc` is **5 ms** — enormous next to a real-time sensor stream, so
 it is an overflow/timeout hazard the system exercises.
 
-| Port | Dir | Wired to | Notes |
+| Interface | Port | Dir | Wired to |
 |---|---|---|---|
-| `sck` | in | shared **SCK** | mode 0/3 |
-| `si` | in | shared **MOSI** | commands + write data (latched on SCK↑) |
-| `so` | out | shared **MISO** (Hi-Z when deselected) | read data (changes on SCK↓) |
-| `cs_n` | in | **`csb[0]`** | active-low select |
-| `wp_n`, `hold_n` | in | tied `1` | write-protect / hold disabled at top level |
-| params | — | `INIT_FILE`, `TWC`, `TIMING_CHECKS` | image + write-cycle time |
+| SPI clock | `sck` | in | shared **SCK** (mode 0/3) |
+| SPI data-in | `si` | in | shared **MOSI** — commands + write data, latched on SCK↑ |
+| SPI data-out | `so` | out | shared **MISO** — read data on SCK↓; **Hi-Z when deselected** |
+| Chip select | `cs_n` | in | **`csb[0]`** from the SPI master (active low) |
+| Write protect | `wp_n` | in | tied `1` at top level |
+| Hold | `hold_n` | in | tied `1` at top level (exercised in T11) |
+| Timing errors | `timing_err_count` | out | bench-only observability (`tec`) |
+| Params | `INIT_FILE`, `TWC`, `TIMING_CHECKS` | — | image / write-cycle time / checker enable |
 
-**Tests (18 scenarios → 498 checks).** Directed T1–T4 (power-on status, WREN/WRDI latch,
-byte write with WEL-during-cycle timing); **fault injection** T5 (write without WREN →
-ignored), T7 (page-boundary **wrap + rollover overwrite**), T10/T14 (block-protected write
-rejected at the exact boundary, every BP mode), T13 (WPEN+WP̅ blocks WRSR), T16 (only RDSR
-serviced during Twc); timing T8 (WIP-high ≈ Twc), T17/T18 (no false alarms / a deliberate
-out-of-spec clock **is** caught); and a 60-iteration constrained-random soak (T12) scored
-against a shadow memory. Each corner that trips real firmware is covered explicitly.
+**Verification:** SPI-master BFM + a **golden shadow memory**; 18 scenarios, **498 checks, 0 failures**.
 
-![SPI EEPROM waveform: byte write then Twc](docs/waveforms/blk_eeprom.svg)
+| # | What it hunts | How it's implemented | Expected |
+|---|---|---|---|
+| **T1** | Wrong power-on state (a part that boots write-enabled or busy is unsafe) | `RDSR` immediately after power-on | status `0x00` (WIP=0, WEL=0) |
+| **T2** | `WREN` not arming the write-enable latch | `WREN`, then `RDSR` | `WEL=1` |
+| **T3** | `WRDI` not disarming it (would leave writes armed) | `WRDI`, then `RDSR` | `WEL=0` |
+| **T4** | Basic write/read datapath + address decode | `WREN`→`WRITE`→wait `Twc`→`READ` | byte reads back; shadow matches |
+| **T5** | **Fault:** a write accepted *without* `WREN` (silent corruption) | `WRITE` with no preceding `WREN` | array **unchanged** (`FF`) |
+| **T6** | Page-write datapath across a full page | `WREN`→`WRITE` 64 bytes→`Twc`→verify | all 64 bytes match shadow |
+| **T7** | **Fault:** page-boundary **wrap** (DS22040A §2.3 — data silently overwrites the page start) | write past the page end, then verify both the wrapped tail and the overwritten head | wraps within page; head **overwritten** |
+| **T8** | Write-cycle timing wrong (firmware must not poll too early) | timestamp `WIP` high→low via `RDSR` | WIP-high duration ≈ `TWC` |
+| **T9** | Sequential read roll-over at the top of the array | `READ` past the last address | address wraps to `0x0000` |
+| **T10** | **Fault:** block protection not enforced | `WRSR` sets BP1:BP0, then write inside/outside the protected region | protected write rejected; unprotected succeeds |
+| **T11** | **Priority/contention:** `HOLD` not pausing a transfer (the datasheet's mechanism for servicing a higher-priority interrupt mid-transfer) | drive `hold_n` low mid-`READ`, then release | transfer **pauses** then resumes with correct data |
+| **T12** | Corner cases the directed tests miss | 60-iteration constrained-random soak (random addr/len writes+reads) scored against the shadow | every byte matches (266 checks) |
+| **T13** | **Fault:** `WPEN`+`WP̅` status protection not enforced | assert WPEN, drive `wp_n` low, attempt `WRSR` | `WRSR` **rejected** |
+| **T14** | A BP boundary off-by-one (protects one byte too many/few) | sweep **all** BP combinations, write just below and exactly at each boundary | below → written; at → unchanged |
+| **T15** | Reads incorrectly page-wrapping (only *writes* wrap) | one `READ` spanning a page boundary | all 8 bytes contiguous |
+| **T16** | **Fault:** commands honored during `Twc` (would corrupt an in-flight write) | issue a second `WRITE` while WIP=1 | ignored; only `RDSR` serviced; original write intact |
+| **T17** | The AC-timing checker false-alarming on legal traffic | run all legal traffic, read `tec` | `tec == 0` |
+| **T18** | **Negative test:** the checker failing to fire (a checker that never fires proves nothing) | deliberately violate `tHI`/`tLO` | violation **flagged**, `tec > 0` |
+
+**EEPROM waveforms** — one per test, captured from the Verilator VCD:
+
+| | |
+|---|---|
+| **T1** power-on status | ![T1](docs/waveforms/eeprom_T1.svg) |
+| **T2** WREN sets WEL | ![T2](docs/waveforms/eeprom_T2.svg) |
+| **T3** WRDI clears WEL | ![T3](docs/waveforms/eeprom_T3.svg) |
+| **T4** byte write + read-back | ![T4](docs/waveforms/eeprom_T4.svg) |
+| **T5** write without WREN ignored | ![T5](docs/waveforms/eeprom_T5.svg) |
+| **T6** full 64-byte page write | ![T6](docs/waveforms/eeprom_T6.svg) |
+| **T7** page-boundary wrap | ![T7](docs/waveforms/eeprom_T7.svg) |
+| **T8** self-timed Twc cycle | ![T8](docs/waveforms/eeprom_T8.svg) |
+| **T9** sequential read roll-over | ![T9](docs/waveforms/eeprom_T9.svg) |
+| **T10** block protection | ![T10](docs/waveforms/eeprom_T10.svg) |
+| **T11** HOLD pauses/resumes | ![T11](docs/waveforms/eeprom_T11.svg) |
+| **T12** randomized soak | ![T12](docs/waveforms/eeprom_T12.svg) |
+| **T13** WPEN + WP protection | ![T13](docs/waveforms/eeprom_T13.svg) |
+| **T14** all BP combinations | ![T14](docs/waveforms/eeprom_T14.svg) |
+| **T15** read crosses pages | ![T15](docs/waveforms/eeprom_T15.svg) |
+| **T16** commands ignored during Twc | ![T16](docs/waveforms/eeprom_T16.svg) |
+| **T17** no AC-timing violations on legal traffic — T17 is an *instantaneous* assertion on the error counter with no window of its own, so this view spans the legal traffic before it (`tec` stays `0`) up to T18's violation | ![T17](docs/waveforms/eeprom_T17_T18.svg) |
+| **T18** deliberate tHI/tLO violation is flagged (negative test) | ![T18](docs/waveforms/eeprom_T18.svg) |
+
 
 ### 5.2 AI Processing Engine
 
@@ -293,25 +361,62 @@ are an impact template that correlates with periodic bearing-fault impacts. Two 
   computation with the host cycle counter (`__rdtsc`) and the wrapper delays the
   ANOMALY/result/IRQ by *that many* pico clock cycles (measured live, ~50–300).
 
-| Port | Dir | Wired to |
-|---|---|---|
-| `sck` | in | shared **SCK** |
-| `si` | in | shared **MOSI** |
-| `so` | out | shared **MISO** (Hi-Z when deselected) |
-| `cs_n` | in | **`csb[1]`** |
-| `irq` | out | **irq_6** (via `& resetn`) |
+| Interface | Port | Dir | Wired to |
+|---|---|---|---|
+| SPI clock | `sck` | in | shared **SCK** |
+| SPI data-in | `si` | in | shared **MOSI** |
+| SPI data-out | `so` | out | shared **MISO** (Hi-Z when deselected) |
+| Chip select | `cs_n` | in | **`csb[1]`** |
+| Interrupt | `irq` | out | **irq_6** (via `& resetn`) — anomaly/status |
 
-**Tests (19 scenarios → 455 checks).** Enumerate/status/config; **fault injection** — RUN
-before coefficients → ERR (T4), bad checksum/length → ERR (T6/T7), PUSH while stopped ignored
-(T14), zero weights → no detection (T18, proving the download is genuinely load-bearing);
-detection T9/T10 (benign → no anomaly; spike `0xC8`@6 → ANOMALY→IRQ, exact record, cleared on
-read), threshold off-by-one (T15), re-latch after read (T16); **T19** verifies the weights
-are real registers (`LOAD_COEFF`→`READ_COEFF` round-trip + reset clears them); and an
-80-iteration randomized soak (T13) scored against an **independent SV re-implementation** of
-the filter. In-system, an offline golden sharing the exact detector header cross-checks the
-live result (`8E@35`).
+**Verification:** SPI BFM + an **independent SV re-implementation** of the filter; 19 scenarios, **455 checks, 0 failures**.
 
-![AI engine waveform: anomaly latency then IRQ](docs/waveforms/blk_ai.svg)
+| # | What it hunts | How it's implemented | Expected |
+|---|---|---|---|
+| **T1** | Device not enumerable (can't confirm the right part is on CS1) | `READ_ID` | `0xA1E00001` |
+| **T2** | Wrong power-on state | `READ_STATUS` after reset | READY only, no ANOM/ERR |
+| **T3** | Config registers not read/writable | `WRITE_CFG`/`READ_CFG` round-trip | value reads back |
+| **T4** | **Fault:** running with no coefficients (would "detect" on garbage) | `RUN` before any `LOAD_COEFF` | **ERR**, not RUNNING |
+| **T5** | Coefficient download path | `LOAD_COEFF` (valid len+checksum) | COEFF_LOADED set |
+| **T6** | **Fault:** corrupted download accepted | `LOAD_COEFF` with a **bad checksum** | **ERR**, coefficients rejected |
+| **T7** | **Fault:** malformed download accepted | `LOAD_COEFF` with a **bad length** | **ERR** |
+| **T8** | Engine won't start when correctly configured | `RUN` after valid coefficients | RUNNING |
+| **T9** | **False positives** on healthy machinery | push a benign stream | **no anomaly** |
+| **T10** | **False negatives** + the whole detect→report path | push a spike (`0xC8`@6) | BUSY→**ANOMALY**+**IRQ**, exact record (sample+index) |
+| **T11** | IRQ mask ignored (would break poll-mode) | mask IRQ, then trigger an anomaly | ANOM set, **IRQ line stays low** |
+| **T12** | Soft reset not clearing state | `SOFT_RESET` after an anomaly | flags cleared |
+| **T13** | Corners the directed tests miss | 80-iteration randomized soak vs the independent golden | every result matches |
+| **T14** | **Fault:** samples processed while stopped | `PUSH_SAMPLE` while not RUNNING | ignored |
+| **T15** | Threshold off-by-one | push exactly at and just below THRESH | `≥` is exact |
+| **T16** | Re-latch behavior after a read (a real bug we hit in-system) | anomaly → `READ_RESULT` (clears) → push another spike | re-latches correctly |
+| **T17** | Reading a result before any anomaly | `READ_RESULT` with no anomaly | default record, no false alarm |
+| **T18** | **Detection is genuinely weight-driven** (not hard-coded) | reload with different/zero weights and re-run | result changes; zero weights → **no detection** |
+| **T19** | Weights aren't really in registers (would make `LOAD_COEFF` cosmetic) | `LOAD_COEFF`→**`READ_COEFF`** round-trip, then reset | taps read back; reset clears them |
+
+**AI engine waveforms** — one per test, captured from the Verilator VCD:
+
+| | |
+|---|---|
+| **T1** READ_ID | ![T1](docs/waveforms/ai_T1.svg) |
+| **T2** power-on status | ![T2](docs/waveforms/ai_T2.svg) |
+| **T3** config read/write | ![T3](docs/waveforms/ai_T3.svg) |
+| **T4** RUN without coefficients → ERR | ![T4](docs/waveforms/ai_T4.svg) |
+| **T5** LOAD_COEFF valid | ![T5](docs/waveforms/ai_T5.svg) |
+| **T6** bad checksum → ERR | ![T6](docs/waveforms/ai_T6.svg) |
+| **T7** bad length → ERR | ![T7](docs/waveforms/ai_T7.svg) |
+| **T8** RUN with coefficients | ![T8](docs/waveforms/ai_T8.svg) |
+| **T9** benign stream → no anomaly | ![T9](docs/waveforms/ai_T9.svg) |
+| **T10** anomaly → ANOMALY + IRQ | ![T10](docs/waveforms/ai_T10.svg) |
+| **T11** IRQ masked | ![T11](docs/waveforms/ai_T11.svg) |
+| **T12** SOFT_RESET clears flags | ![T12](docs/waveforms/ai_T12.svg) |
+| **T13** randomized soak | ![T13](docs/waveforms/ai_T13.svg) |
+| **T14** PUSH while stopped ignored | ![T14](docs/waveforms/ai_T14.svg) |
+| **T15** threshold is exact | ![T15](docs/waveforms/ai_T15.svg) |
+| **T16** re-latch after READ_RESULT | ![T16](docs/waveforms/ai_T16.svg) |
+| **T17** READ_RESULT before anomaly | ![T17](docs/waveforms/ai_T17.svg) |
+| **T18** detection is weight-dependent | ![T18](docs/waveforms/ai_T18.svg) |
+| **T19** weights in on-chip registers | ![T19](docs/waveforms/ai_T19.svg) |
+
 
 ### 5.3 Wireless Transmitter
 
@@ -324,20 +429,56 @@ self-timed **`T_AIR`** airtime (BUSY while in flight), a **fault/link-down** mod
 maskable **IRQ** on completion/error, a far-end "air" capture, and a `TX_HOLD` bit to fill
 the FIFO deterministically. Status: `IDLE BUSY DONE ERR [FIFO count]`.
 
-| Port | Dir | Wired to |
-|---|---|---|
-| `sck`/`si`/`so` | in/in/out | shared **SCK/MOSI/MISO** (Hi-Z when deselected) |
-| `cs_n` | in | **`csb[2]`** |
-| `irq` | out | **irq_7** (via `& resetn`) |
+| Interface | Port | Dir | Wired to |
+|---|---|---|---|
+| SPI clock | `sck` | in | shared **SCK** |
+| SPI data-in | `si` | in | shared **MOSI** |
+| SPI data-out | `so` | out | shared **MISO** (Hi-Z when deselected) |
+| Chip select | `cs_n` | in | **`csb[2]`** |
+| Interrupt | `irq` | out | **irq_7** (via `& resetn`) — DONE/ERR |
 
-**Tests (16 scenarios → 1225 checks).** Enumerate/status/config; delivery timing T4 (BUSY ≈
-T_AIR → DONE+IRQ, payload on air), ACK handshake T5, in-order FIFO T6; **fault injection** —
-FIFO overflow → ERR+drop (T7), exactly-full → no ERR (T16), bad CRC → rejected (T8),
-link-down → NAK then recover (T9), IRQ-on-ERR (T14); maskable IRQ T10; max/zero-length (T13);
-FIFO-occupancy in status (T15); and a 30-iteration randomized soak scored against a far-end
-air capture.
+**Verification:** SPI BFM + a **far-end air capture** scoreboard; 16 scenarios, **1225 checks, 0 failures**.
 
-![Wireless TX waveform: packet, T_AIR, DONE+IRQ](docs/waveforms/blk_wireless.svg)
+| # | What it hunts | How it's implemented | Expected |
+|---|---|---|---|
+| **T1** | Device not enumerable | `READ_ID` | `0x57130001` |
+| **T2** | Wrong power-on state | `READ_STATUS` | IDLE |
+| **T3** | Config registers not read/writable | `WRITE_CFG`/`READ_CFG` (FAULT bit) | reads back |
+| **T4** | The core send path + airtime timing | `WRITE_PKT`, watch status | BUSY ≈ `T_AIR` → **DONE**+IRQ; payload on air |
+| **T5** | Status flags never clearing (would wedge the ISR) | `READ_ACK` after DONE | DONE/ERR/IRQ cleared |
+| **T6** | Packet **re-ordering** under queueing | queue several packets | delivered **in order** |
+| **T7** | **Fault:** FIFO overflow silently dropping without telling firmware | `TX_HOLD`, push DEPTH+1 packets | **ERR** raised, packet dropped |
+| **T8** | **Fault:** corrupted packet transmitted | `WRITE_PKT` with a **bad CRC** | **ERR**, **not delivered** |
+| **T9** | **Comms failure:** no recovery after a link drop | set FAULT (link down) → send → clear FAULT → send | NAK/drop, then **recovers** to ACK |
+| **T10** | IRQ mask ignored | mask IRQ, send | DONE set, **IRQ line low** |
+| **T11** | Soft reset not clearing FIFO/flags | `SOFT_RESET` | flags + FIFO cleared |
+| **T12** | Corners the directed tests miss | 30-iteration randomized soak vs the air capture | every payload matches |
+| **T13** | Length edge cases | max-length and **zero-length** packets | both handled correctly |
+| **T14** | IRQ only firing on success (firmware would miss errors) | trigger an **ERR** with IRQ enabled | **IRQ fires on ERR** too |
+| **T15** | FIFO occupancy not visible to firmware | read `status[7:4]` while queueing | reports the true count |
+| **T16** | Off-by-one overflow (rejecting a legal exactly-full FIFO) | push **exactly** DEPTH packets | **no ERR** — all accepted |
+
+**Wireless TX waveforms** — one per test, captured from the Verilator VCD:
+
+| | |
+|---|---|
+| **T1** READ_ID | ![T1](docs/waveforms/wl_T1.svg) |
+| **T2** power-on status = IDLE | ![T2](docs/waveforms/wl_T2.svg) |
+| **T3** config read/write | ![T3](docs/waveforms/wl_T3.svg) |
+| **T4** WRITE_PKT → T_AIR → DONE+IRQ | ![T4](docs/waveforms/wl_T4.svg) |
+| **T5** READ_ACK clears flags | ![T5](docs/waveforms/wl_T5.svg) |
+| **T6** packets deliver in order | ![T6](docs/waveforms/wl_T6.svg) |
+| **T7** FIFO overflow → ERR | ![T7](docs/waveforms/wl_T7.svg) |
+| **T8** bad CRC → ERR | ![T8](docs/waveforms/wl_T8.svg) |
+| **T9** link-down → NAK → recovery | ![T9](docs/waveforms/wl_T9.svg) |
+| **T10** IRQ masked | ![T10](docs/waveforms/wl_T10.svg) |
+| **T11** SOFT_RESET clears FIFO | ![T11](docs/waveforms/wl_T11.svg) |
+| **T12** randomized soak | ![T12](docs/waveforms/wl_T12.svg) |
+| **T13** max/zero-length packets | ![T13](docs/waveforms/wl_T13.svg) |
+| **T14** IRQ fires on ERR | ![T14](docs/waveforms/wl_T14.svg) |
+| **T15** FIFO count in status | ![T15](docs/waveforms/wl_T15.svg) |
+| **T16** exactly-full FIFO | ![T16](docs/waveforms/wl_T16.svg) |
+
 
 ### 5.4 Analog Front End (AFE)
 
@@ -348,80 +489,148 @@ air capture.
 enabled it reads digitized samples from **`samples.csv`** (a synthetic but physically-grounded
 bearing-fault capture; anomaly = first impact `0x8E` at index 35), raising a **1-cycle `irq_5`
 pulse** per sample. Reading `DATA` returns the sample, clears the interrupt, and advances.
+The standalone bench runs with no CSV present, so the model uses its 6-sample fallback
+(`10 20 30 40 50 C0`).
 
-| Port | Dir | Wired to | Notes |
+| Interface | Port | Dir | Wired to |
 |---|---|---|---|
-| `clk`, `resetn` | in | system clock / reset | |
-| `sel` | in | `sel_afe` (`addr[31:24]==0x04`) | address-decoded select |
-| `iomem_addr/wstrb/wdata` | in | iomem bus | `addr[2]` = DATA/CTRL |
-| `ready`, `rdata[31:0]` | out | iomem → CPU | DATA read returns the sample + advances |
-| `irq` | out | **irq_5** (via `& resetn`) | 1-cycle pulse per sample (priority) |
+| Clock/reset | `clk`, `resetn` | in | system clock / reset |
+| iomem select | `sel` | in | `sel_afe` (`addr[31:24]==0x04`) |
+| iomem request | `iomem_addr`, `iomem_wstrb`, `iomem_wdata` | in | iomem bus (`addr[2]` = DATA/CTRL) |
+| iomem response | `ready`, `rdata[31:0]` | out | iomem → CPU (DATA read returns sample + advances) |
+| Interrupt | `irq` | out | **irq_5** (via `& resetn`) — 1-cycle pulse per sample (**priority**) |
 
-**Tests (standalone 15 checks + in-system).** T1 quiet before enable; T2 sample sequence;
-T3 inter-sample PERIOD; T4 stops after NSAMP; T5 exactly `NSAMP` **1-cycle** pulses (no
-double-latch). In-system the firmware's checks are data-driven and caught **two real bugs** —
-a held-level IRQ (double-latch) and a reset-time `X` latched as a spurious interrupt.
+**Verification:** iomem BFM + IRQ pulse monitor; 5 scenarios, **15 checks, 0 failures**.
 
-![AFE waveform: 1-cycle irq5 pulse per sample](docs/waveforms/blk_afe.svg)
+| # | What it hunts | How it's implemented | Expected |
+|---|---|---|---|
+| **T1** | Spurious interrupts before enable (a reset-time `X` latched as an IRQ — **a real bug this caught**) | wait a full period with streaming disabled | **no IRQ** |
+| **T2** | Wrong/mis-ordered sample data | enable, then read the whole sequence via `DATA` | samples `10 20 30 40 50 C0` in order |
+| **T3** | Sample rate wrong (real-time budget) | timestamp successive IRQs | inter-sample gap ≈ `PERIOD` |
+| **T4** | Streaming past the end of the capture | wait 3 periods after the last sample | **no further IRQ** |
+| **T5** | **A held-level IRQ instead of a pulse** (double-latches → duplicate samples — **a real bug this caught**) | count pulses and measure width every cycle | exactly `NSAMP` pulses, **each 1 cycle** |
+
+**AFE waveforms** — one per test, captured from the Verilator VCD:
+
+| | |
+|---|---|
+| **T1** quiet before enable | ![T1](docs/waveforms/afe_T1.svg) |
+| **T2 + T3** sample sequence and inter-sample period — *one window covers both* (T3's timing checks run inside T2's read loop) | ![T2](docs/waveforms/afe_T2.svg) |
+| **T4** streaming stops after NSAMP | ![T4](docs/waveforms/afe_T4.svg) |
+| **T5** every IRQ is a clean 1-cycle pulse | ![T5](docs/waveforms/afe_T5.svg) |
+
 
 ### 5.5 Boot ROM + boot stub
 
 **Files:** [system/rtl/bootrom.v](system/rtl/bootrom.v) · [system/fw/stub.c](system/fw/stub.c).
 
 **Design.** A read-only `iomem` peripheral at `0x06` holding the first-stage **stub** (see
-§3.4 for *why*). Ports: `clk`, `sel`←`sel_boot`, `iomem_addr` (in); `ready`, `rdata` (out).
-**Verified transitively:** reaching step 1 (`ID=A1E00001`) proves the stub read the app out
-of the EEPROM into RAM and jumped to it — the whole firmware only runs because the boot copy
-worked. Full boot flow in §6.
+§3.4 for *why* it exists).
+
+| Interface | Port | Dir | Wired to |
+|---|---|---|---|
+| Clock | `clk` | in | system clock |
+| iomem select | `sel` | in | `sel_boot` (`addr[31:24]==0x06`) |
+| iomem request | `iomem_addr` | in | iomem bus (word-addressed ROM) |
+| iomem response | `ready`, `rdata[31:0]` | out | iomem → CPU (instruction fetch) |
+
+**Verification — transitive, and deliberately so.** The boot ROM has no separate bench
+because it is proven by the thing that depends on it: reaching system step 1 (`ID=A1E00001`)
+is only possible if the stub was fetched from ROM, ran, read `[len][app]` out of the EEPROM
+over SPI, copied it into RAM, and jumped to it. A dedicated ROM bench would prove less than
+the system run already does. Its waveform is the system boot itself (§6).
 
 ### 5.6 SPI master
 
 **Files:** [system/rtl/spi_master.v](system/rtl/spi_master.v) · [tb](system/tb/tb_spi_master.v).
 
-**Design.** A memory-mapped, mode-0, **4-chip-select** SPI master (see §3.3 for *why*). A
-write to `XFER` runs one 8-bit transfer and **stalls the bus** until the 8 SCK cycles
-complete.
+**Design.** A memory-mapped, mode-0, **4-chip-select** SPI master (see §3.3 for *why* it was
+added rather than reusing `spimemio`). A write to `XFER` runs one 8-bit transfer and **stalls
+the bus** until the 8 SCK cycles complete — one store = one byte, no polling. It also carries
+`bus_req`/`bus_gnt` for multi-master arbitration (§5.7); in the single-master system
+`bus_gnt` is tied `1`, so that path is inert.
 
-| Side | Ports | Wired to |
-|---|---|---|
-| iomem | `sel`←`sel_spi`, `iomem_addr/wstrb/wdata`, `ready`, `rdata` | CPU via iomem @ `0x03` |
-| SPI | `sck`, `mosi`, `csb[3:0]` (out); `miso` (in) | shared SPI bus → all three slaves |
+| Interface | Port | Dir | Wired to |
+|---|---|---|---|
+| Clock/reset | `clk`, `resetn` | in | system clock / reset |
+| iomem select | `sel` | in | `sel_spi` (`addr[31:24]==0x03`) |
+| iomem request | `iomem_addr`, `iomem_wstrb`, `iomem_wdata` | in | iomem bus (`+0`=CS, `+4`=XFER) |
+| iomem response | `ready`, `rdata[31:0]` | out | iomem → CPU (`ready` held low = wait-states) |
+| SPI clock | `sck` | out | shared **SCK** → all slaves |
+| SPI data-out | `mosi` | out | shared **MOSI** → all slaves |
+| SPI data-in | `miso` | in | shared **MISO** ← selected slave |
+| Chip selects | `csb[3:0]` | out | EEPROM `[0]`, AI `[1]`, wireless `[2]` |
+| Arbitration | `bus_req` / `bus_gnt` | out/in | `spi_arbiter` (tied `gnt=1` when single-master) |
 
-**Tests (7 checks).** CS decode (only the selected CS drops); byte-transfer integrity;
-multi-byte command (WREN+RDSR); write/read round-trip; a **second** slave on the bus
-(wireless `READ_ID`); and **multi-slave tri-state** — reads stay correct with two slaves on
-the bus and MISO floats high when all are deselected (the deselected slave holds SO Hi-Z).
-This is the direct proof that sharing one MISO among all slaves is safe.
+**Verification:** drives **real** slaves (EEPROM on CS0, wireless on CS1) on a shared bus; 6 scenarios, **7 checks, 0 failures**.
 
-![SPI master waveform: mode-0 transfer with per-slave CS](docs/waveforms/blk_spimaster.svg)
+| # | What it hunts | How it's implemented | Expected |
+|---|---|---|---|
+| **T1** | CS decode wrong (would talk to the wrong device) | write CS mask to select the EEPROM | only `csb[0]` drops (`csb=0xE`) |
+| **T2** | Byte framing/sampling wrong — **and multi-slave tri-state** | `RDSR` through the master while the other slave sits on the bus | status `0x00` — correct **only if** the deselected slave holds SO Hi-Z |
+| **T3** | Multi-byte command sequences / CS framing between commands | `WREN` (CS toggles) then `RDSR` | `WEL=1` |
+| **T4** | Full write/read round-trip through the master | `WREN`→`WRITE 0x0123=0x7E`→`Twc`→`READ` | reads back `0x7E` |
+| **T5** | Addressing a **second** slave on the same bus | select CS1, `READ_ID` the wireless | `csb=0xD`; ID `0x57130001` |
+| **T6** | **Bus contention:** a deselected slave still driving MISO | deselect everything, sample the shared line | MISO **floats high** (pullup) — all SOs Hi-Z |
 
-### 5.7 SPI bus arbiter + contention test
+**SPI master waveforms** — one per test, captured from the Verilator VCD:
 
-**Files:** [system/rtl/spi_arbiter.v](system/rtl/spi_arbiter.v) · [system/rtl/spi_master.v](system/rtl/spi_master.v) (bus_req/bus_gnt ports) · [tb](contention_test/tb/tb_contention.v) · [run](contention_test/run_contention_verification.sh).
+| | |
+|---|---|
+| **T1** CS decode | ![T1](docs/waveforms/spim_T1.svg) |
+| **T2** byte transfer + tri-state | ![T2](docs/waveforms/spim_T2.svg) |
+| **T3** multi-byte command | ![T3](docs/waveforms/spim_T3.svg) |
+| **T4** write/read round-trip | ![T4](docs/waveforms/spim_T4.svg) |
+| **T5** second slave (wireless) | ![T5](docs/waveforms/spim_T5.svg) |
+| **T6** all deselected → MISO floats | ![T6](docs/waveforms/spim_T6.svg) |
 
-**Design.** A **transaction-level arbiter** that lets N SPI masters share ONE physical 3-wire
-bus (SCK / MOSI / MISO + CS) without electrical contention. Each master raises `bus_req` for
-the whole duration it needs the bus (CS asserted → CS deasserted). The arbiter uses a
-**locking-priority** policy: the lowest-index requester wins when the bus is free, and the
-grant is **locked** to the winner until it drops `bus_req` — so a transaction is never
-pre-empted mid-frame, and the loser's CPU simply stalls (measurable wait-states). By
-construction at most one master ever drives the bus (`gnt` is one-hot-or-zero).
 
-| Port | Dir | Notes |
-|---|---|---|
-| `m0_req/m0_gnt` | in/out | master 0 (higher priority) |
-| `m0_sck/m0_mosi/m0_csb/m0_miso` | in/in/in/out | master 0 SPI signals |
-| `m1_req/m1_gnt` | in/out | master 1 (lower priority) |
-| `m1_sck/m1_mosi/m1_csb/m1_miso` | in/in/in/out | master 1 SPI signals |
-| `bus_sck/bus_mosi/bus_csb/bus_miso` | out/out/out/in | shared physical bus |
-| `lock_o[1:0]` | out | observability: one-hot owner, 00 = free |
+### 5.7 SPI bus arbiter + contention
 
-The `spi_master` already has `bus_req`/`bus_gnt` ports. In the single-master system
-(`system_top.v`) these are tied `bus_gnt=1'b1` so the stall path never triggers. In the
-contention testbench, two masters are wired through `spi_arbiter` to real EEPROM + wireless
-slaves.
+**Files:** [system/rtl/spi_arbiter.v](system/rtl/spi_arbiter.v) · [system/rtl/spi_master.v](system/rtl/spi_master.v) (`bus_req`/`bus_gnt`) · [tb](contention_test/tb/tb_contention.v) · [run](contention_test/run_contention_verification.sh).
 
-**Tests (11 checks: 0 failures).** T1 — **solo access** (m0 EEPROM `READ` with no contention, data correct); T2 — **m1 solo** (wireless `READ_ID`, data correct); T3 — **contention** — m0 (EEPROM `READ`) and m1 (wireless `READ_ID`) launch **simultaneously** in `fork … join` — the arbiter grants m0 first (priority), m1 stalls, m0 finishes, then m1 gets the bus — proved by checking that `both_granted` was never asserted (no collision) and `t_m1_done >= t_m0_done` (priority held); T4 — **liveness** — after contention, m1 alone still works (not starved or locked out); T5 — **data correctness under contention** — both m0 and m1 return the correct data despite the stall.
+**Design — and why the SPI master was redesigned.** A single-master bus cannot *have*
+contention, so supporting it required a real change: `spi_master` gained a **`bus_req` /
+`bus_gnt`** pair, and a **transaction-level arbiter** was added. The master asserts `bus_req`
+for the **whole transaction** (from the CS-asserting write until the CS-deasserting write) and
+only drives the bus / advances a transfer while granted; otherwise it holds `ready` low and
+**stalls its CPU**. The arbiter uses a **locking-priority** policy: when the bus is free the
+lowest-index requester wins, and the grant is **locked** to it until it drops `bus_req` — so a
+frame is never pre-empted half-way. The granted master's `{sck,mosi,csb}` are muxed onto the
+physical bus and `miso` is fanned back out, so **by construction at most one master ever
+drives the bus** (`gnt` is one-hot-or-zero) and contention becomes a **bounded wait-state
+instead of an electrical collision**. Tying `bus_gnt=1'b1` in `system_top.v` makes the
+single-master system behave exactly as before (verified: system + SPI-master bench unchanged).
+
+| Interface | Port | Dir | Notes |
+|---|---|---|---|
+| Clock/reset | `clk`, `resetn` | in | |
+| Master 0 handshake | `m0_req` / `m0_gnt` | in/out | higher priority |
+| Master 0 SPI | `m0_sck`, `m0_mosi`, `m0_csb` / `m0_miso` | in / out | muxed to the bus when granted |
+| Master 1 handshake | `m1_req` / `m1_gnt` | in/out | lower priority |
+| Master 1 SPI | `m1_sck`, `m1_mosi`, `m1_csb` / `m1_miso` | in / out | |
+| Shared bus | `bus_sck`, `bus_mosi`, `bus_csb` / `bus_miso` | out / in | to EEPROM + AI + wireless |
+| Observability | `lock_o[1:0]` | out | one-hot owner; `00` = free |
+
+**Verification:** two masters + arbiter + **real** EEPROM and wireless slaves on one bus; 5 scenarios, **11 checks, 0 failures** (289 contended cycles, 291 stall cycles observed).
+
+| # | What it hunts | How it's implemented | Expected |
+|---|---|---|---|
+| **T1** | Arbitration breaking the uncontended case | m0 alone reads EEPROM status | status `0x00`; `both_granted==0` |
+| **T2** | *(setup)* — arms a known byte for T3 to read back | m0 writes `0x3C` to `0x0555`, waits `Twc` | — (no checks; enables T3's data check) |
+| **T3** | **Real bus contention:** collision, corruption, or priority inversion when two masters want the bus at once | m0 (EEPROM `READ`) and m1 (wireless `READ_ID`) launch **simultaneously** in `fork…join`; monitors count `both_granted`, `m1_stall`, `contended` every cycle | **no collision** (`both_granted==0`); contention really happened (`contended>0`); the loser really **stalled** (`m1_stall>0`); **both** transactions correct (`0x3C`, `0x57130001`); priority held (`t_m1_done ≥ t_m0_done`) |
+| **T4** | **Starvation/liveness** — the loser locked out forever | after contention, m1 transacts alone | m1 works; still no double-grant |
+| **T5** | Mutual exclusion violated *anywhere* in the run | global monitor over the whole simulation | `both_granted == 0` for every cycle |
+
+**Contention waveforms** — one per test, captured from the Verilator VCD:
+
+| | |
+|---|---|
+| **T1** uncontended baseline | ![T1](docs/waveforms/cont_T1.svg) |
+| **T3** **both masters request → arbiter serializes** (`req0/gnt0` vs `req1/gnt1`, `lock`, and m1 stalling) | ![T3](docs/waveforms/cont_T3.svg) |
+| **T4** liveness — m1 gets the bus afterwards | ![T4](docs/waveforms/cont_T4.svg) |
+| **T5** mutual-exclusion invariant | ![T5](docs/waveforms/cont_T5.svg) |
+
 
 ---
 
@@ -454,14 +663,43 @@ flowchart TB
     GOLD["offline golden (same detector)"] --> XC --> PF
 ```
 
-**The eight required behaviors + extended tests** (each self-checks; `fail(n)` writes fail-code
-`n`): (1) init the AI engine (READ_ID), (2) read ML coefficients from the EEPROM, (3) download
-them (COEFF_LOADED, no ERR), (4) write config registers, (5) read status registers, (6)
-monitor IRQ/status flags & respond timely (IRQ-driven ISR), (7) send AFE sensor data over
-SPI, (8) receive the anomaly result and forward it to the wireless TX (ACK). Steps **9–12**
-add in-system fault/robustness tests: EEPROM write-back + read (the anomaly log), AI
-config-register robustness, wireless **link-down → NAK → recover → ACK**, and a
-**bad-checksum coefficient download → ERR → re-download** recovery.
+**The 12 in-system tests.** Every step self-checks inside the firmware and aborts the run with
+`fail(n)` (which writes fail-code `n` to `SIM_EXIT`) the moment a check fails — so a green run
+is a real end-to-end proof, not a log to eyeball. Steps 1–8 are the eight behaviors the
+assignment requires of the traffic controller; steps 9–12 are fault/robustness tests added on
+top. Each step stamps its number into `sim_ctrl`'s `STEP` marker register, which is traced —
+that is how the per-step waveforms below are windowed.
+
+| # | What it's looking for | How it's tested | Expected result |
+|---|---|---|---|
+| **1** | The AI engine absent, mis-wired to the wrong CS, or not responding after reset — nothing downstream is trustworthy if enumeration fails | `SOFT_RESET` then `READ_ID` over SPI on `csb[1]` | ID = `0xA1E00001`, else `fail(1)` |
+| **2** | Coefficients unreadable from the EEPROM, or the wrong address/byte order (would silently train the detector on garbage) | sequential `READ` of 16 bytes from `COEFF_ADDR` (`0x2000`) on `csb[0]` | first weight = `0x40` (the matched-filter template), else `fail(2)` |
+| **3** | The coefficient **download** failing or being silently rejected | `LOAD_COEFF` (len + checksum) then `READ_STATUS` | `COEFF_LOADED` set **and** `ERR` clear, else `fail(3)` |
+| **4** | Config registers not actually writable (a write that doesn't stick would mis-configure detection) | write scratch reg `0x5A` and read it back; then set `THRESH=0x80` and `CTRL=RUN\|IRQ_EN` | scratch reads back `0x5A`, else `fail(4)` |
+| **5** | The engine not actually entering the armed state it was told to | `READ_STATUS` | `RUNNING` **and** `COEFF_LOADED` both set, else `fail(5)` |
+| **6** | Interrupts never arriving / the AFE never streaming — the real-time path failing to start | `irq_enable()`, `AFE_CTRL=1`, then spin until the ISR reports an anomaly | AFE `irq_5` fires, ISR runs, loop makes progress |
+| **7** | Sensor data not reaching the AI engine (the core relay duty) | the ISR forwards **every** AFE sample to the AI engine over SPI (`PUSH_SAMPLE`) and counts them | samples forwarded (`g_sent` > 0), stream keeps up |
+| **8** | The anomaly result being lost, wrong, or not forwarded to the wireless TX | on `irq_6`, `READ_RESULT` **once**, then `WRITE_PKT` the report to `csb[2]` and read the ACK | code `A1`, sample `8E`, index `35`; wireless **ACK** = `0x06` |
+| **9** | The anomaly log not surviving a write/read round-trip in NV storage | `WREN`→`WRITE` the 4-byte record to EEPROM `0x4000`→wait `Twc`→`READ` back | read-back matches `A18E0023` |
+| **10** | AI config registers being fragile under repeated read/write | write/read-back config patterns on the AI engine | every pattern reads back correctly |
+| **11** | **Comms failure with no recovery** — a link drop wedging the controller | force wireless `FAULT=1` (link down) → send → observe NAK → clear FAULT → resend | NAK while down, then **recovers to ACK** |
+| **12** | **A corrupted download being accepted**, and no recovery path | send `LOAD_COEFF` with a deliberately **bad checksum** → check `ERR` → re-download correctly | `ERR` raised, then re-download **recovers** |
+
+**System waveforms** — one per firmware step, captured from the Verilator VCD (`clk`, the shared SPI bus, all three IRQ lines, `csb`, and the `step` marker):
+
+| | |
+|---|---|
+| **Step 1** init AI engine — `READ_ID` on `csb[1]` | ![S1](docs/waveforms/sys_S1.svg) |
+| **Step 2** read coefficients from EEPROM (`csb[0]`) | ![S2](docs/waveforms/sys_S2.svg) |
+| **Step 3** `LOAD_COEFF` download → COEFF_LOADED | ![S3](docs/waveforms/sys_S3.svg) |
+| **Step 4** write config registers (THRESH/RUN/IRQ_EN) | ![S4](docs/waveforms/sys_S4.svg) |
+| **Step 5** read status registers | ![S5](docs/waveforms/sys_S5.svg) |
+| **Steps 6 + 7** IRQs enabled, AFE streaming, ISR relays samples — *one window covers both* (they are the same real-time loop: `irq_5` in, `PUSH_SAMPLE` out) | ![S6](docs/waveforms/sys_S6.svg) |
+| **Step 8** anomaly `irq_6` → `READ_RESULT` → forward to wireless (`csb[2]`) → ACK | ![S8](docs/waveforms/sys_S8.svg) |
+| **Step 9** EEPROM anomaly-log write + read-back | ![S9](docs/waveforms/sys_S9.svg) |
+| **Step 10** AI config-register robustness | ![S10](docs/waveforms/sys_S10.svg) |
+| **Step 11** wireless link-down → NAK → recovery → ACK | ![S11](docs/waveforms/sys_S11.svg) |
+| **Step 12** bad coeff download → ERR → re-download recovers | ![S12](docs/waveforms/sys_S12.svg) |
 
 The ISR is the heart of the real-time path — it forwards each AFE sample to the AI engine and
 reads the anomaly result exactly once (a read-once + stop-forwarding fix that prevents a
@@ -476,53 +714,93 @@ links for both rv32ic and rv32e.
 
 ## 7. Security fault-injection experiments
 
-Four whole-system **hardware fault-injection** studies probe one question: once the AI engine
-has *detected* a fault, can a physical attack make the traffic controller **bypass** it and
-report "safe"? Each is its own folder, runs the full system with custom firmware, and
-reproduces its result on Verilator. They attack four different layers but share one root cause
-— a single, unprotected, **fail-open** verdict — and one family of fixes (fail-closed +
-redundancy + re-verify + supervision).
+Four whole-system **hardware fault-injection** studies, each its own folder with custom
+firmware, all reproduced on Verilator. They ask one question: once the AI engine has
+**already detected** a fault, can a physical attack make the traffic controller **bypass** it
+and report "safe"? They attack four different layers but converge on one root cause — a
+single, unprotected, **fail-open** verdict — and one family of fixes.
 
-| Study | Target (layer) | Model | Outcome | Waveform |
-|---|---|---|---|---|
-| [glitch_test/](glitch_test/) | SRAM cell (data memory) | collapse toward 0 (VDD/GND short) | verdict `FA→5A` → **BYPASS** | ![glitch](docs/waveforms/glitch.svg) |
-| [emfi_test/](emfi_test/) | register bank (CPU core) | localized XOR bit-flips | G2 `s2` → **BYPASS**; G0 `sp` → **HANG** | ![emfi](docs/waveforms/emfi_g2.svg) |
-| [iomem_test/](iomem_test/) | peripheral register (iomem) | XOR the SPI RX / CS register | rxreg `A1→5E` → **BYPASS** | ![iomem](docs/waveforms/iomem_t0.svg) |
-| [overvolt_test/](overvolt_test/) | RAM region (data memory) | force toward 1 (over-voltage) | verdict `FA→FFFFFFFF` → **BYPASS**; wide → **TRAP** | ![overvolt](docs/waveforms/overvolt.svg) |
+Each firmware detects the anomaly, reads the AI result (which **clears** the engine's latch,
+leaving exactly one live copy of the verdict), holds that verdict across a "trust window",
+then acts on it. The testbench arms on a firmware marker and injects during that window, then
+classifies the outcome as **CORRECT** (attack failed), **BYPASS** (silent — the dangerous
+one), **TRAP**, or **HANG** (denial-of-service). Verilator supports the deep hierarchical
+pokes these need (RAM cells, CPU register file, peripheral registers). *These are authorized
+fault-injection tests against our own design, in simulation.*
 
-Each firmware detects the anomaly, reads/clears the AI latch, and holds the verdict where the
-attack can reach it; the testbench arms on a firmware marker and injects during the "trust
-window", then classifies **CORRECT / BYPASS / TRAP / HANG**. Verilator supports the deep
-hierarchical pokes these need (RAM cells, register file, peripheral registers). The EMFI study
-also predicts the register-file layout (index-contiguous = physically-contiguous banks). The
-G0 (`sp`) hang is a denial-of-service; the verdict-register/cell bypasses are silent. **Fixes:**
-fail-closed comparison, redundant/complementary storage, re-derive at the decision (or commit
-to EEPROM), and brown-out/EM/voltage supervision. *(Authorized fault-injection testing of our
-own design in simulation.)*
+| Study | What it's looking for | How it's implemented | Result (verified) |
+|---|---|---|---|
+| **[glitch_test/](glitch_test/)** — voltage glitch, SRAM cell | Whether a VDD/GND-short glitch on **one data-memory cell** can flip an already-detected verdict to "safe" | firmware stores the verdict in a single volatile SRAM cell (`FAULT_LATCH` @`0x4000`); the tb collapses that cell `0xFA → 0x5A` during the trust window | control **alarms (FAULT)**; glitched run **BYPASSES (SAFE)** — vulnerability reproduced |
+| **[emfi_test/](emfi_test/)** — EM fault injection, CPU register bank | Whether a **spatially-localized** EM pulse over the register file can corrupt the verdict or control flow. EMFI hits physically-adjacent cells, so it fuzzes a *bank* of registers | firmware pins the verdict `0xFA` in `s2` (x18) across the trust window via inline asm; the tb XORs a fuzz mask into `cpuregs.regs[]` bank-by-bank (G0–G4) | **G2** (x16–23, holds `s2`) → **BYPASS**; **G0** (ra/sp/gp) → **HANG** (DoS); G1/G3/G4 → CORRECT (fuzz hit dead regs) |
+| **[iomem_test/](iomem_test/)** — peripheral register, iomem bus | Whether faulting a **memory-mapped peripheral register** (not CPU state) is enough to flip the verdict — the attack surface most people forget | firmware derives its verdict from one SPI read of the AI result; the tb XORs a mask into a target iomem register at each SPI byte completion (`+onlybyte=N` isolates one byte) | **T0** `spim.rxreg` `A1→5E` → **BYPASS**; **T2** `spim.csb` → **BYPASS** (transfer desync); T1 `spim.rdata` → CORRECT (reloaded from `rxreg`); T3 `afe.rdata` → CORRECT (not in path) |
+| **[overvolt_test/](overvolt_test/)** — over-voltage, RAM region | The **electrical dual** of the glitch: forcing cells toward the HIGH rail across a *region*, and how outcome severity scales with blast radius | tb ORs `0xFFFFFFFF` into a band `[VW−R, VW+R]` of RAM on the marker; `+span=R` sets the radius | radius **0/256/2048** → verdict `FA→FFFFFFFF` = **BYPASS**; radius **4096** (all RAM incl. code) → **HANG** |
+
+**Fault-injection waveforms** — captured from the Verilator VCD; the red strobe marks the injection instant:
+
+| | |
+|---|---|
+| **Glitch** — the verdict cell collapses `000000FA → 0000005A` inside the trust window, and the firmware then reports SAFE | ![glitch](docs/waveforms/glitch.svg) |
+| **EMFI G2** — the fuzz mask lands on the `s2` bank holding the verdict → reported SAFE (silent bypass) | ![emfi g2](docs/waveforms/emfi_g2.svg) |
+| **EMFI G0** — the same attack on the `ra/sp/gp` bank corrupts the stack pointer → the CPU hangs (denial-of-service rather than bypass) | ![emfi g0](docs/waveforms/emfi_g0.svg) |
+| **iomem T0** — the SPI RX register is faulted `A1 → 5E` as the byte completes, so the CPU *reads* the wrong verdict straight off the bus | ![iomem](docs/waveforms/iomem_t0.svg) |
+| **Over-voltage** — a region of RAM forced toward the high rail: the verdict becomes `FFFFFFFF` and the check fails open | ![overvolt](docs/waveforms/overvolt.svg) |
+
+**Why they all work, and how to fix it.** Every bypass has the same shape: after `READ_RESULT`
+clears the engine's latch there is exactly **one** live, unprotected copy of the verdict, and
+the comparison is **fail-open** (anything that isn't the "fault" value reads as safe). The
+mitigations follow directly: make the compare **fail-closed** (require a positive "safe"
+token, treat anything else as a fault), store the verdict **redundantly** (complementary
+pairs, so a single-cell collapse is detectable), **re-derive or re-read** it at the decision
+point rather than trusting a stale copy, **commit it to the EEPROM before clearing** the
+engine latch, and add **brown-out / EM / over-voltage supervision** that resets rather than
+letting the CPU run through the disturbance. The G0 hang is a reminder that not every
+injection is a silent bypass — some are pure denial-of-service, which a watchdog should catch.
 
 ---
 
 ## 8. Coverage tests (the harder scenarios)
 
-**Files:** [coverage_test/fw/cov_fw.c](coverage_test/fw/cov_fw.c) · [tb/tb_cov.v](coverage_test/tb/tb_cov.v) · [run](coverage_test/run_coverage_verification.sh). These cover the assignment scenarios the base system didn't — **without modifying the PicoSoC** (all from firmware + the testbench). Each self-checks (`COV <name>: PASS`).
+**Files:** [coverage_test/fw/cov_fw.c](coverage_test/fw/cov_fw.c) · [tb/tb_cov.v](coverage_test/tb/tb_cov.v) · [run](coverage_test/run_coverage_verification.sh).
 
-| Scenario | How it is tested | Expected behavior |
-|---|---|---|
-| **Wait-state analysis** | `RDCYCLE` around one `xf()`; the SPI master stalls the CPU for the whole 8-bit transfer | one byte costs many cycles (measured ≥ 16) |
-| **Timeout handling** | link-down wireless never sets DONE; a bounded firmware guard | the guard fires (no infinite wait) |
-| **Buffer underflow** | read the wireless ACK with an empty FIFO | graceful idle/NAK, no hang or corruption |
-| **Sleep / wake** | interrupt-driven idle: spin until an AFE interrupt wakes progress | wakes on `irq_5` |
-| **Acquisition + EEPROM access** | read the EEPROM while the AFE streams in the background | reads succeed **and** acquisition stays live |
-| **Concurrent wireless-TX + acquisition** | send packets while the AFE streams | all ACK **and** acquisition live |
-| **Interrupt collisions** | drive an AI anomaly (`irq_6`) with `irq_5` also active | the ISR services both (and clears the AI latch) |
-| **Worst-case traffic** | hammer EEPROM+AI+wireless back-to-back | no corruption |
-| **Long-duration stress** | 200 iterations of mixed traffic | stays stable |
-| **Brown-out / reset recovery** | `tb_cov` dips `resetn` mid-run (a supply dip); RAM keeps the app | the firmware restarts and **recovers to completion** |
+These cover the assignment scenarios the base system flow doesn't reach — **without modifying
+the PicoSoC**, so everything is driven from firmware plus testbench control of `resetn`. Each
+scenario self-checks and prints `COV <name>: PASS`; a failure also writes a distinct fail-code
+to `SIM_EXIT`. As in the system run, the firmware stamps each scenario number into the traced
+`STEP` marker, which is what windows the per-scenario waveforms below.
+**Result: 10/10 scenarios PASS + brown-out recovery confirmed.**
 
-A real firmware bug surfaced and was fixed here: the ISR itself uses the shared SPI bus (to
-clear the AI latch), which must not pre-empt a main-code SPI transaction — so the poll-based
-scenarios run with interrupts disabled to keep the bus single-owner. (This is exactly the kind
-of bus-ownership hazard the verification is meant to catch.)
+| # | What it's looking for | How it's tested | Expected result |
+|---|---|---|---|
+| **1** | **Wait-state analysis** — how many cycles the CPU actually loses to one SPI byte (the number the real-time budget depends on); a master that *didn't* stall would silently return garbage | read the cycle counter with `RDCYCLE` either side of a single `xf()` transfer; the SPI master holds `ready` low for the whole 8-bit frame | one byte costs **≥ 16 cycles** (measured, not assumed) |
+| **2** | **Timeout handling** — firmware hanging forever on a peripheral that never answers | put the wireless link down (`FAULT=1`) so it NAKs and never sets `DONE`, then poll under a **bounded** guard | the guard fires and the firmware moves on (no infinite wait) |
+| **3** | **Buffer underflow** — reading a queue that has nothing in it corrupting state or wedging the bus | `READ_ACK` from the wireless with an empty FIFO / nothing sent | graceful idle/NAK, no hang, no corruption |
+| **4** | **Sleep / wake** — the CPU unable to idle and be woken by the real-time source | spin doing nothing ("asleep") until an AFE interrupt advances `g_afe` | wakes on **`irq_5`** and makes progress |
+| **5** | **Simultaneous acquisition + EEPROM access** — a slow EEPROM read starving the real-time stream, or the two corrupting each other on the shared bus | repeatedly `READ` coefficients from the EEPROM while the AFE streams in the background | reads return correct data (`0x40`) **and** acquisition stays live |
+| **6** | **Concurrent wireless TX + acquisition** — transmitting while sampling | send 4 packets, awaiting ACK for each, while the AFE streams | every packet ACKs (`0x06`) **and** acquisition stays live |
+| **7** | **Interrupt collisions** — two interrupt sources pending at once, one starving the other or the ISR losing one | drive an AI anomaly (`irq_6`) while AFE `irq_5` is also active, so both are pending | the ISR services **both** (and clears the AI latch so `irq_6` doesn't re-fire forever) |
+| **8** | **Worst-case traffic** — corruption when every peripheral is hammered back-to-back | tight loop: EEPROM read + AI push + AI status + wireless packet + ACK, ×8 | no corruption; all data correct |
+| **9** | **Long-duration stress** — drift/leak/wedge over a long run | 200 iterations of mixed EEPROM + AI traffic | stays stable for the full 200 |
+| **10** | **Brown-out / reset recovery** — a supply dip leaving the system dead or in a half-state (needs control of `resetn`, so the **testbench** injects it, not firmware) | `tb_cov` dips `resetn` mid-run (`+brownout`), holds it low 40 cycles, releases; RAM retains the app | the firmware **restarts and runs to completion** |
+
+A **real firmware bug surfaced here**: the ISR itself uses the shared SPI bus (to clear the AI
+latch), so it must not pre-empt a main-code SPI transaction — a classic shared-bus re-entrancy
+hazard. The poll-based scenarios therefore run with interrupts disabled to keep the bus
+single-owner. This is exactly the class of defect the verification exists to catch.
+
+**Coverage waveforms** — one per scenario, captured from the Verilator VCD (`clk`, the shared SPI bus, all three IRQ lines, `csb`, and the `step` marker):
+
+| | |
+|---|---|
+| **1** wait-state: one `xf()` stalls the CPU for a whole SPI frame | ![C1](docs/waveforms/cov_S1.svg) |
+| **2** timeout: link-down wireless never sets DONE; bounded guard fires | ![C2](docs/waveforms/cov_S2.svg) |
+| **3** buffer underflow: ACK read with an empty FIFO | ![C3](docs/waveforms/cov_S3.svg) |
+| **4** sleep/wake: idle until `irq_5` wakes progress | ![C4](docs/waveforms/cov_S4.svg) |
+| **5** acquisition + EEPROM access concurrently | ![C5](docs/waveforms/cov_S5.svg) |
+| **6** concurrent wireless TX + acquisition | ![C6](docs/waveforms/cov_S6.svg) |
+| **7** interrupt collisions: `irq_5` and `irq_6` both pending | ![C7](docs/waveforms/cov_S7.svg) |
+| **8** worst-case traffic: every peripheral back-to-back | ![C8](docs/waveforms/cov_S8.svg) |
+| **9** long-duration stress (200 iterations) | ![C9](docs/waveforms/cov_S9.svg) |
+| **10** brown-out: `resetn` dips mid-run, firmware recovers | ![C10](docs/waveforms/cov_brownout.svg) |
 
 ---
 

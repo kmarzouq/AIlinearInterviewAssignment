@@ -18,6 +18,7 @@
 #define AFE_CTRL REG(0x04000004)
 #define SIM_OUT  REG(0x05000000)
 #define SIM_EXIT REG(0x05000004)
+#define SIM_STEP REG(0x05000008)   // sim-only marker: current scenario -> traced for per-scenario waveforms
 #define CS_EE 0
 #define CS_AI 1
 #define CS_WL 2
@@ -69,10 +70,14 @@ int main(void){
     static const uint8_t w[16]={64,20,8,3,0,0,0,0,0,0,0,0,0,0,0,0};
     ai_load_coeff(w,16); ai_wrcfg(1,0x80); ai_wrcfg(0,0x01);   // THRESH, RUN (poll)
 
+    SIM_STEP = 1;
+
     // 1) WAIT-STATE ANALYSIS: the SPI master stalls the CPU until the 8-bit
     //    transfer completes. Measure it with RDCYCLE: one xf() must cost many cycles.
     { uint32_t t0=rdcycle(); (void)ai_status(); uint32_t d=rdcycle()-t0;
       okfail("wait-state (SPI stall)", d>=16); if(d<16) fail(10); }
+
+    SIM_STEP = 2;
 
     // 2) TIMEOUT HANDLING: put the wireless link down so it NAKs and never sets
     //    DONE; a bounded guard must fire instead of hanging forever.
@@ -82,6 +87,8 @@ int main(void){
       wl_ack(&rc,&ac); wl_wrcfg(1,0x00);
       okfail("timeout handling", (wl_status()&0x08) || rc==0x15 || to==0); }
 
+    SIM_STEP = 3;
+
     // 3) BUFFER UNDERFLOW: read the wireless ACK with nothing sent / FIFO empty.
     //    Must return gracefully (idle status, no hang), not corrupt.
     { wl_ack(&rc,&ac); st=wl_status();
@@ -90,15 +97,21 @@ int main(void){
     // enable interrupts + AFE streaming for the concurrent scenarios
     irq_enable(); AFE_CTRL=1;
 
+    SIM_STEP = 4;
+
     // 4) SLEEP / WAKE (done first, while AFE samples still flow): interrupt-driven
     //    idle — spin doing nothing until an AFE interrupt wakes progress.
     { uint32_t a0=g_afe, g=0; while(g_afe==a0){ if(++g>2000000)break; }   // "asleep"
       okfail("sleep/wake (wake on IRQ)", g_afe>a0); }
 
+    SIM_STEP = 5;
+
     // 5) SIMULTANEOUS ACQUISITION + EEPROM ACCESS: read the EEPROM while the AFE
     //    streams in the background. Reads must succeed and acquisition is live.
     { uint8_t c[16]; for(int k=0;k<8;k++) ee_read(0x2000,c,16);
       okfail("acq + EEPROM access", c[0]==0x40 && g_afe>0); if(c[0]!=0x40) fail(11); }
+
+    SIM_STEP = 6;
 
     // 6) CONCURRENT WIRELESS-TX + ACQUISITION: send packets while acquisition runs.
     { wl_wrcfg(1,0x00); int allok=1;
@@ -106,6 +119,8 @@ int main(void){
         int g=0; while(!(wl_status()&0x04)){ if(++g>5000)break; } wl_ack(&rc,&ac);
         if(rc!=0x06) allok=0; }
       okfail("concurrent TX + acquisition", allok && g_afe>0); }
+
+    SIM_STEP = 7;
 
     // 7) INTERRUPT COLLISIONS: drive an AI anomaly (irq6) with AFE irq5 also active,
     //    so both are pending; the ISR (which clears the AI latch) must service both.
@@ -119,12 +134,16 @@ int main(void){
     // SPI transaction. Disabling IRQs here keeps the bus single-owner.
     irq_disable(); ai_wrcfg(0,0x01);                   // RUN, IRQ_EN=0
 
+    SIM_STEP = 8;
+
     // 8) WORST-CASE TRAFFIC: hammer every peripheral back-to-back.
     { int ok=1; for(int k=0;k<8;k++){ uint8_t c[4]; ee_read(0x2000,c,4); if(c[0]!=0x40)ok=0;
         ai_push((uint8_t)(k*17)); (void)ai_status();
         uint8_t p[2]={0xC0,(uint8_t)k}; wl_write_pkt(p,2);
         int g=0; while(!(wl_status()&0x04)){ if(++g>5000)break; } wl_ack(&rc,&ac); }
       okfail("worst-case traffic", ok); if(!ok) fail(12); }
+
+    SIM_STEP = 9;
 
     // 9) LONG-DURATION STRESS: many iterations of mixed traffic; must stay stable.
     { int ok=1; for(int it=0; it<200; it++){ uint8_t c[2]; ee_read(0x2000,c,2);

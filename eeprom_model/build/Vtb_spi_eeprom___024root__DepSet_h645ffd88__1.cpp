@@ -11,6 +11,10 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
     Vtb_spi_eeprom__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5\n"); );
     // Init
+    CData/*7:0*/ tb_spi_eeprom__DOT__sr;
+    tb_spi_eeprom__DOT__sr = 0;
+    IData/*31:0*/ tb_spi_eeprom__DOT__bad_timing__DOT__tec_before;
+    tb_spi_eeprom__DOT__bad_timing__DOT__tec_before = 0;
     CData/*7:0*/ __Vtask_tb_spi_eeprom__DOT__op_rdsr__694__sr;
     __Vtask_tb_spi_eeprom__DOT__op_rdsr__694__sr = 0;
     CData/*7:0*/ __Vtask_tb_spi_eeprom__DOT__xfer__696__mosi;
@@ -251,17 +255,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
         vlSelf->tb_spi_eeprom__DOT__cs_n = 0U;
         co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            67);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__696__mosi = 5U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__mosi) 
                                                 >> 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__696__miso 
             = ((0x7fU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__miso)) 
@@ -270,17 +272,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__mosi) 
                                                 >> 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__696__miso 
             = ((0xbfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__miso)) 
@@ -289,17 +289,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__mosi) 
                                                 >> 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__696__miso 
             = ((0xdfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__miso)) 
@@ -308,17 +306,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__mosi) 
                                                 >> 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__696__miso 
             = ((0xefU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__miso)) 
@@ -327,17 +323,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__mosi) 
                                                 >> 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__696__miso 
             = ((0xf7U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__miso)) 
@@ -346,17 +340,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__mosi) 
                                                 >> 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__696__miso 
             = ((0xfbU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__miso)) 
@@ -365,17 +357,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__mosi) 
                                                 >> 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__696__miso 
             = ((0xfdU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__miso)) 
@@ -384,16 +374,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__mosi));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__696__miso 
             = ((0xfeU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__696__miso)) 
@@ -401,18 +389,16 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         __Vtask_tb_spi_eeprom__DOT__xfer__697__mosi = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__mosi) 
                                                 >> 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__697__miso 
             = ((0x7fU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__miso)) 
@@ -421,17 +407,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__mosi) 
                                                 >> 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__697__miso 
             = ((0xbfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__miso)) 
@@ -440,17 +424,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__mosi) 
                                                 >> 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__697__miso 
             = ((0xdfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__miso)) 
@@ -459,17 +441,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__mosi) 
                                                 >> 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__697__miso 
             = ((0xefU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__miso)) 
@@ -478,17 +458,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__mosi) 
                                                 >> 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__697__miso 
             = ((0xf7U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__miso)) 
@@ -497,17 +475,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__mosi) 
                                                 >> 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__697__miso 
             = ((0xfbU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__miso)) 
@@ -516,17 +492,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__mosi) 
                                                 >> 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__697__miso 
             = ((0xfdU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__miso)) 
@@ -535,16 +509,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__mosi));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__697__miso 
             = ((0xfeU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__697__miso)) 
@@ -552,23 +524,20 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         __Vtask_tb_spi_eeprom__DOT__op_rdsr__694__sr 
             = __Vtask_tb_spi_eeprom__DOT__xfer__697__miso;
         co_await vlSelf->__VdlySched.delay(0x493e0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            68);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__cs_n = 1U;
         co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            68);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->__Vtask_tb_spi_eeprom__DOT__wait_wip__693__sr 
             = __Vtask_tb_spi_eeprom__DOT__op_rdsr__694__sr;
     }
@@ -581,16 +550,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
     __Vtask_tb_spi_eeprom__DOT__op_read__700__data.renew(__Vtask_tb_spi_eeprom__DOT__op_read__700__n);
     vlSelf->tb_spi_eeprom__DOT__cs_n = 0U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        67);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__702__mosi = 3U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__702__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__702__miso = (
                                                    (0x7fU 
@@ -599,16 +566,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__702__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__702__miso = (
                                                    (0xbfU 
@@ -617,16 +582,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__702__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__702__miso = (
                                                    (0xdfU 
@@ -635,16 +598,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__702__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__702__miso = (
                                                    (0xefU 
@@ -653,16 +614,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__702__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__702__miso = (
                                                    (0xf7U 
@@ -671,16 +630,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__702__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__702__miso = (
                                                    (0xfbU 
@@ -689,16 +646,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__702__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__702__miso = (
                                                    (0xfdU 
@@ -707,15 +662,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__702__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__702__miso = (
                                                    (0xfeU 
@@ -723,9 +676,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__op_read__700__b = __Vtask_tb_spi_eeprom__DOT__xfer__702__miso;
     __Vtask_tb_spi_eeprom__DOT__send_addr__703__a = __Vtask_tb_spi_eeprom__DOT__op_read__700__a;
@@ -735,9 +687,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__704__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__704__miso = (
                                                    (0x7fU 
@@ -746,16 +697,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__704__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__704__miso = (
                                                    (0xbfU 
@@ -764,16 +713,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__704__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__704__miso = (
                                                    (0xdfU 
@@ -782,16 +729,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__704__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__704__miso = (
                                                    (0xefU 
@@ -800,16 +745,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__704__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__704__miso = (
                                                    (0xf7U 
@@ -818,16 +761,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__704__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__704__miso = (
                                                    (0xfbU 
@@ -836,16 +777,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__704__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__704__miso = (
                                                    (0xfdU 
@@ -854,15 +793,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__704__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__704__miso = (
                                                    (0xfeU 
@@ -870,18 +807,16 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__xfer__705__mosi = (0xffU 
                                                    & __Vtask_tb_spi_eeprom__DOT__send_addr__703__a);
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__705__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__705__miso = (
                                                    (0x7fU 
@@ -890,16 +825,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__705__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__705__miso = (
                                                    (0xbfU 
@@ -908,16 +841,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__705__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__705__miso = (
                                                    (0xdfU 
@@ -926,16 +857,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__705__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__705__miso = (
                                                    (0xefU 
@@ -944,16 +873,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__705__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__705__miso = (
                                                    (0xf7U 
@@ -962,16 +889,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__705__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__705__miso = (
                                                    (0xfbU 
@@ -980,16 +905,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__705__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__705__miso = (
                                                    (0xfdU 
@@ -998,15 +921,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__705__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__705__miso = (
                                                    (0xfeU 
@@ -1014,9 +935,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__op_read__700__i = 0U;
     while (VL_LTS_III(32, __Vtask_tb_spi_eeprom__DOT__op_read__700__i, __Vtask_tb_spi_eeprom__DOT__op_read__700__n)) {
@@ -1025,9 +945,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                 >> 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__706__miso 
             = ((0x7fU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__miso)) 
@@ -1036,17 +955,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__mosi) 
                                                 >> 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__706__miso 
             = ((0xbfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__miso)) 
@@ -1055,17 +972,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__mosi) 
                                                 >> 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__706__miso 
             = ((0xdfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__miso)) 
@@ -1074,17 +989,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__mosi) 
                                                 >> 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__706__miso 
             = ((0xefU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__miso)) 
@@ -1093,17 +1006,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__mosi) 
                                                 >> 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__706__miso 
             = ((0xf7U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__miso)) 
@@ -1112,17 +1023,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__mosi) 
                                                 >> 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__706__miso 
             = ((0xfbU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__miso)) 
@@ -1131,17 +1040,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__mosi) 
                                                 >> 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__706__miso 
             = ((0xfdU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__miso)) 
@@ -1150,16 +1057,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__mosi));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__706__miso 
             = ((0xfeU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__706__miso)) 
@@ -1167,9 +1072,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         __Vtask_tb_spi_eeprom__DOT__op_read__700__b 
             = __Vtask_tb_spi_eeprom__DOT__xfer__706__miso;
@@ -1179,14 +1083,12 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
             = ((IData)(1U) + __Vtask_tb_spi_eeprom__DOT__op_read__700__i);
     }
     co_await vlSelf->__VdlySched.delay(0x493e0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__cs_n = 1U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     __Vtask_tb_spi_eeprom__DOT__verify_region__699__rd 
         = __Vtask_tb_spi_eeprom__DOT__op_read__700__data;
     __Vtask_tb_spi_eeprom__DOT__verify_region__699__i = 0U;
@@ -1257,16 +1159,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
     }
     vlSelf->tb_spi_eeprom__DOT__cs_n = 0U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        67);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__713__mosi = 6U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__713__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__713__miso = (
                                                    (0x7fU 
@@ -1275,16 +1175,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__713__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__713__miso = (
                                                    (0xbfU 
@@ -1293,16 +1191,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__713__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__713__miso = (
                                                    (0xdfU 
@@ -1311,16 +1207,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__713__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__713__miso = (
                                                    (0xefU 
@@ -1329,16 +1223,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__713__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__713__miso = (
                                                    (0xf7U 
@@ -1347,16 +1239,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__713__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__713__miso = (
                                                    (0xfbU 
@@ -1365,16 +1255,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__713__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__713__miso = (
                                                    (0xfdU 
@@ -1383,15 +1271,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__713__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__713__miso = (
                                                    (0xfeU 
@@ -1399,19 +1285,16 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     co_await vlSelf->__VdlySched.delay(0x493e0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__cs_n = 1U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__s_wel = 1U;
     vlSelf->tb_spi_eeprom__DOT__wd.renew(1U);
     vlSelf->tb_spi_eeprom__DOT__wd.at(0U) = 0x5cU;
@@ -1420,16 +1303,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
     __Vtask_tb_spi_eeprom__DOT__op_write__715__a = 0x50U;
     vlSelf->tb_spi_eeprom__DOT__cs_n = 0U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        67);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__717__mosi = 2U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__717__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__717__miso = (
                                                    (0x7fU 
@@ -1438,16 +1319,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__717__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__717__miso = (
                                                    (0xbfU 
@@ -1456,16 +1335,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__717__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__717__miso = (
                                                    (0xdfU 
@@ -1474,16 +1351,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__717__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__717__miso = (
                                                    (0xefU 
@@ -1492,16 +1367,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__717__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__717__miso = (
                                                    (0xf7U 
@@ -1510,16 +1383,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__717__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__717__miso = (
                                                    (0xfbU 
@@ -1528,16 +1399,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__717__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__717__miso = (
                                                    (0xfdU 
@@ -1546,15 +1415,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__717__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__717__miso = (
                                                    (0xfeU 
@@ -1562,9 +1429,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__send_addr__718__a = __Vtask_tb_spi_eeprom__DOT__op_write__715__a;
     __Vtask_tb_spi_eeprom__DOT__xfer__719__mosi = (0xffU 
@@ -1573,9 +1439,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__719__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__719__miso = (
                                                    (0x7fU 
@@ -1584,16 +1449,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__719__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__719__miso = (
                                                    (0xbfU 
@@ -1602,16 +1465,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__719__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__719__miso = (
                                                    (0xdfU 
@@ -1620,16 +1481,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__719__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__719__miso = (
                                                    (0xefU 
@@ -1638,16 +1497,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__719__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__719__miso = (
                                                    (0xf7U 
@@ -1656,16 +1513,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__719__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__719__miso = (
                                                    (0xfbU 
@@ -1674,16 +1529,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__719__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__719__miso = (
                                                    (0xfdU 
@@ -1692,15 +1545,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__719__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__719__miso = (
                                                    (0xfeU 
@@ -1708,18 +1559,16 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__xfer__720__mosi = (0xffU 
                                                    & __Vtask_tb_spi_eeprom__DOT__send_addr__718__a);
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__720__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__720__miso = (
                                                    (0x7fU 
@@ -1728,16 +1577,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__720__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__720__miso = (
                                                    (0xbfU 
@@ -1746,16 +1593,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__720__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__720__miso = (
                                                    (0xdfU 
@@ -1764,16 +1609,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__720__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__720__miso = (
                                                    (0xefU 
@@ -1782,16 +1625,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__720__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__720__miso = (
                                                    (0xf7U 
@@ -1800,16 +1641,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__720__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__720__miso = (
                                                    (0xfbU 
@@ -1818,16 +1657,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__720__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__720__miso = (
                                                    (0xfdU 
@@ -1836,15 +1673,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__720__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__720__miso = (
                                                    (0xfeU 
@@ -1852,9 +1687,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__op_write__715__i = 0U;
     while (VL_LTS_III(32, __Vtask_tb_spi_eeprom__DOT__op_write__715__i, __Vtask_tb_spi_eeprom__DOT__op_write__715__data.size())) {
@@ -1864,9 +1698,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                 >> 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__721__miso 
             = ((0x7fU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__miso)) 
@@ -1875,17 +1708,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__mosi) 
                                                 >> 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__721__miso 
             = ((0xbfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__miso)) 
@@ -1894,17 +1725,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__mosi) 
                                                 >> 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__721__miso 
             = ((0xdfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__miso)) 
@@ -1913,17 +1742,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__mosi) 
                                                 >> 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__721__miso 
             = ((0xefU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__miso)) 
@@ -1932,17 +1759,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__mosi) 
                                                 >> 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__721__miso 
             = ((0xf7U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__miso)) 
@@ -1951,17 +1776,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__mosi) 
                                                 >> 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__721__miso 
             = ((0xfbU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__miso)) 
@@ -1970,17 +1793,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__mosi) 
                                                 >> 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__721__miso 
             = ((0xfdU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__miso)) 
@@ -1989,16 +1810,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__mosi));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__721__miso 
             = ((0xfeU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__721__miso)) 
@@ -2006,22 +1825,19 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         __Vtask_tb_spi_eeprom__DOT__op_write__715__i 
             = ((IData)(1U) + __Vtask_tb_spi_eeprom__DOT__op_write__715__i);
     }
     co_await vlSelf->__VdlySched.delay(0x493e0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__cs_n = 1U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     if ((((IData)(vlSelf->tb_spi_eeprom__DOT__s_wel) 
           & (~ ([&]() {
                             __Vfunc_tb_spi_eeprom__DOT__shadow_protected__723__a 
@@ -2055,16 +1871,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
     }
     vlSelf->tb_spi_eeprom__DOT__cs_n = 0U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        67);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__726__mosi = 5U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__726__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__726__miso = (
                                                    (0x7fU 
@@ -2073,16 +1887,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__726__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__726__miso = (
                                                    (0xbfU 
@@ -2091,16 +1903,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__726__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__726__miso = (
                                                    (0xdfU 
@@ -2109,16 +1919,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__726__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__726__miso = (
                                                    (0xefU 
@@ -2127,16 +1935,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__726__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__726__miso = (
                                                    (0xf7U 
@@ -2145,16 +1951,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__726__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__726__miso = (
                                                    (0xfbU 
@@ -2163,16 +1967,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__726__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__726__miso = (
                                                    (0xfdU 
@@ -2181,15 +1983,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__726__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__726__miso = (
                                                    (0xfeU 
@@ -2197,17 +1997,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__xfer__727__mosi = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__727__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__727__miso = (
                                                    (0x7fU 
@@ -2216,16 +2014,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__727__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__727__miso = (
                                                    (0xbfU 
@@ -2234,16 +2030,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__727__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__727__miso = (
                                                    (0xdfU 
@@ -2252,16 +2046,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__727__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__727__miso = (
                                                    (0xefU 
@@ -2270,16 +2062,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__727__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__727__miso = (
                                                    (0xf7U 
@@ -2288,16 +2078,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__727__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__727__miso = (
                                                    (0xfbU 
@@ -2306,16 +2094,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__727__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__727__miso = (
                                                    (0xfdU 
@@ -2324,15 +2110,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__727__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__727__miso = (
                                                    (0xfeU 
@@ -2340,24 +2124,21 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__op_rdsr__724__sr = __Vtask_tb_spi_eeprom__DOT__xfer__727__miso;
     co_await vlSelf->__VdlySched.delay(0x493e0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__cs_n = 1U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
-    vlSelf->tb_spi_eeprom__DOT__sr = __Vtask_tb_spi_eeprom__DOT__op_rdsr__724__sr;
+    tb_spi_eeprom__DOT__sr = __Vtask_tb_spi_eeprom__DOT__op_rdsr__724__sr;
     __Vtask_tb_spi_eeprom__DOT__check__729__msg = std::string{"WIP should be set mid-write"};
     __Vtask_tb_spi_eeprom__DOT__check__729__cond = 
-        (1U & (IData)(vlSelf->tb_spi_eeprom__DOT__sr));
+        (1U & (IData)(tb_spi_eeprom__DOT__sr));
     if (vlSelf->tb_spi_eeprom__DOT__TSEL) {
         vlSelf->tb_spi_eeprom__DOT__checks = ((IData)(1U) 
                                               + vlSelf->tb_spi_eeprom__DOT__checks);
@@ -2369,16 +2150,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
     }
     vlSelf->tb_spi_eeprom__DOT__cs_n = 0U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        67);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__731__mosi = 6U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__731__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__731__miso = (
                                                    (0x7fU 
@@ -2387,16 +2166,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__731__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__731__miso = (
                                                    (0xbfU 
@@ -2405,16 +2182,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__731__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__731__miso = (
                                                    (0xdfU 
@@ -2423,16 +2198,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__731__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__731__miso = (
                                                    (0xefU 
@@ -2441,16 +2214,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__731__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__731__miso = (
                                                    (0xf7U 
@@ -2459,16 +2230,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__731__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__731__miso = (
                                                    (0xfbU 
@@ -2477,16 +2246,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__731__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__731__miso = (
                                                    (0xfdU 
@@ -2495,15 +2262,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__731__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__731__miso = (
                                                    (0xfeU 
@@ -2511,33 +2276,26 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
-    vlSelf->tb_spi_eeprom__DOT__unnamedblk3__DOT__jj 
-        = __Vtask_tb_spi_eeprom__DOT__xfer__731__miso;
     co_await vlSelf->__VdlySched.delay(0x493e0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__cs_n = 1U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__cs_n = 0U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        67);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__734__mosi = 2U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__734__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__734__miso = (
                                                    (0x7fU 
@@ -2546,16 +2304,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__734__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__734__miso = (
                                                    (0xbfU 
@@ -2564,16 +2320,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__734__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__734__miso = (
                                                    (0xdfU 
@@ -2582,16 +2336,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__734__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__734__miso = (
                                                    (0xefU 
@@ -2600,16 +2352,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__734__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__734__miso = (
                                                    (0xf7U 
@@ -2618,16 +2368,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__734__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__734__miso = (
                                                    (0xfbU 
@@ -2636,16 +2384,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__734__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__734__miso = (
                                                    (0xfdU 
@@ -2654,15 +2400,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__734__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__734__miso = (
                                                    (0xfeU 
@@ -2670,12 +2414,9 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
-    vlSelf->tb_spi_eeprom__DOT__unnamedblk4__DOT__jj 
-        = __Vtask_tb_spi_eeprom__DOT__xfer__734__miso;
     __Vtask_tb_spi_eeprom__DOT__send_addr__735__a = 0x60U;
     __Vtask_tb_spi_eeprom__DOT__xfer__736__mosi = (0xffU 
                                                    & (__Vtask_tb_spi_eeprom__DOT__send_addr__735__a 
@@ -2683,9 +2424,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__736__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__736__miso = (
                                                    (0x7fU 
@@ -2694,16 +2434,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__736__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__736__miso = (
                                                    (0xbfU 
@@ -2712,16 +2450,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__736__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__736__miso = (
                                                    (0xdfU 
@@ -2730,16 +2466,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__736__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__736__miso = (
                                                    (0xefU 
@@ -2748,16 +2482,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__736__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__736__miso = (
                                                    (0xf7U 
@@ -2766,16 +2498,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__736__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__736__miso = (
                                                    (0xfbU 
@@ -2784,16 +2514,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__736__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__736__miso = (
                                                    (0xfdU 
@@ -2802,15 +2530,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__736__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__736__miso = (
                                                    (0xfeU 
@@ -2818,18 +2544,16 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__xfer__737__mosi = (0xffU 
                                                    & __Vtask_tb_spi_eeprom__DOT__send_addr__735__a);
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__737__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__737__miso = (
                                                    (0x7fU 
@@ -2838,16 +2562,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__737__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__737__miso = (
                                                    (0xbfU 
@@ -2856,16 +2578,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__737__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__737__miso = (
                                                    (0xdfU 
@@ -2874,16 +2594,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__737__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__737__miso = (
                                                    (0xefU 
@@ -2892,16 +2610,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__737__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__737__miso = (
                                                    (0xf7U 
@@ -2910,16 +2626,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__737__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__737__miso = (
                                                    (0xfbU 
@@ -2928,16 +2642,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__737__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__737__miso = (
                                                    (0xfdU 
@@ -2946,15 +2658,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__737__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__737__miso = (
                                                    (0xfeU 
@@ -2962,17 +2672,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__xfer__738__mosi = 0xeeU;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__738__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__738__miso = (
                                                    (0x7fU 
@@ -2981,16 +2689,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__738__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__738__miso = (
                                                    (0xbfU 
@@ -2999,16 +2705,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__738__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__738__miso = (
                                                    (0xdfU 
@@ -3017,16 +2721,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__738__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__738__miso = (
                                                    (0xefU 
@@ -3035,16 +2737,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__738__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__738__miso = (
                                                    (0xf7U 
@@ -3053,16 +2753,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__738__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__738__miso = (
                                                    (0xfbU 
@@ -3071,16 +2769,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__738__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__738__miso = (
                                                    (0xfdU 
@@ -3089,15 +2785,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__738__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__738__miso = (
                                                    (0xfeU 
@@ -3105,37 +2799,30 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
-    vlSelf->tb_spi_eeprom__DOT__unnamedblk4__DOT__jj 
-        = __Vtask_tb_spi_eeprom__DOT__xfer__738__miso;
     co_await vlSelf->__VdlySched.delay(0x493e0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__cs_n = 1U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     __Vtask_tb_spi_eeprom__DOT__wait_wip__740__sr = 1U;
     while ((1U & (IData)(__Vtask_tb_spi_eeprom__DOT__wait_wip__740__sr))) {
         vlSelf->tb_spi_eeprom__DOT__cs_n = 0U;
         co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            67);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__743__mosi = 5U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__mosi) 
                                                 >> 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__743__miso 
             = ((0x7fU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__miso)) 
@@ -3144,17 +2831,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__mosi) 
                                                 >> 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__743__miso 
             = ((0xbfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__miso)) 
@@ -3163,17 +2848,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__mosi) 
                                                 >> 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__743__miso 
             = ((0xdfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__miso)) 
@@ -3182,17 +2865,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__mosi) 
                                                 >> 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__743__miso 
             = ((0xefU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__miso)) 
@@ -3201,17 +2882,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__mosi) 
                                                 >> 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__743__miso 
             = ((0xf7U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__miso)) 
@@ -3220,17 +2899,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__mosi) 
                                                 >> 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__743__miso 
             = ((0xfbU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__miso)) 
@@ -3239,17 +2916,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__mosi) 
                                                 >> 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__743__miso 
             = ((0xfdU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__miso)) 
@@ -3258,16 +2933,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__mosi));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__743__miso 
             = ((0xfeU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__743__miso)) 
@@ -3275,18 +2948,16 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         __Vtask_tb_spi_eeprom__DOT__xfer__744__mosi = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__mosi) 
                                                 >> 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__744__miso 
             = ((0x7fU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__miso)) 
@@ -3295,17 +2966,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__mosi) 
                                                 >> 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__744__miso 
             = ((0xbfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__miso)) 
@@ -3314,17 +2983,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__mosi) 
                                                 >> 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__744__miso 
             = ((0xdfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__miso)) 
@@ -3333,17 +3000,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__mosi) 
                                                 >> 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__744__miso 
             = ((0xefU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__miso)) 
@@ -3352,17 +3017,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__mosi) 
                                                 >> 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__744__miso 
             = ((0xf7U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__miso)) 
@@ -3371,17 +3034,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__mosi) 
                                                 >> 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__744__miso 
             = ((0xfbU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__miso)) 
@@ -3390,17 +3051,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__mosi) 
                                                 >> 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__744__miso 
             = ((0xfdU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__miso)) 
@@ -3409,16 +3068,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__mosi));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__744__miso 
             = ((0xfeU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__744__miso)) 
@@ -3426,23 +3083,20 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         __Vtask_tb_spi_eeprom__DOT__op_rdsr__741__sr 
             = __Vtask_tb_spi_eeprom__DOT__xfer__744__miso;
         co_await vlSelf->__VdlySched.delay(0x493e0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            68);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__cs_n = 1U;
         co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            68);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         __Vtask_tb_spi_eeprom__DOT__wait_wip__740__sr 
             = __Vtask_tb_spi_eeprom__DOT__op_rdsr__741__sr;
     }
@@ -3455,16 +3109,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
     __Vtask_tb_spi_eeprom__DOT__op_read__747__data.renew(__Vtask_tb_spi_eeprom__DOT__op_read__747__n);
     vlSelf->tb_spi_eeprom__DOT__cs_n = 0U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        67);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__749__mosi = 3U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__749__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__749__miso = (
                                                    (0x7fU 
@@ -3473,16 +3125,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__749__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__749__miso = (
                                                    (0xbfU 
@@ -3491,16 +3141,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__749__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__749__miso = (
                                                    (0xdfU 
@@ -3509,16 +3157,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__749__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__749__miso = (
                                                    (0xefU 
@@ -3527,16 +3173,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__749__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__749__miso = (
                                                    (0xf7U 
@@ -3545,16 +3189,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__749__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__749__miso = (
                                                    (0xfbU 
@@ -3563,16 +3205,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__749__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__749__miso = (
                                                    (0xfdU 
@@ -3581,15 +3221,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__749__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__749__miso = (
                                                    (0xfeU 
@@ -3597,9 +3235,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__op_read__747__b = __Vtask_tb_spi_eeprom__DOT__xfer__749__miso;
     __Vtask_tb_spi_eeprom__DOT__send_addr__750__a = __Vtask_tb_spi_eeprom__DOT__op_read__747__a;
@@ -3609,9 +3246,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__751__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__751__miso = (
                                                    (0x7fU 
@@ -3620,16 +3256,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__751__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__751__miso = (
                                                    (0xbfU 
@@ -3638,16 +3272,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__751__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__751__miso = (
                                                    (0xdfU 
@@ -3656,16 +3288,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__751__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__751__miso = (
                                                    (0xefU 
@@ -3674,16 +3304,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__751__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__751__miso = (
                                                    (0xf7U 
@@ -3692,16 +3320,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__751__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__751__miso = (
                                                    (0xfbU 
@@ -3710,16 +3336,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__751__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__751__miso = (
                                                    (0xfdU 
@@ -3728,15 +3352,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__751__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__751__miso = (
                                                    (0xfeU 
@@ -3744,18 +3366,16 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__xfer__752__mosi = (0xffU 
                                                    & __Vtask_tb_spi_eeprom__DOT__send_addr__750__a);
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__752__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__752__miso = (
                                                    (0x7fU 
@@ -3764,16 +3384,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__752__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__752__miso = (
                                                    (0xbfU 
@@ -3782,16 +3400,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__752__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__752__miso = (
                                                    (0xdfU 
@@ -3800,16 +3416,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__752__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__752__miso = (
                                                    (0xefU 
@@ -3818,16 +3432,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__752__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__752__miso = (
                                                    (0xf7U 
@@ -3836,16 +3448,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__752__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__752__miso = (
                                                    (0xfbU 
@@ -3854,16 +3464,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__752__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__752__miso = (
                                                    (0xfdU 
@@ -3872,15 +3480,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__752__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__752__miso = (
                                                    (0xfeU 
@@ -3888,9 +3494,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__op_read__747__i = 0U;
     while (VL_LTS_III(32, __Vtask_tb_spi_eeprom__DOT__op_read__747__i, __Vtask_tb_spi_eeprom__DOT__op_read__747__n)) {
@@ -3899,9 +3504,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                 >> 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__753__miso 
             = ((0x7fU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__miso)) 
@@ -3910,17 +3514,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__mosi) 
                                                 >> 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__753__miso 
             = ((0xbfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__miso)) 
@@ -3929,17 +3531,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__mosi) 
                                                 >> 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__753__miso 
             = ((0xdfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__miso)) 
@@ -3948,17 +3548,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__mosi) 
                                                 >> 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__753__miso 
             = ((0xefU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__miso)) 
@@ -3967,17 +3565,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__mosi) 
                                                 >> 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__753__miso 
             = ((0xf7U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__miso)) 
@@ -3986,17 +3582,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__mosi) 
                                                 >> 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__753__miso 
             = ((0xfbU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__miso)) 
@@ -4005,17 +3599,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__mosi) 
                                                 >> 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__753__miso 
             = ((0xfdU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__miso)) 
@@ -4024,16 +3616,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__mosi));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__753__miso 
             = ((0xfeU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__753__miso)) 
@@ -4041,9 +3631,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         __Vtask_tb_spi_eeprom__DOT__op_read__747__b 
             = __Vtask_tb_spi_eeprom__DOT__xfer__753__miso;
@@ -4053,14 +3642,12 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
             = ((IData)(1U) + __Vtask_tb_spi_eeprom__DOT__op_read__747__i);
     }
     co_await vlSelf->__VdlySched.delay(0x493e0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__cs_n = 1U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     __Vtask_tb_spi_eeprom__DOT__verify_region__746__rd 
         = __Vtask_tb_spi_eeprom__DOT__op_read__747__data;
     __Vtask_tb_spi_eeprom__DOT__verify_region__746__i = 0U;
@@ -4102,16 +3689,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
     __Vtask_tb_spi_eeprom__DOT__op_read__757__data.renew(__Vtask_tb_spi_eeprom__DOT__op_read__757__n);
     vlSelf->tb_spi_eeprom__DOT__cs_n = 0U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        67);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__759__mosi = 3U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__759__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__759__miso = (
                                                    (0x7fU 
@@ -4120,16 +3705,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__759__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__759__miso = (
                                                    (0xbfU 
@@ -4138,16 +3721,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__759__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__759__miso = (
                                                    (0xdfU 
@@ -4156,16 +3737,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__759__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__759__miso = (
                                                    (0xefU 
@@ -4174,16 +3753,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__759__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__759__miso = (
                                                    (0xf7U 
@@ -4192,16 +3769,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__759__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__759__miso = (
                                                    (0xfbU 
@@ -4210,16 +3785,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__759__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__759__miso = (
                                                    (0xfdU 
@@ -4228,15 +3801,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__759__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__759__miso = (
                                                    (0xfeU 
@@ -4244,9 +3815,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__op_read__757__b = __Vtask_tb_spi_eeprom__DOT__xfer__759__miso;
     __Vtask_tb_spi_eeprom__DOT__send_addr__760__a = __Vtask_tb_spi_eeprom__DOT__op_read__757__a;
@@ -4256,9 +3826,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__761__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__761__miso = (
                                                    (0x7fU 
@@ -4267,16 +3836,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__761__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__761__miso = (
                                                    (0xbfU 
@@ -4285,16 +3852,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__761__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__761__miso = (
                                                    (0xdfU 
@@ -4303,16 +3868,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__761__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__761__miso = (
                                                    (0xefU 
@@ -4321,16 +3884,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__761__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__761__miso = (
                                                    (0xf7U 
@@ -4339,16 +3900,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__761__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__761__miso = (
                                                    (0xfbU 
@@ -4357,16 +3916,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__761__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__761__miso = (
                                                    (0xfdU 
@@ -4375,15 +3932,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__761__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__761__miso = (
                                                    (0xfeU 
@@ -4391,18 +3946,16 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__xfer__762__mosi = (0xffU 
                                                    & __Vtask_tb_spi_eeprom__DOT__send_addr__760__a);
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__762__mosi) 
                                             >> 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__762__miso = (
                                                    (0x7fU 
@@ -4411,16 +3964,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 7U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__762__mosi) 
                                             >> 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__762__miso = (
                                                    (0xbfU 
@@ -4429,16 +3980,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 6U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__762__mosi) 
                                             >> 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__762__miso = (
                                                    (0xdfU 
@@ -4447,16 +3996,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 5U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__762__mosi) 
                                             >> 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__762__miso = (
                                                    (0xefU 
@@ -4465,16 +4012,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 4U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__762__mosi) 
                                             >> 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__762__miso = (
                                                    (0xf7U 
@@ -4483,16 +4028,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 3U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__762__mosi) 
                                             >> 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__762__miso = (
                                                    (0xfbU 
@@ -4501,16 +4044,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 2U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__762__mosi) 
                                             >> 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__762__miso = (
                                                    (0xfdU 
@@ -4519,15 +4060,13 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                        & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)) 
                                                       << 1U));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__762__mosi));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        59);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 1U;
     __Vtask_tb_spi_eeprom__DOT__xfer__762__miso = (
                                                    (0xfeU 
@@ -4535,9 +4074,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                    | ((IData)(vlSelf->tb_spi_eeprom__DOT__so__en0) 
                                                       & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
     co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        62);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__sck = 0U;
     __Vtask_tb_spi_eeprom__DOT__op_read__757__i = 0U;
     while (VL_LTS_III(32, __Vtask_tb_spi_eeprom__DOT__op_read__757__i, __Vtask_tb_spi_eeprom__DOT__op_read__757__n)) {
@@ -4546,9 +4084,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                                                 >> 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__763__miso 
             = ((0x7fU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__miso)) 
@@ -4557,17 +4094,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 7U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__mosi) 
                                                 >> 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__763__miso 
             = ((0xbfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__miso)) 
@@ -4576,17 +4111,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 6U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__mosi) 
                                                 >> 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__763__miso 
             = ((0xdfU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__miso)) 
@@ -4595,17 +4128,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 5U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__mosi) 
                                                 >> 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__763__miso 
             = ((0xefU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__miso)) 
@@ -4614,17 +4145,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 4U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__mosi) 
                                                 >> 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__763__miso 
             = ((0xf7U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__miso)) 
@@ -4633,17 +4162,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 3U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__mosi) 
                                                 >> 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__763__miso 
             = ((0xfbU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__miso)) 
@@ -4652,17 +4179,15 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 2U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & ((IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__mosi) 
                                                 >> 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__763__miso 
             = ((0xfdU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__miso)) 
@@ -4671,16 +4196,14 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   << 1U));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         vlSelf->tb_spi_eeprom__DOT__si = (1U & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__mosi));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            59);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 1U;
         __Vtask_tb_spi_eeprom__DOT__xfer__763__miso 
             = ((0xfeU & (IData)(__Vtask_tb_spi_eeprom__DOT__xfer__763__miso)) 
@@ -4688,9 +4211,8 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
                   & (IData)(vlSelf->tb_spi_eeprom__DOT__dut__DOT__so_bit)));
         co_await vlSelf->__VdlySched.delay(0x186a0ULL, 
                                            nullptr, 
-                                           "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                            62);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
         vlSelf->tb_spi_eeprom__DOT__sck = 0U;
         __Vtask_tb_spi_eeprom__DOT__op_read__757__b 
             = __Vtask_tb_spi_eeprom__DOT__xfer__763__miso;
@@ -4700,14 +4222,12 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
             = ((IData)(1U) + __Vtask_tb_spi_eeprom__DOT__op_read__757__i);
     }
     co_await vlSelf->__VdlySched.delay(0x493e0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     vlSelf->tb_spi_eeprom__DOT__cs_n = 1U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        68);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
     __Vtask_tb_spi_eeprom__DOT__verify_region__756__rd 
         = __Vtask_tb_spi_eeprom__DOT__op_read__757__data;
     __Vtask_tb_spi_eeprom__DOT__verify_region__756__i = 0U;
@@ -4827,61 +4347,49 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
         VL_WRITEF("%@\n",-1,&(__Vtask_tb_spi_eeprom__DOT__test__769__name));
     }
     VL_WRITEF("    >>> the EEPROM TIMING messages below are INTENTIONAL <<<\n");
-    vlSelf->tb_spi_eeprom__DOT__bad_timing__DOT__tec_before 
+    tb_spi_eeprom__DOT__bad_timing__DOT__tec_before 
         = vlSelf->tb_spi_eeprom__DOT__tec;
     vlSelf->tb_spi_eeprom__DOT__cs_n = 0U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
-                                       400);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       402);
     vlSelf->tb_spi_eeprom__DOT__si = 0U;
     co_await vlSelf->__VdlySched.delay(0x7d0ULL, nullptr, 
-                                       "eeprom_model/tb/tb_spi_eeprom.sv", 
-                                       403);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
-    vlSelf->tb_spi_eeprom__DOT__sck = 1U;
-    co_await vlSelf->__VdlySched.delay(0x7d0ULL, nullptr, 
-                                       "eeprom_model/tb/tb_spi_eeprom.sv", 
-                                       403);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
-    vlSelf->tb_spi_eeprom__DOT__sck = 0U;
-    vlSelf->tb_spi_eeprom__DOT__bad_timing__DOT__b = 1U;
-    vlSelf->tb_spi_eeprom__DOT__si = 0U;
-    co_await vlSelf->__VdlySched.delay(0x7d0ULL, nullptr, 
-                                       "eeprom_model/tb/tb_spi_eeprom.sv", 
-                                       403);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
-    vlSelf->tb_spi_eeprom__DOT__sck = 1U;
-    co_await vlSelf->__VdlySched.delay(0x7d0ULL, nullptr, 
-                                       "eeprom_model/tb/tb_spi_eeprom.sv", 
-                                       403);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
-    vlSelf->tb_spi_eeprom__DOT__sck = 0U;
-    vlSelf->tb_spi_eeprom__DOT__bad_timing__DOT__b = 2U;
-    vlSelf->tb_spi_eeprom__DOT__si = 0U;
-    co_await vlSelf->__VdlySched.delay(0x7d0ULL, nullptr, 
-                                       "eeprom_model/tb/tb_spi_eeprom.sv", 
-                                       403);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
-    vlSelf->tb_spi_eeprom__DOT__sck = 1U;
-    co_await vlSelf->__VdlySched.delay(0x7d0ULL, nullptr, 
-                                       "eeprom_model/tb/tb_spi_eeprom.sv", 
-                                       403);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
-    vlSelf->tb_spi_eeprom__DOT__sck = 0U;
-    vlSelf->tb_spi_eeprom__DOT__bad_timing__DOT__b = 3U;
-    co_await vlSelf->__VdlySched.delay(0x493e0ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
                                        405);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
+    vlSelf->tb_spi_eeprom__DOT__sck = 1U;
+    co_await vlSelf->__VdlySched.delay(0x7d0ULL, nullptr, 
+                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       405);
+    vlSelf->tb_spi_eeprom__DOT__sck = 0U;
+    vlSelf->tb_spi_eeprom__DOT__si = 0U;
+    co_await vlSelf->__VdlySched.delay(0x7d0ULL, nullptr, 
+                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       405);
+    vlSelf->tb_spi_eeprom__DOT__sck = 1U;
+    co_await vlSelf->__VdlySched.delay(0x7d0ULL, nullptr, 
+                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       405);
+    vlSelf->tb_spi_eeprom__DOT__sck = 0U;
+    vlSelf->tb_spi_eeprom__DOT__si = 0U;
+    co_await vlSelf->__VdlySched.delay(0x7d0ULL, nullptr, 
+                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       405);
+    vlSelf->tb_spi_eeprom__DOT__sck = 1U;
+    co_await vlSelf->__VdlySched.delay(0x7d0ULL, nullptr, 
+                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       405);
+    vlSelf->tb_spi_eeprom__DOT__sck = 0U;
+    co_await vlSelf->__VdlySched.delay(0x493e0ULL, 
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       407);
     vlSelf->tb_spi_eeprom__DOT__cs_n = 1U;
     co_await vlSelf->__VdlySched.delay(0x30d40ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
-                                       405);
-    vlSelf->__Vm_traceActivity[3U] = 1U;
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       407);
     __Vtask_tb_spi_eeprom__DOT__check__771__msg = std::string{"timing checker FAILED to flag the illegal clock"};
     __Vtask_tb_spi_eeprom__DOT__check__771__cond = 
-        (vlSelf->tb_spi_eeprom__DOT__tec > vlSelf->tb_spi_eeprom__DOT__bad_timing__DOT__tec_before);
+        (vlSelf->tb_spi_eeprom__DOT__tec > tb_spi_eeprom__DOT__bad_timing__DOT__tec_before);
     if (vlSelf->tb_spi_eeprom__DOT__TSEL) {
         vlSelf->tb_spi_eeprom__DOT__checks = ((IData)(1U) 
                                               + vlSelf->tb_spi_eeprom__DOT__checks);
@@ -4892,7 +4400,7 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
         }
     }
     VL_WRITEF("    T14 OK: checker flagged %0# intentional violation(s)\n",
-              32,(vlSelf->tb_spi_eeprom__DOT__tec - vlSelf->tb_spi_eeprom__DOT__bad_timing__DOT__tec_before));
+              32,(vlSelf->tb_spi_eeprom__DOT__tec - tb_spi_eeprom__DOT__bad_timing__DOT__tec_before));
     __Vtask_tb_spi_eeprom__DOT__test__772__name = std::string{""};
     if (VL_UNLIKELY(((std::string{""} != vlSelf->tb_spi_eeprom__DOT__t_name) 
                      & (IData)(vlSelf->tb_spi_eeprom__DOT__TSEL)))) {
@@ -4939,12 +4447,11 @@ VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__0__5(Vtb_spi_
     }
     VL_WRITEF("=====================================================\n");
     if (VL_UNLIKELY((0U != vlSelf->tb_spi_eeprom__DOT__errors))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_spi_eeprom.sv:421: Assertion failed in %Ntb_spi_eeprom: eeprom tests failed\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_spi_eeprom.sv:423: Assertion failed in %Ntb_spi_eeprom: eeprom tests failed\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("eeprom_model/tb/tb_spi_eeprom.sv", 421, "");
+        VL_STOP_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 423, "");
     }
-    VL_FINISH_MT("eeprom_model/tb/tb_spi_eeprom.sv", 422, "");
-    vlSelf->__Vm_traceActivity[3U] = 1U;
+    VL_FINISH_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 424, "");
 }
 
 VL_INLINE_OPT VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__1(Vtb_spi_eeprom___024root* vlSelf) {
@@ -4953,11 +4460,11 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming_
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming__1\n"); );
     // Body
     co_await vlSelf->__VdlySched.delay(0x2e90edd000ULL, 
-                                       nullptr, "eeprom_model/tb/tb_spi_eeprom.sv", 
-                                       427);
-    VL_WRITEF("RESULT: FAILED (timeout)\n[%0t] %%Fatal: tb_spi_eeprom.sv:429: Assertion failed in %Ntb_spi_eeprom: watchdog timeout\n",
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 
+                                       429);
+    VL_WRITEF("RESULT: FAILED (timeout)\n[%0t] %%Fatal: tb_spi_eeprom.sv:431: Assertion failed in %Ntb_spi_eeprom: watchdog timeout\n",
               64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-    VL_STOP_MT("eeprom_model/tb/tb_spi_eeprom.sv", 429, "");
+    VL_STOP_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 431, "");
 }
 
 #ifdef VL_DEBUG

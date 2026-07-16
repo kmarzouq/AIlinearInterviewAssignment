@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="878" height="332" viewBox="0 0 878 332" font-family="ui-monospace,Menlo,Consolas,monospace">
+<rect x="0" y="0" width="878" height="332" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="14" y="26" font-size="14" font-weight="700" fill="#1f2328">SPI master — T6</text>
+<text x="864" y="26" font-size="11" fill="#57606a" text-anchor="end">window 43975..46625 ns</text>
+<line x1="155.6" y1="38" x2="155.6" y2="312" stroke="#1a7f37" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="155.6" y="34" font-size="10" fill="#1a7f37" text-anchor="middle">T6 @44025ns</text>
+<text x="132" y="65.0" font-size="12" fill="#1f2328" text-anchor="end">clk</text>
+<line x1="142" y1="82.0" x2="862" y2="82.0" stroke="#eaeef2"/>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,51.0 143.4,51.0 143.4,71.0 144.7,71.0 144.7,51.0 146.1,51.0 146.1,71.0 147.4,71.0 147.4,51.0 148.8,51.0 148.8,71.0 150.2,71.0 150.2,51.0 151.5,51.0 151.5,71.0 152.9,71.0 152.9,51.0 154.2,51.0 154.2,71.0 155.6,71.0 155.6,51.0 156.9,51.0 156.9,71.0 158.3,71.0 158.3,51.0 159.7,51.0 159.7,71.0 161.0,71.0 161.0,51.0 162.4,51.0 162.4,71.0 163.7,71.0 163.7,51.0 165.1,51.0 165.1,71.0 166.5,71.0 166.5,51.0 167.8,51.0 167.8,71.0 169.2,71.0 169.2,51.0 862.0,51.0"/>
+<text x="132" y="107.0" font-size="12" fill="#1f2328" text-anchor="end">miso</text>
+<line x1="142" y1="124.0" x2="862" y2="124.0" stroke="#eaeef2"/>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,113.0 150.2,113.0 150.2,93.0 862.0,93.0"/>
+<text x="132" y="149.0" font-size="12" fill="#1f2328" text-anchor="end">hold</text>
+<line x1="142" y1="166.0" x2="862" y2="166.0" stroke="#eaeef2"/>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,135.0 150.2,135.0 150.2,155.0 862.0,155.0"/>
+<text x="132" y="191.0" font-size="12" fill="#1f2328" text-anchor="end">bus_req</text>
+<line x1="142" y1="208.0" x2="862" y2="208.0" stroke="#eaeef2"/>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,177.0 150.2,177.0 150.2,197.0 862.0,197.0"/>
+<text x="132" y="233.0" font-size="12" fill="#1f2328" text-anchor="end">csb</text>
+<line x1="142" y1="250.0" x2="862" y2="250.0" stroke="#eaeef2"/>
+<line x1="142" y1="219.0" x2="862" y2="219.0" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="142" y1="239.0" x2="862" y2="239.0" stroke="#8c959f" stroke-width="1.2"/>
+<path d="M146.2 219.0 L154.2 239.0 M146.2 239.0 L154.2 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="506.1" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">F</text>
+<text x="132" y="275.0" font-size="12" fill="#1f2328" text-anchor="end">cur_test</text>
+<line x1="142" y1="292.0" x2="862" y2="292.0" stroke="#eaeef2"/>
+<line x1="142" y1="261.0" x2="862" y2="261.0" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="142" y1="281.0" x2="862" y2="281.0" stroke="#8c959f" stroke-width="1.2"/>
+<path d="M151.6 261.0 L159.6 281.0 M151.6 281.0 L159.6 261.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="508.8" y="275.0" font-size="12" fill="#1f2328" text-anchor="middle">00000006</text>
+<line x1="142.0" y1="308" x2="142.0" y2="313" stroke="#d0d7de"/>
+<text x="142.0" y="324" font-size="10" fill="#57606a" text-anchor="middle">43975</text>
+<line x1="286.0" y1="308" x2="286.0" y2="313" stroke="#d0d7de"/>
+<text x="286.0" y="324" font-size="10" fill="#57606a" text-anchor="middle">44505</text>
+<line x1="430.0" y1="308" x2="430.0" y2="313" stroke="#d0d7de"/>
+<text x="430.0" y="324" font-size="10" fill="#57606a" text-anchor="middle">45035</text>
+<line x1="574.0" y1="308" x2="574.0" y2="313" stroke="#d0d7de"/>
+<text x="574.0" y="324" font-size="10" fill="#57606a" text-anchor="middle">45565</text>
+<line x1="718.0" y1="308" x2="718.0" y2="313" stroke="#d0d7de"/>
+<text x="718.0" y="324" font-size="10" fill="#57606a" text-anchor="middle">46095</text>
+<line x1="862.0" y1="308" x2="862.0" y2="313" stroke="#d0d7de"/>
+<text x="862.0" y="324" font-size="10" fill="#57606a" text-anchor="middle">46625</text>
+<text x="858" y="324" font-size="10" fill="#57606a">ns</text>
+</svg>

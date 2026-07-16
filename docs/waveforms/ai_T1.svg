@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="878" height="332" viewBox="0 0 878 332" font-family="ui-monospace,Menlo,Consolas,monospace">
+<rect x="0" y="0" width="878" height="332" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="14" y="26" font-size="14" font-weight="700" fill="#1f2328">AI engine — T1</text>
+<text x="864" y="26" font-size="11" fill="#57606a" text-anchor="end">window 2780..5400 ns</text>
+<line x1="147.5" y1="38" x2="147.5" y2="312" stroke="#1a7f37" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="147.5" y="34" font-size="10" fill="#1a7f37" text-anchor="middle">T1 @2800ns</text>
+<text x="132" y="65.0" font-size="12" fill="#1f2328" text-anchor="end">sck</text>
+<line x1="142" y1="82.0" x2="862" y2="82.0" stroke="#eaeef2"/>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,51.0 147.5,51.0 147.5,71.0 175.0,71.0 175.0,51.0 202.5,51.0 202.5,71.0 229.9,71.0 229.9,51.0 257.4,51.0 257.4,71.0 284.9,71.0 284.9,51.0 312.4,51.0 312.4,71.0 339.9,71.0 339.9,51.0 367.3,51.0 367.3,71.0 394.8,71.0 394.8,51.0 422.3,51.0 422.3,71.0 449.8,71.0 449.8,51.0 477.3,51.0 477.3,71.0 504.7,71.0 504.7,51.0 532.2,51.0 532.2,71.0 559.7,71.0 559.7,51.0 587.2,51.0 587.2,71.0 614.7,71.0 614.7,51.0 642.2,51.0 642.2,71.0 669.6,71.0 669.6,51.0 697.1,51.0 697.1,71.0 724.6,71.0 724.6,51.0 752.1,51.0 752.1,71.0 779.6,71.0 779.6,51.0 807.0,51.0 807.0,71.0 834.5,71.0 834.5,51.0 862.0,51.0 862.0,71.0 862.0,71.0"/>
+<text x="132" y="107.0" font-size="12" fill="#1f2328" text-anchor="end">si</text>
+<line x1="142" y1="124.0" x2="862" y2="124.0" stroke="#eaeef2"/>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,93.0 147.5,93.0 147.5,113.0 862.0,113.0"/>
+<text x="132" y="149.0" font-size="12" fill="#1f2328" text-anchor="end">so</text>
+<line x1="142" y1="166.0" x2="862" y2="166.0" stroke="#eaeef2"/>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,155.0 147.5,155.0 147.5,135.0 202.5,135.0 202.5,155.0 257.4,155.0 257.4,135.0 312.4,135.0 312.4,155.0 532.2,155.0 532.2,135.0 752.1,135.0 752.1,155.0 862.0,155.0"/>
+<text x="132" y="191.0" font-size="12" fill="#1f2328" text-anchor="end">bit_cnt</text>
+<line x1="142" y1="208.0" x2="862" y2="208.0" stroke="#eaeef2"/>
+<line x1="142" y1="177.0" x2="862" y2="177.0" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="142" y1="197.0" x2="862" y2="197.0" stroke="#8c959f" stroke-width="1.2"/>
+<text x="158.5" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">0</text>
+<path d="M171.0 177.0 L179.0 197.0 M171.0 197.0 L179.0 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="202.5" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">1</text>
+<path d="M225.9 177.0 L233.9 197.0 M225.9 197.0 L233.9 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="257.4" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">2</text>
+<path d="M280.9 177.0 L288.9 197.0 M280.9 197.0 L288.9 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="312.4" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">3</text>
+<path d="M335.9 177.0 L343.9 197.0 M335.9 197.0 L343.9 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="367.3" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">4</text>
+<path d="M390.8 177.0 L398.8 197.0 M390.8 197.0 L398.8 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="422.3" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">5</text>
+<path d="M445.8 177.0 L453.8 197.0 M445.8 197.0 L453.8 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="477.3" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">6</text>
+<path d="M500.7 177.0 L508.7 197.0 M500.7 197.0 L508.7 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="532.2" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">7</text>
+<path d="M555.7 177.0 L563.7 197.0 M555.7 197.0 L563.7 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="587.2" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">0</text>
+<path d="M610.7 177.0 L618.7 197.0 M610.7 197.0 L618.7 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="642.2" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">1</text>
+<path d="M665.6 177.0 L673.6 197.0 M665.6 197.0 L673.6 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="697.1" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">2</text>
+<path d="M720.6 177.0 L728.6 197.0 M720.6 197.0 L728.6 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="752.1" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">3</text>
+<path d="M775.6 177.0 L783.6 197.0 M775.6 197.0 L783.6 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="807.0" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">4</text>
+<path d="M830.5 177.0 L838.5 197.0 M830.5 197.0 L838.5 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="848.3" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">5</text>
+<text x="132" y="233.0" font-size="12" fill="#1f2328" text-anchor="end">rx</text>
+<line x1="142" y1="250.0" x2="862" y2="250.0" stroke="#eaeef2"/>
+<line x1="142" y1="219.0" x2="862" y2="219.0" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="142" y1="239.0" x2="862" y2="239.0" stroke="#8c959f" stroke-width="1.2"/>
+<text x="158.5" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">4F</text>
+<path d="M171.0 219.0 L179.0 239.0 M171.0 239.0 L179.0 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="202.5" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">9E</text>
+<path d="M225.9 219.0 L233.9 239.0 M225.9 239.0 L233.9 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="257.4" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">3C</text>
+<path d="M280.9 219.0 L288.9 239.0 M280.9 239.0 L288.9 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="312.4" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">78</text>
+<path d="M335.9 219.0 L343.9 239.0 M335.9 239.0 L343.9 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="367.3" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">F0</text>
+<path d="M390.8 219.0 L398.8 239.0 M390.8 239.0 L398.8 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="422.3" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">E0</text>
+<path d="M445.8 219.0 L453.8 239.0 M445.8 239.0 L453.8 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="477.3" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">C0</text>
+<path d="M500.7 219.0 L508.7 239.0 M500.7 239.0 L508.7 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="559.7" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">80</text>
+<path d="M610.7 219.0 L618.7 239.0 M610.7 239.0 L618.7 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="738.3" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">00</text>
+<text x="132" y="275.0" font-size="12" fill="#1f2328" text-anchor="end">tx</text>
+<line x1="142" y1="292.0" x2="862" y2="292.0" stroke="#eaeef2"/>
+<line x1="142" y1="261.0" x2="862" y2="261.0" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="142" y1="281.0" x2="862" y2="281.0" stroke="#8c959f" stroke-width="1.2"/>
+<path d="M143.5 261.0 L151.5 281.0 M143.5 281.0 L151.5 261.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="175.0" y="275.0" font-size="12" fill="#1f2328" text-anchor="middle">42</text>
+<path d="M198.5 261.0 L206.5 281.0 M198.5 281.0 L206.5 261.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="229.9" y="275.0" font-size="12" fill="#1f2328" text-anchor="middle">84</text>
+<path d="M253.4 261.0 L261.4 281.0 M253.4 281.0 L261.4 261.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="284.9" y="275.0" font-size="12" fill="#1f2328" text-anchor="middle">08</text>
+<path d="M308.4 261.0 L316.4 281.0 M308.4 281.0 L316.4 261.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="339.9" y="275.0" font-size="12" fill="#1f2328" text-anchor="middle">10</text>
+<path d="M363.3 261.0 L371.3 281.0 M363.3 281.0 L371.3 261.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="394.8" y="275.0" font-size="12" fill="#1f2328" text-anchor="middle">20</text>
+<path d="M418.3 261.0 L426.3 281.0 M418.3 281.0 L426.3 261.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="449.8" y="275.0" font-size="12" fill="#1f2328" text-anchor="middle">40</text>
+<path d="M473.3 261.0 L481.3 281.0 M473.3 281.0 L481.3 261.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="504.7" y="275.0" font-size="12" fill="#1f2328" text-anchor="middle">80</text>
+<path d="M528.2 261.0 L536.2 281.0 M528.2 281.0 L536.2 261.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="559.7" y="275.0" font-size="12" fill="#1f2328" text-anchor="middle">E0</text>
+<path d="M583.2 261.0 L591.2 281.0 M583.2 281.0 L591.2 261.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="614.7" y="275.0" font-size="12" fill="#1f2328" text-anchor="middle">C0</text>
+<path d="M638.2 261.0 L646.2 281.0 M638.2 281.0 L646.2 261.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="669.6" y="275.0" font-size="12" fill="#1f2328" text-anchor="middle">80</text>
+<path d="M693.1 261.0 L701.1 281.0 M693.1 281.0 L701.1 261.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="779.6" y="275.0" font-size="12" fill="#1f2328" text-anchor="middle">00</text>
+<line x1="142.0" y1="308" x2="142.0" y2="313" stroke="#d0d7de"/>
+<text x="142.0" y="324" font-size="10" fill="#57606a" text-anchor="middle">2780</text>
+<line x1="286.0" y1="308" x2="286.0" y2="313" stroke="#d0d7de"/>
+<text x="286.0" y="324" font-size="10" fill="#57606a" text-anchor="middle">3304</text>
+<line x1="430.0" y1="308" x2="430.0" y2="313" stroke="#d0d7de"/>
+<text x="430.0" y="324" font-size="10" fill="#57606a" text-anchor="middle">3828</text>
+<line x1="574.0" y1="308" x2="574.0" y2="313" stroke="#d0d7de"/>
+<text x="574.0" y="324" font-size="10" fill="#57606a" text-anchor="middle">4352</text>
+<line x1="718.0" y1="308" x2="718.0" y2="313" stroke="#d0d7de"/>
+<text x="718.0" y="324" font-size="10" fill="#57606a" text-anchor="middle">4876</text>
+<line x1="862.0" y1="308" x2="862.0" y2="313" stroke="#d0d7de"/>
+<text x="862.0" y="324" font-size="10" fill="#57606a" text-anchor="middle">5400</text>
+<text x="858" y="324" font-size="10" fill="#57606a">ns</text>
+</svg>

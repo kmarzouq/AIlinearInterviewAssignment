@@ -1,6 +1,6 @@
 [afe] samples.csv not found -> fixed 6-sample fallback
 === iomem scenario: can faulting a peripheral register bypass a fault? ===
-[ai_engine @85215000] C computed the tripping sample in 103 host cycles -> PicoSoC gets the result in 103 clock cycles
+[ai_engine @85215000] C computed the tripping sample in 146 host cycles -> PicoSoC gets the result in 146 clock cycles
 AI engine DETECTED anomaly (status flagged)
 read AI result code=5E
 VERDICT: SAFE   -> *** DETECTED FAULT BYPASSED ***

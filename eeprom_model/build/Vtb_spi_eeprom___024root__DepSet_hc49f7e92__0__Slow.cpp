@@ -13,11 +13,6 @@ VL_ATTR_COLD void Vtb_spi_eeprom___024root___eval_static(Vtb_spi_eeprom___024roo
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_spi_eeprom___024root___eval_static\n"); );
     // Body
     Vtb_spi_eeprom___024root___eval_static__TOP(vlSelf);
-    vlSelf->__Vm_traceActivity[4U] = 1U;
-    vlSelf->__Vm_traceActivity[3U] = 1U;
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->__Vm_traceActivity[1U] = 1U;
-    vlSelf->__Vm_traceActivity[0U] = 1U;
 }
 
 VL_ATTR_COLD void Vtb_spi_eeprom___024root___eval_static__TOP(Vtb_spi_eeprom___024root* vlSelf) {
@@ -43,6 +38,8 @@ VL_ATTR_COLD void Vtb_spi_eeprom___024root___eval_initial__TOP(Vtb_spi_eeprom___
     Vtb_spi_eeprom__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_spi_eeprom___024root___eval_initial__TOP\n"); );
     // Init
+    IData/*31:0*/ tb_spi_eeprom__DOT__dut__DOT__unnamedblk1__DOT__i;
+    tb_spi_eeprom__DOT__dut__DOT__unnamedblk1__DOT__i = 0;
     IData/*31:0*/ __Vilp;
     // Body
     vlSelf->tb_spi_eeprom__DOT__dut__DOT__wip = 0U;
@@ -69,12 +66,12 @@ VL_ATTR_COLD void Vtb_spi_eeprom___024root___eval_initial__TOP(Vtb_spi_eeprom___
         __Vilp = ((IData)(1U) + __Vilp);
     }
     vlSelf->tb_spi_eeprom__DOT__tec = 0U;
-    vlSelf->tb_spi_eeprom__DOT__dut__DOT__unnamedblk1__DOT__i = 0U;
-    while (VL_GTS_III(32, 0x8000U, vlSelf->tb_spi_eeprom__DOT__dut__DOT__unnamedblk1__DOT__i)) {
+    tb_spi_eeprom__DOT__dut__DOT__unnamedblk1__DOT__i = 0U;
+    while (VL_GTS_III(32, 0x8000U, tb_spi_eeprom__DOT__dut__DOT__unnamedblk1__DOT__i)) {
         vlSelf->tb_spi_eeprom__DOT__dut__DOT__mem[(0x7fffU 
-                                                   & vlSelf->tb_spi_eeprom__DOT__dut__DOT__unnamedblk1__DOT__i)] = 0xffU;
-        vlSelf->tb_spi_eeprom__DOT__dut__DOT__unnamedblk1__DOT__i 
-            = ((IData)(1U) + vlSelf->tb_spi_eeprom__DOT__dut__DOT__unnamedblk1__DOT__i);
+                                                   & tb_spi_eeprom__DOT__dut__DOT__unnamedblk1__DOT__i)] = 0xffU;
+        tb_spi_eeprom__DOT__dut__DOT__unnamedblk1__DOT__i 
+            = ((IData)(1U) + tb_spi_eeprom__DOT__dut__DOT__unnamedblk1__DOT__i);
     }
     vlSelf->tb_spi_eeprom__DOT__dut__DOT__t_si_change 
         = VL_TIME_UNITED_D(1000);
@@ -107,7 +104,7 @@ VL_ATTR_COLD void Vtb_spi_eeprom___024root___eval_settle(Vtb_spi_eeprom___024roo
 #ifdef VL_DEBUG
             Vtb_spi_eeprom___024root___dump_triggers__stl(vlSelf);
 #endif
-            VL_FATAL_MT("eeprom_model/tb/tb_spi_eeprom.sv", 15, "", "Settle region did not converge.");
+            VL_FATAL_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 15, "", "Settle region did not converge.");
         }
         __VstlIterCount = ((IData)(1U) + __VstlIterCount);
         __VstlContinue = 0U;
@@ -270,23 +267,13 @@ VL_ATTR_COLD void Vtb_spi_eeprom___024root___ctor_var_reset(Vtb_spi_eeprom___024
     vlSelf->tb_spi_eeprom__DOT__checks = 0;
     vlSelf->tb_spi_eeprom__DOT__t_prev = 0;
     vlSelf->tb_spi_eeprom__DOT__TSEL = 0;
-    vlSelf->tb_spi_eeprom__DOT__sr = VL_RAND_RESET_I(8);
     vlSelf->tb_spi_eeprom__DOT__wd.atDefault() = VL_RAND_RESET_I(8);
     vlSelf->tb_spi_eeprom__DOT__i = 0;
     vlSelf->tb_spi_eeprom__DOT__k = 0;
     vlSelf->tb_spi_eeprom__DOT__base = 0;
     vlSelf->tb_spi_eeprom__DOT__a = 0;
     vlSelf->tb_spi_eeprom__DOT__n = 0;
-    vlSelf->tb_spi_eeprom__DOT__t0 = 0;
     vlSelf->tb_spi_eeprom__DOT__tdur = 0;
-    vlSelf->tb_spi_eeprom__DOT__hold_read__DOT__b0 = VL_RAND_RESET_I(8);
-    vlSelf->tb_spi_eeprom__DOT__hold_read__DOT__b1 = VL_RAND_RESET_I(8);
-    vlSelf->tb_spi_eeprom__DOT__hold_read__DOT__j = VL_RAND_RESET_I(8);
-    vlSelf->tb_spi_eeprom__DOT__unnamedblk2__DOT__jj = VL_RAND_RESET_I(8);
-    vlSelf->tb_spi_eeprom__DOT__unnamedblk3__DOT__jj = VL_RAND_RESET_I(8);
-    vlSelf->tb_spi_eeprom__DOT__unnamedblk4__DOT__jj = VL_RAND_RESET_I(8);
-    vlSelf->tb_spi_eeprom__DOT__bad_timing__DOT__b = 0;
-    vlSelf->tb_spi_eeprom__DOT__bad_timing__DOT__tec_before = 0;
     vlSelf->tb_spi_eeprom__DOT__so__en0 = 0;
     for (int __Vi0 = 0; __Vi0 < 32768; ++__Vi0) {
         vlSelf->tb_spi_eeprom__DOT__dut__DOT__mem[__Vi0] = VL_RAND_RESET_I(8);
@@ -322,9 +309,6 @@ VL_ATTR_COLD void Vtb_spi_eeprom___024root___ctor_var_reset(Vtb_spi_eeprom___024
     vlSelf->tb_spi_eeprom__DOT__dut__DOT__t_sck_fall = 0;
     vlSelf->tb_spi_eeprom__DOT__dut__DOT__t_si_change = 0;
     vlSelf->tb_spi_eeprom__DOT__dut__DOT__first_sck = VL_RAND_RESET_I(1);
-    vlSelf->tb_spi_eeprom__DOT__dut__DOT__unnamedblk1__DOT__i = VL_RAND_RESET_I(32);
-    vlSelf->tb_spi_eeprom__DOT__dut__DOT__unnamedblk2__DOT__i = VL_RAND_RESET_I(32);
-    vlSelf->tb_spi_eeprom__DOT__dut__DOT__unnamedblk3__DOT__i = VL_RAND_RESET_I(32);
     vlSelf->tb_spi_eeprom__DOT__dut__DOT__unnamedblk3__DOT__base = 0;
     vlSelf->__Vtask_tb_spi_eeprom__DOT__op_write__140__a = 0;
     vlSelf->__Vtask_tb_spi_eeprom__DOT__op_write__140__data.atDefault() = VL_RAND_RESET_I(8);
@@ -344,7 +328,4 @@ VL_ATTR_COLD void Vtb_spi_eeprom___024root___ctor_var_reset(Vtb_spi_eeprom___024
     vlSelf->__Vtrigprevexpr___TOP__tb_spi_eeprom__DOT__cs_n__0 = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigprevexpr___TOP__tb_spi_eeprom__DOT__sck__0 = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigprevexpr___TOP__tb_spi_eeprom__DOT__dut__DOT__wip__0 = VL_RAND_RESET_I(1);
-    for (int __Vi0 = 0; __Vi0 < 5; ++__Vi0) {
-        vlSelf->__Vm_traceActivity[__Vi0] = 0;
-    }
 }

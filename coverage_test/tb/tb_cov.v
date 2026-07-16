@@ -17,6 +17,10 @@ module tb_cov;
     reg BROWN = 0;
     integer i;
     initial begin
+        if ($test$plusargs("vcd")) begin        // waveform capture (per-scenario windows)
+            $dumpfile("tb_cov.vcd");
+            $dumpvars(0, tb_cov);
+        end
         if ($test$plusargs("brownout")) BROWN = 1;
         for (i = 0; i < MEM_WORDS; i = i + 1) dut.soc.memory.mem[i] = 32'h0;
         $readmemh("firmware.hex", dut.soc.memory.mem);   // firmware runs from RAM@0

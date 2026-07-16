@@ -12,6 +12,7 @@
 #define AFE_CTRL REG(0x04000004)
 #define SIM_OUT  REG(0x05000000)
 #define SIM_EXIT REG(0x05000004)
+#define SIM_STEP REG(0x05000008)   // sim-only marker: current step -> traced for per-step waveforms
 
 #define CS_EE 0
 #define CS_AI 1
@@ -131,11 +132,15 @@ int main(void)
     puts_("=== iAcoustic PicoSoC traffic-controller flow ===\n");
     SPI_CS = 0xF;
 
+    SIM_STEP = 1;
+
     // 1. Initialize the AI engine
     ai_wrcfg(0, 0x04);                    // SOFT_RESET
     uint32_t id = ai_id();
     puts_("[1] init AI engine, ID="); puthex32(id); nl();
     if (id != 0xA1E00001) fail(1);
+
+    SIM_STEP = 2;
 
     // 2. Read ML coefficients from EEPROM
     uint8_t coeff[16];
@@ -147,11 +152,15 @@ int main(void)
     if (coeff[0]!=0x10 || coeff[15]!=0x1F) fail(2);
 #endif
 
+    SIM_STEP = 3;
+
     // 3. Download coefficients into the AI engine
     ai_load_coeff(coeff, 16);
     st = ai_status();
     puts_("[3] download coeffs, status="); puthex8(st); nl();
     if (!(st & (1<<2)) || (st & (1<<5))) fail(3);   // COEFF_LOADED set, ERR clear
+
+    SIM_STEP = 4;
 
     // 4. Write configuration registers
     ai_wrcfg(2, 0x5A);                    // scratch reg r/w
@@ -160,10 +169,14 @@ int main(void)
     ai_wrcfg(0, 0x03);                    // CTRL: RUN | IRQ_EN
     puts_("[4] config regs written (THRESH=0x80, RUN, IRQ_EN)\n");
 
+    SIM_STEP = 5;
+
     // 5. Read status registers
     st = ai_status();
     puts_("[5] status="); puthex8(st); nl();
     if (!(st & (1<<3)) || !(st & (1<<2))) fail(5);  // RUNNING + COEFF_LOADED
+
+    SIM_STEP = 6;
 
     // 6/7. Monitor interrupts + send AFE data (ISR forwards each sample)
     irq_enable();
@@ -172,6 +185,8 @@ int main(void)
     while (!g_anom) { /* real-time: ISR services AFE (irq5) and AI (irq6) */ }
     irq_disable();
     puts_("[7] AFE samples forwarded to AI engine: "); putdec(g_sent); nl();
+
+    SIM_STEP = 8;
 
     // 8. Receive anomaly detection result, forward to wireless TX
     puts_("[8] anomaly result: code="); puthex8(g_code);
@@ -200,6 +215,8 @@ int main(void)
 
     // --- extended traffic-controller behaviors (steps 9-12) -----------------
 
+    SIM_STEP = 9;
+
     // 9. Log the anomaly to a spare EEPROM location, then read it back.
     //    Exercises the pico's EEPROM WRITE path (WREN->WRITE->poll WIP) in-system.
     {
@@ -212,11 +229,15 @@ int main(void)
         for (int i=0;i<4;i++) if (back[i] != rec[i]) fail(10);
     }
 
+    SIM_STEP = 10;
+
     // 10. Configuration-register read/write robustness on the AI engine.
     ai_wrcfg(2, 0x3C); if (ai_rdcfg(2) != 0x3C) fail(11);
     ai_wrcfg(2, 0xC3); if (ai_rdcfg(2) != 0xC3) fail(11);
     ai_wrcfg(1, 0x55); if (ai_rdcfg(1) != 0x55) fail(11);      // THRESH r/w
     puts_("[10] AI config-register read/write verified\n");
+
+    SIM_STEP = 11;
 
     // 11. Wireless link-down fault handling + recovery.
     //     Link-down sets ERR (not DONE) and NAKs; recovery gives DONE + ACK.
@@ -232,6 +253,8 @@ int main(void)
         wl_ack(&r2, &a2); if (r2 != 0x06) fail(12);  // ACK after recovery
         puts_("[11] wireless link-down -> NAK, recovery -> ACK\n");
     }
+
+    SIM_STEP = 12;
 
     // 12. Coefficient-download fault detection + recovery on the AI engine.
     ai_wrcfg(0, 0x04);                               // SOFT_RESET (clears weights/RUN)

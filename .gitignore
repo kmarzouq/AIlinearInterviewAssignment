@@ -1,5 +1,7 @@
 CLAUDE.md
 email_to_Application_Engineers.docx
+/.venv
+/.venv-pptx
 
 # Ignore waveform dump files
 *.vcd

@@ -14,12 +14,12 @@ VL_INLINE_OPT VlCoroutine Vtb_spi_eeprom___024root___eval_initial__TOP__Vtiming_
         co_await vlSelf->__VtrigSched_h19b2a763__0.trigger(0U, 
                                                            nullptr, 
                                                            "@([event] tb_spi_eeprom.dut.ev_twc)", 
-                                                           "eeprom_model/rtl/spi_eeprom_25lcxx.sv", 
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/rtl/spi_eeprom_25lcxx.sv", 
                                                            288);
         vlSelf->tb_spi_eeprom__DOT__dut__DOT__wip = 1U;
         co_await vlSelf->__VdlySched.delay(0x1312d00ULL, 
                                            nullptr, 
-                                           "eeprom_model/rtl/spi_eeprom_25lcxx.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/rtl/spi_eeprom_25lcxx.sv", 
                                            290);
         vlSelf->tb_spi_eeprom__DOT__dut__DOT__wip = 0U;
         vlSelf->tb_spi_eeprom__DOT__dut__DOT__wel = 0U;
@@ -71,7 +71,6 @@ VL_INLINE_OPT void Vtb_spi_eeprom___024root___nba_sequent__TOP__0(Vtb_spi_eeprom
     // Init
     IData/*31:0*/ __Vilp;
     // Body
-    vlSelf->tb_spi_eeprom__DOT__dut__DOT__unnamedblk2__DOT__i = 0x40U;
     vlSelf->tb_spi_eeprom__DOT__dut__DOT__t_cs_fall 
         = VL_TIME_UNITED_D(1000);
     __Vilp = 0U;
@@ -1554,7 +1553,6 @@ VL_INLINE_OPT void Vtb_spi_eeprom___024root___nba_sequent__TOP__1(Vtb_spi_eeprom
                     = vlSelf->tb_spi_eeprom__DOT__dut__DOT__wbuf
                     [0U];
             }
-            vlSelf->tb_spi_eeprom__DOT__dut__DOT__unnamedblk3__DOT__i = 0x40U;
             vlSelf->tb_spi_eeprom__DOT__dut__DOT__ev_twc.fire();
             if (vlSelf->tb_spi_eeprom__DOT__dut__DOT__wtouch
                 [1U]) {
@@ -2290,7 +2288,6 @@ void Vtb_spi_eeprom___024root___eval_nba(Vtb_spi_eeprom___024root* vlSelf) {
     }
     if ((8ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_spi_eeprom___024root___nba_sequent__TOP__1(vlSelf);
-        vlSelf->__Vm_traceActivity[4U] = 1U;
     }
     if ((4ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_spi_eeprom___024root___nba_sequent__TOP__2(vlSelf);
@@ -2403,7 +2400,7 @@ void Vtb_spi_eeprom___024root___eval(Vtb_spi_eeprom___024root* vlSelf) {
 #ifdef VL_DEBUG
             Vtb_spi_eeprom___024root___dump_triggers__nba(vlSelf);
 #endif
-            VL_FATAL_MT("eeprom_model/tb/tb_spi_eeprom.sv", 15, "", "NBA region did not converge.");
+            VL_FATAL_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 15, "", "NBA region did not converge.");
         }
         __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
         __VnbaContinue = 0U;
@@ -2414,7 +2411,7 @@ void Vtb_spi_eeprom___024root___eval(Vtb_spi_eeprom___024root* vlSelf) {
 #ifdef VL_DEBUG
                 Vtb_spi_eeprom___024root___dump_triggers__act(vlSelf);
 #endif
-                VL_FATAL_MT("eeprom_model/tb/tb_spi_eeprom.sv", 15, "", "Active region did not converge.");
+                VL_FATAL_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv", 15, "", "Active region did not converge.");
             }
             vlSelf->__VactIterCount = ((IData)(1U) 
                                        + vlSelf->__VactIterCount);

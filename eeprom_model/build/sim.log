@@ -1,4 +1,4 @@
--Info: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv:196: $dumpvar ignored, as Verilated without --trace
+-Info: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv:198: $dumpvar ignored, as Verilated without --trace
 ================ EEPROM verification ================
 T1  power-on status register
       ^-- 1 checks
@@ -49,4 +49,4 @@ checks run : 498
 failures   : 0
 RESULT: ALL TESTS PASSED
 =====================================================
-- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv:422: Verilog $finish
+- /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/eeprom_model/tb/tb_spi_eeprom.sv:424: Verilog $finish

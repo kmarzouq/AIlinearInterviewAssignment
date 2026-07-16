@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="878" height="290" viewBox="0 0 878 290" font-family="ui-monospace,Menlo,Consolas,monospace">
+<rect x="0" y="0" width="878" height="290" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="14" y="26" font-size="14" font-weight="700" fill="#1f2328">EEPROM — T17/T18 AC-timing checker: clean traffic (tec=0) then a deliberate violation</text>
+<text x="864" y="26" font-size="11" fill="#57606a" text-anchor="end">window 4476500..4481600 ns</text>
+<line x1="494.9" y1="38" x2="494.9" y2="270" stroke="#1a7f37" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="494.9" y="34" font-size="10" fill="#1a7f37" text-anchor="middle">T18 @4479000ns</text>
+<text x="132" y="65.0" font-size="12" fill="#1f2328" text-anchor="end">sck</text>
+<line x1="142" y1="82.0" x2="862" y2="82.0" stroke="#eaeef2"/>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,71.0 156.1,71.0 156.1,51.0 170.2,51.0 170.2,71.0 184.4,71.0 184.4,51.0 198.5,51.0 198.5,71.0 212.6,71.0 212.6,51.0 226.7,51.0 226.7,71.0 240.8,71.0 240.8,51.0 254.9,51.0 254.9,71.0 269.1,71.0 269.1,51.0 283.2,51.0 283.2,71.0 297.3,71.0 297.3,51.0 311.4,51.0 311.4,71.0 325.5,71.0 325.5,51.0 339.6,51.0 339.6,71.0 353.8,71.0 353.8,51.0 367.9,51.0 367.9,71.0 382.0,71.0 382.0,51.0 396.1,51.0 396.1,71.0 410.2,71.0 410.2,51.0 424.4,51.0 424.4,71.0 523.5,71.0 523.5,51.0 523.7,51.0 523.7,71.0 524.0,71.0 524.0,51.0 524.3,51.0 524.3,71.0 524.6,71.0 524.6,51.0 524.9,51.0 524.9,71.0 862.0,71.0"/>
+<text x="132" y="107.0" font-size="12" fill="#1f2328" text-anchor="end">cs_n</text>
+<line x1="142" y1="124.0" x2="862" y2="124.0" stroke="#eaeef2"/>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,113.0 466.7,113.0 466.7,93.0 494.9,93.0 494.9,113.0 567.2,113.0 567.2,93.0 862.0,93.0"/>
+<text x="132" y="149.0" font-size="12" fill="#1f2328" text-anchor="end">so</text>
+<line x1="142" y1="166.0" x2="862" y2="166.0" stroke="#eaeef2"/>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,155.0 184.4,155.0 184.4,135.0 466.7,135.0 466.7,155.0 862.0,155.0"/>
+<text x="132" y="191.0" font-size="12" fill="#1f2328" text-anchor="end">tec</text>
+<line x1="142" y1="208.0" x2="862" y2="208.0" stroke="#eaeef2"/>
+<line x1="142" y1="177.0" x2="862" y2="177.0" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="142" y1="197.0" x2="862" y2="197.0" stroke="#8c959f" stroke-width="1.2"/>
+<text x="332.9" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">00000000</text>
+<path d="M519.7 177.0 L527.7 197.0 M519.7 197.0 L527.7 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<path d="M520.0 177.0 L528.0 197.0 M520.0 197.0 L528.0 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<path d="M520.3 177.0 L528.3 197.0 M520.3 197.0 L528.3 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<path d="M520.6 177.0 L528.6 197.0 M520.6 197.0 L528.6 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<path d="M520.9 177.0 L528.9 197.0 M520.9 197.0 L528.9 177.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="693.4" y="191.0" font-size="12" fill="#1f2328" text-anchor="middle">00000005</text>
+<text x="132" y="233.0" font-size="12" fill="#1f2328" text-anchor="end">cur_test</text>
+<line x1="142" y1="250.0" x2="862" y2="250.0" stroke="#eaeef2"/>
+<line x1="142" y1="219.0" x2="862" y2="219.0" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="142" y1="239.0" x2="862" y2="239.0" stroke="#8c959f" stroke-width="1.2"/>
+<text x="318.5" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">00000010</text>
+<path d="M490.9 219.0 L498.9 239.0 M490.9 239.0 L498.9 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="678.5" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">00000012</text>
+<line x1="142.0" y1="266" x2="142.0" y2="271" stroke="#d0d7de"/>
+<text x="142.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">4476500</text>
+<line x1="286.0" y1="266" x2="286.0" y2="271" stroke="#d0d7de"/>
+<text x="286.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">4477520</text>
+<line x1="430.0" y1="266" x2="430.0" y2="271" stroke="#d0d7de"/>
+<text x="430.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">4478540</text>
+<line x1="574.0" y1="266" x2="574.0" y2="271" stroke="#d0d7de"/>
+<text x="574.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">4479560</text>
+<line x1="718.0" y1="266" x2="718.0" y2="271" stroke="#d0d7de"/>
+<text x="718.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">4480580</text>
+<line x1="862.0" y1="266" x2="862.0" y2="271" stroke="#d0d7de"/>
+<text x="862.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">4481600</text>
+<text x="858" y="282" font-size="10" fill="#57606a">ns</text>
+</svg>

@@ -42,6 +42,7 @@ module tb_spi_master;
         .sck(sck), .cs_n(csb[1]), .si(mosi), .so(miso), .irq());
 
     integer checks = 0, errors = 0;
+    integer cur_test = 0;   // scenario number, traced -> per-test waveform windows
     string TESTFILT = "";               // +test=<id> (e.g. T1) runs only that test
     function automatic bit tmatch(input string nm);
         if (TESTFILT == "") return 1'b1;
@@ -89,10 +90,12 @@ module tb_spi_master;
         repeat (2) @(posedge clk);
         $display("============== SPI master verification ==============");
 
+        cur_test = 1;
         // T1: only the selected CS drops (select EEPROM on CS0 -> csb = 0xE)
         spi_cs(4'hE);
         check(csb===4'hE, $sformatf("T1 CS decode: exp E got %h", csb));
 
+        cur_test = 2;
         // T2: read EEPROM status through the master (0x00 at power-on).
         //     Correct read with the AI engine ALSO on the bus proves the AI's SO
         //     is Hi-Z when deselected (multi-slave tri-state).
@@ -100,11 +103,13 @@ module tb_spi_master;
         spi_cs(4'hF);
         check(st===8'h00, $sformatf("T2 EEPROM status exp 00 got %02h", st));
 
+        cur_test = 3;
         // T3: WREN then RDSR -> WEL set (a multi-byte command sequence)
         spi_cs(4'hE); spi_byte(8'h06, j); spi_cs(4'hF);   // WREN (CS must toggle)
         spi_cs(4'hE); spi_byte(8'h05, j); spi_byte(8'h00, st); spi_cs(4'hF);
         check(st[1]===1'b1, "T3 WEL not set via master");
 
+        cur_test = 4;
         // T4: byte write + read-back through the master
         spi_cs(4'hE); spi_byte(8'h06, j); spi_cs(4'hF);   // WREN
         spi_cs(4'hE);
@@ -116,6 +121,7 @@ module tb_spi_master;
         spi_cs(4'hF);
         check(b0===8'h7E, $sformatf("T4 read-back exp 7E got %02h", b0));
 
+        cur_test = 5;
         // T5: address the OTHER slave (wireless on CS1) -> READ_ID.
         //     Works only if the EEPROM (CS0 high) holds SO Hi-Z.
         spi_cs(4'hD);                                     // CS1 low, others high
@@ -126,6 +132,7 @@ module tb_spi_master;
         id = {b3, b2, b1, b0};
         check(id===32'h5713_0001, $sformatf("T5 wireless READ_ID exp 57130001 got %08h", id));
 
+        cur_test = 6;
         // T6: all deselected -> the shared MISO floats high (both SOs Hi-Z)
         spi_cs(4'hF);
         repeat (2) @(posedge clk);

@@ -17,13 +17,13 @@ VL_INLINE_OPT VlCoroutine Vtb_wireless_tx___024root___eval_initial__TOP__Vtiming
             co_await vlSelf->__VtrigSched_h35d92c79__0.trigger(1U, 
                                                                nullptr, 
                                                                "@([changed] (((~ (tb_wireless_tx.dut.cfg[3'h0])[2]) & (32'sh0 < tb_wireless_tx.dut.fifo_count)) & (~ tb_wireless_tx.dut.f_busy)))", 
-                                                               "wireless_tx/rtl/wireless_tx_spi.sv", 
+                                                               "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/wireless_tx/rtl/wireless_tx_spi.sv", 
                                                                222);
         }
         vlSelf->tb_wireless_tx__DOT__dut__DOT__f_busy = 1U;
         co_await vlSelf->__VdlySched.delay(0xe4e1c0ULL, 
                                            nullptr, 
-                                           "wireless_tx/rtl/wireless_tx_spi.sv", 
+                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/wireless_tx/rtl/wireless_tx_spi.sv", 
                                            224);
         if ((1U == vlSelf->tb_wireless_tx__DOT__dut__DOT__cfg
              [1U])) {
@@ -390,14 +390,12 @@ void Vtb_wireless_tx___024root___eval_nba(Vtb_wireless_tx___024root* vlSelf) {
     }
     if ((8ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_wireless_tx___024root___nba_sequent__TOP__1(vlSelf);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
     }
     if ((4ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_wireless_tx___024root___nba_sequent__TOP__2(vlSelf);
     }
     if ((2ULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_wireless_tx___024root___nba_sequent__TOP__3(vlSelf);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
     }
     if ((0x7bULL & vlSelf->__VnbaTriggered.word(0U))) {
         Vtb_wireless_tx___024root___act_comb__TOP__0(vlSelf);
@@ -501,7 +499,7 @@ void Vtb_wireless_tx___024root___eval(Vtb_wireless_tx___024root* vlSelf) {
 #ifdef VL_DEBUG
             Vtb_wireless_tx___024root___dump_triggers__nba(vlSelf);
 #endif
-            VL_FATAL_MT("wireless_tx/tb/tb_wireless_tx.sv", 10, "", "NBA region did not converge.");
+            VL_FATAL_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/wireless_tx/tb/tb_wireless_tx.sv", 10, "", "NBA region did not converge.");
         }
         __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
         __VnbaContinue = 0U;
@@ -512,7 +510,7 @@ void Vtb_wireless_tx___024root___eval(Vtb_wireless_tx___024root* vlSelf) {
 #ifdef VL_DEBUG
                 Vtb_wireless_tx___024root___dump_triggers__act(vlSelf);
 #endif
-                VL_FATAL_MT("wireless_tx/tb/tb_wireless_tx.sv", 10, "", "Active region did not converge.");
+                VL_FATAL_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/wireless_tx/tb/tb_wireless_tx.sv", 10, "", "Active region did not converge.");
             }
             vlSelf->__VactIterCount = ((IData)(1U) 
                                        + vlSelf->__VactIterCount);

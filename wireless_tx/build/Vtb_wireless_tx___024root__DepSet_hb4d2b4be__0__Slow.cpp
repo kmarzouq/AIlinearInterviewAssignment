@@ -45,7 +45,6 @@ VL_ATTR_COLD void Vtb_wireless_tx___024root___eval_initial__TOP(Vtb_wireless_tx_
     vlSelf->tb_wireless_tx__DOT__dut__DOT__cfg[5U] = 0U;
     vlSelf->tb_wireless_tx__DOT__dut__DOT__cfg[6U] = 0U;
     vlSelf->tb_wireless_tx__DOT__dut__DOT__cfg[7U] = 0U;
-    vlSelf->tb_wireless_tx__DOT__dut__DOT__unnamedblk1__DOT__i = 8U;
     vlSelf->tb_wireless_tx__DOT__dut__DOT__f_busy = 0U;
     vlSelf->tb_wireless_tx__DOT__dut__DOT__f_done = 0U;
     vlSelf->tb_wireless_tx__DOT__dut__DOT__f_err = 0U;
@@ -96,7 +95,7 @@ VL_ATTR_COLD void Vtb_wireless_tx___024root___eval_settle(Vtb_wireless_tx___024r
 #ifdef VL_DEBUG
             Vtb_wireless_tx___024root___dump_triggers__stl(vlSelf);
 #endif
-            VL_FATAL_MT("wireless_tx/tb/tb_wireless_tx.sv", 10, "", "Settle region did not converge.");
+            VL_FATAL_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/wireless_tx/tb/tb_wireless_tx.sv", 10, "", "Settle region did not converge.");
         }
         __VstlIterCount = ((IData)(1U) + __VstlIterCount);
         __VstlContinue = 0U;
@@ -261,15 +260,11 @@ VL_ATTR_COLD void Vtb_wireless_tx___024root___ctor_var_reset(Vtb_wireless_tx___0
     vlSelf->tb_wireless_tx__DOT__checks = 0;
     vlSelf->tb_wireless_tx__DOT__t_prev = 0;
     vlSelf->tb_wireless_tx__DOT__TSEL = 0;
-    vlSelf->tb_wireless_tx__DOT__id = VL_RAND_RESET_I(32);
     vlSelf->tb_wireless_tx__DOT__s = VL_RAND_RESET_I(8);
-    vlSelf->tb_wireless_tx__DOT__d = VL_RAND_RESET_I(8);
     vlSelf->tb_wireless_tx__DOT__rc = VL_RAND_RESET_I(8);
-    vlSelf->tb_wireless_tx__DOT__aircnt = VL_RAND_RESET_I(8);
     vlSelf->tb_wireless_tx__DOT__pl.atDefault() = VL_RAND_RESET_I(8);
     vlSelf->tb_wireless_tx__DOT__i = 0;
     vlSelf->tb_wireless_tx__DOT__k = 0;
-    vlSelf->tb_wireless_tx__DOT__t0 = 0;
     vlSelf->tb_wireless_tx__DOT__tdur = 0;
     vlSelf->tb_wireless_tx__DOT__unnamedblk1__DOT__len = 0;
     vlSelf->tb_wireless_tx__DOT__unnamedblk1__DOT__good = 0;
@@ -321,7 +316,6 @@ VL_ATTR_COLD void Vtb_wireless_tx___024root___ctor_var_reset(Vtb_wireless_tx___0
     vlSelf->tb_wireless_tx__DOT__dut__DOT__tx_cnt = VL_RAND_RESET_I(3);
     vlSelf->tb_wireless_tx__DOT__dut__DOT__so_oe = VL_RAND_RESET_I(1);
     vlSelf->tb_wireless_tx__DOT__dut__DOT__so_bit = VL_RAND_RESET_I(1);
-    vlSelf->tb_wireless_tx__DOT__dut__DOT__unnamedblk1__DOT__i = VL_RAND_RESET_I(32);
     vlSelf->tb_wireless_tx__DOT__dut__DOT__unnamedblk2__DOT__i = VL_RAND_RESET_I(32);
     vlSelf->tb_wireless_tx__DOT__dut__DOT__unnamedblk2__DOT__nbytes = 0;
     vlSelf->tb_wireless_tx__DOT__dut__DOT__unnamedblk2__DOT__slot = 0;
@@ -347,7 +341,4 @@ VL_ATTR_COLD void Vtb_wireless_tx___024root___ctor_var_reset(Vtb_wireless_tx___0
     vlSelf->__Vtrigprevexpr___TOP__tb_wireless_tx__DOT__dut__DOT__f_busy__0 = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigprevexpr_hb1eef1e7__0 = VL_RAND_RESET_I(1);
     vlSelf->__VactDidInit = 0;
-    for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
-        vlSelf->__Vm_traceActivity[__Vi0] = 0;
-    }
 }

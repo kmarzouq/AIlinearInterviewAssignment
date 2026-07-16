@@ -13,8 +13,17 @@ rising edge of --center (falling back to the whole trace).
 import sys, argparse
 
 def parse_vcd(path):
-    id2name, changes, width = {}, {}, {}
+    """Parse a VCD, keying signals by FULL hierarchical path (scope-aware).
+
+    Leaf names collide across scopes (every module has a `clk`, each SPI slave has
+    `sck`/`cs_n`/`si`/`so`), so keying by leaf silently merges different signals into
+    one lane. We track $scope/$upscope and store `a.b.c` paths; resolve_name() then
+    maps a user-supplied short name to the shallowest matching path (i.e. the
+    testbench-level signal), which is what a waveform should show.
+    """
+    id2names, changes, width = {}, {}, {}
     cur, in_defs = 0, True
+    scope = []
     ps_per_tick = 1                       # ns->tick conversion, from $timescale
     lines = open(path).read().splitlines()
     for n, line in enumerate(lines):
@@ -22,6 +31,13 @@ def parse_vcd(path):
         if not line:
             continue
         if in_defs:
+            if line.startswith('$scope'):
+                p = line.split()
+                if len(p) >= 3: scope.append(p[2])
+                continue
+            elif line.startswith('$upscope'):
+                if scope: scope.pop()
+                continue
             if line.startswith('$timescale'):
                 blob = line[len('$timescale'):]
                 if not blob.strip() and n + 1 < len(lines):
@@ -35,8 +51,13 @@ def parse_vcd(path):
             elif line.startswith('$var'):
                 # $var <type> <width> <id> <name> [<range>] $end
                 p = line.split()
-                w, idc, name = int(p[2]), p[3], p[4]
-                id2name[idc] = name; width[name] = w
+                w, idc, leaf = int(p[2]), p[3], p[4]
+                name = '.'.join(scope + [leaf])       # full hierarchical path
+                # ONE id is declared in EVERY scope it appears in (a `clk` port can be
+                # aliased a dozen times). Keep them all and fan changes out to each,
+                # or the alias we later resolve to may hold no data at all.
+                id2names.setdefault(idc, []).append(name)
+                width[name] = w
                 changes.setdefault(name, [])
             elif line.startswith('$enddefinitions'):
                 in_defs = False
@@ -46,12 +67,30 @@ def parse_vcd(path):
         c = line[0]
         if c in '01xzXZ':
             idc = line[1:]
-            if idc in id2name: changes[id2name[idc]].append((cur, c))
+            for nm in id2names.get(idc, ()): changes[nm].append((cur, c))
         elif c in 'bB':
             val, idc = line[1:].split()
-            if idc in id2name: changes[id2name[idc]].append((cur, val))
+            for nm in id2names.get(idc, ()): changes[nm].append((cur, val))
     ticks_per_ns = 1000.0 / ps_per_tick   # 1 ns = 1000 ps
     return changes, width, ticks_per_ns
+
+def resolve_name(changes, want):
+    """Map a short signal name to a full VCD path.
+
+    Exact path wins; else prefer the SHALLOWEST path whose leaf matches (the
+    testbench-level signal rather than a same-named one deep inside a DUT); else
+    the shallowest path ending in `.want` (dotted suffix, e.g. 'spim.rxreg').
+    Returns None when nothing matches.
+    """
+    if want in changes and changes[want]: return want
+    cands = [k for k in changes if k.split('.')[-1] == want]
+    if not cands:
+        cands = [k for k in changes if k.endswith('.' + want)]
+    if not cands: return None
+    # Prefer an alias that actually carries samples: a signal aliased across scopes
+    # must never resolve to an empty lane (that renders as a silently flat line).
+    live = [k for k in cands if changes[k]]
+    return sorted(live or cands, key=lambda k: (k.count('.'), len(k)))[0]
 
 def val_at(seq, t):
     v = None
@@ -79,7 +118,8 @@ def render_svg(path, title, changes, width, tpns, sigs, buses, t0, t1, tev,
     LW, PLOTW = 132, 720                 # label column, plot width (px)
     LANE, GAP  = 30, 12
     X0, TOP    = LW + 10, 46
-    rows = sigs + buses
+    # sigs/buses are (label, full_path) pairs; label is what we draw
+    rows = [(l, p, True) for (l, p) in sigs] + [(l, p, False) for (l, p) in buses]
     H = TOP + len(rows) * (LANE + GAP) + 34
     W = X0 + PLOTW + 16
     span = max(1, t1 - t0)
@@ -96,21 +136,23 @@ def render_svg(path, title, changes, width, tpns, sigs, buses, t0, t1, tev,
         S.append('<text x="14" y="26" font-size="14" font-weight="700" fill="#1f2328">%s</text>' % title)
     S.append('<text x="%d" y="26" font-size="11" fill="#57606a" text-anchor="end">'
              'window %d..%d ns</text>' % (W - 14, t0 / tpns, t1 / tpns))
-    # injection strobe marker (red dashed) + label
-    S.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#cf222e" stroke-width="1.5" '
-             'stroke-dasharray="4 3"/>' % (xev, TOP - 8, xev, H - 20))
-    S.append('<text x="%.1f" y="%d" font-size="10" fill="#cf222e" text-anchor="middle">'
-             'fault @%.0fns</text>' % (xev, TOP - 12, tev / tpns))
+    # event strobe marker (dashed) + label ('fault' for injections, else the test id)
+    mcol = '#cf222e' if corrupt_enable else '#1a7f37'
+    S.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="%s" stroke-width="1.5" '
+             'stroke-dasharray="4 3"/>' % (xev, TOP - 8, xev, H - 20, mcol))
+    S.append('<text x="%.1f" y="%d" font-size="10" fill="%s" text-anchor="middle">'
+             '%s @%.0fns</text>' % (xev, TOP - 12, mcol, mark_label, tev / tpns))
 
     y = TOP
-    for name in rows:
-        seq = changes.get(name, []); w = width.get(name, 1)
+    for (label, name, is_bit) in rows:
+        seq = changes.get(name, []) if name else []
+        w = width.get(name, 1) if name else 1
         S.append('<text x="%d" y="%.1f" font-size="12" fill="#1f2328" text-anchor="end">%s</text>'
-                 % (LW, y + LANE / 2 + 4, name))
+                 % (LW, y + LANE / 2 + 4, label))
         S.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#eaeef2"/>'
                  % (X0, y + LANE + GAP / 2, X0 + PLOTW, y + LANE + GAP / 2))
         v0, ch = _transitions(seq, t0, t1)
-        if name in sigs:                                  # ---- single-bit lane ----
+        if is_bit:                                        # ---- single-bit lane ----
             pts, yc = [], (hi(y) if v0 == '1' else lo(y))
             pts.append((X0, yc))
             for (tt, vv) in ch:
@@ -132,7 +174,7 @@ def render_svg(path, title, changes, width, tpns, sigs, buses, t0, t1, tev,
             segs.append((cur[0], t1, cur[1]))
             for (ta, tb, hv) in segs:
                 xa, xb = X(ta), X(tb)
-                corrupt = ta >= tev and ta > t0           # value latched at/after the fault
+                corrupt = corrupt_enable and ta >= tev and ta > t0   # value latched at/after the fault
                 if ta > t0:                               # crossing (X) at a change
                     S.append('<path d="M%.1f %.1f L%.1f %.1f M%.1f %.1f L%.1f %.1f" '
                              'stroke="#cf222e" stroke-width="1.4" fill="none"/>'
@@ -156,6 +198,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('vcd')
     ap.add_argument('--center', default=None)
+    ap.add_argument('--center-edge', dest='center_edge', choices=['rise','any'], default='rise',
+                    help="with --marker: 'any' centres on the first CHANGE of --center "
+                         "(wip 0->1, hold_n 1->0, a bus taking a value), 'rise' on 0->1")
     ap.add_argument('--pre', type=int, default=400)
     ap.add_argument('--post', type=int, default=400)
     ap.add_argument('--cols', type=int, default=64)
@@ -163,21 +208,84 @@ def main():
     ap.add_argument('--bus', action='append', default=[])   # value lanes
     ap.add_argument('--svg', default=None)                  # write an SVG timing diagram
     ap.add_argument('--title', default='')
+    # per-test windowing: centre on the first time <marker> takes value <val>
+    ap.add_argument('--marker', default=None)               # e.g. cur_test
+    ap.add_argument('--val', type=int, default=None)        # e.g. 5  -> start of test T5
+    ap.add_argument('--at', type=float, default=None)       # centre at an absolute time (ns)
+    ap.add_argument('--until', type=int, default=None)      # end window when marker reaches this
+                                                            # value (i.e. next test) or --post, sooner
+    ap.add_argument('--mark-label', dest='mark_label', default='fault')
+    # lane selection: show the clock + only what actually moves in this window
+    ap.add_argument('--active-only', dest='active_only', action='store_true',
+                    help='drop lanes that are constant across the window (keeps --keep lanes)')
+    ap.add_argument('--keep', action='append', default=[],
+                    help='lane label to keep even when constant (e.g. the clock)')
+    ap.add_argument('--no-corrupt', dest='no_corrupt', action='store_true',
+                    help='do not red-flag bus values after the marker (non-fault waveforms)')
     a = ap.parse_args()
     changes, width, tpns = parse_vcd(a.vcd)   # tpns = VCD ticks per nanosecond
 
+    # resolve short names -> full hierarchical paths (labels stay short)
+    sig_rows = [(s, resolve_name(changes, s)) for s in a.sig]
+    bus_rows = [(b, resolve_name(changes, b)) for b in a.bus]
+    for lbl, p in sig_rows + bus_rows:
+        if p is None: sys.stderr.write('warn: signal %r not found in VCD\n' % lbl)
+
     t0e = None
-    if a.center and changes.get(a.center):
-        for (tt, vv) in changes[a.center]:
+    if a.at is not None:                                    # absolute time (ns)
+        t0e = int(a.at * tpns)
+    elif a.marker is not None and a.val is not None:        # first time marker == val
+        mk = resolve_name(changes, a.marker)
+        for (tt, vv) in changes.get(mk, []):
+            try: iv = int(vv, 2)
+            except ValueError: continue
+            if iv == a.val: t0e = tt; break
+        if t0e is None:
+            sys.stderr.write('marker %s never reached %d\n' % (a.marker, a.val)); sys.exit(2)
+        if a.center:
+            # --marker + --center: centre on the first edge of <center> AT/AFTER the
+            # marker, i.e. the interesting event *inside* that scenario rather than its
+            # first instant (a scenario opens with setup/idle, not with its payoff).
+            # --center-edge any: first CHANGE (works for wip 0->1, hold_n 1->0, a bus
+            # taking a value); rise: first 0->1 only.
+            cn = resolve_name(changes, a.center)
+            seq = changes.get(cn, [])
+            base = val_at(seq, t0e)
+            for (tt, vv) in seq:
+                if tt < t0e: continue
+                if a.center_edge == 'any':
+                    if vv != base: t0e = tt; break
+                elif vv == '1': t0e = tt; break
+    elif a.center and resolve_name(changes, a.center):
+        for (tt, vv) in changes[resolve_name(changes, a.center)]:
             if vv == '1': t0e = tt; break
     if t0e is None:
         allt = [tt for s in changes.values() for (tt, _) in s]
         t0e = (min(allt) + max(allt)) // 2 if allt else 0
     pre, post = int(a.pre * tpns), int(a.post * tpns)   # --pre/--post are in ns
     t0, t1 = t0e - pre, t0e + post
+    if a.until is not None and a.marker:                # stop at the next test, or --post
+        mk = resolve_name(changes, a.marker)
+        for (tt, vv) in changes.get(mk, []):
+            if tt <= t0e: continue
+            try: iv = int(vv, 2)
+            except ValueError: continue
+            if iv == a.until:
+                t1 = min(t1, tt); break
+
+    if a.active_only:
+        # A lane that never moves in the window teaches nothing and makes every
+        # waveform look alike; keep the clock (and any --keep) plus whatever changes.
+        def moves(p):
+            if not p or not changes.get(p): return False
+            _, ch = _transitions(changes[p], t0, t1)
+            return len(ch) > 0
+        sig_rows = [(l, p) for (l, p) in sig_rows if l in a.keep or moves(p)]
+        bus_rows = [(l, p) for (l, p) in bus_rows if l in a.keep or moves(p)]
 
     if a.svg:
-        render_svg(a.svg, a.title, changes, width, tpns, a.sig, a.bus, t0, t1, t0e)
+        render_svg(a.svg, a.title, changes, width, tpns, sig_rows, bus_rows, t0, t1, t0e,
+                   mark_label=a.mark_label, corrupt_enable=not a.no_corrupt)
         print('wrote %s' % a.svg)
         return
 
@@ -189,16 +297,16 @@ def main():
         t0e / tpns, step / tpns, t0 / tpns, t1 / tpns)
     print(hdr)
 
-    for s in a.sig:
-        seq = changes.get(s, [])
+    for (lbl, s) in sig_rows:
+        seq = changes.get(s, []) if s else []
         lane = ''
         for t in times:
             v = val_at(seq, t)
             lane += '▔' if v == '1' else ('▁' if v == '0' else '?')
-        print('%-*s %s' % (label_w, s, lane))
+        print('%-*s %s' % (label_w, lbl, lane))
 
-    for b in a.bus:
-        seq = changes.get(b, []); w = width.get(b, 32)
+    for (lbl, b) in bus_rows:
+        seq = changes.get(b, []) if b else []; w = width.get(b, 32)
         cells = [to_hex(val_at(seq, t), w) for t in times]
         lane = ['─'] * len(cells)                 # fixed width == number of columns
         for idx, hv in enumerate(cells):
@@ -207,7 +315,7 @@ def main():
                 for k, ch in enumerate(hv):
                     if idx + 1 + k < len(lane):
                         lane[idx + 1 + k] = ch
-        print('%-*s %s' % (label_w, b, ''.join(lane)))
+        print('%-*s %s' % (label_w, lbl, ''.join(lane)))
 
 if __name__ == '__main__':
     main()

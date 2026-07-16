@@ -11,10 +11,18 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
     Vtb_afe__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_afe___024root___eval_initial__TOP__Vtiming__0\n"); );
     // Init
+    IData/*31:0*/ tb_afe__DOT__v;
+    tb_afe__DOT__v = 0;
+    double tb_afe__DOT__t_prev;
+    tb_afe__DOT__t_prev = 0;
+    double tb_afe__DOT__t_now;
+    tb_afe__DOT__t_now = 0;
     IData/*31:0*/ tb_afe__DOT____Vrepeat2;
     tb_afe__DOT____Vrepeat2 = 0;
     IData/*31:0*/ tb_afe__DOT____Vrepeat3;
     tb_afe__DOT____Vrepeat3 = 0;
+    IData/*31:0*/ tb_afe__DOT__stopcheck__DOT__p0;
+    tb_afe__DOT__stopcheck__DOT__p0 = 0;
     CData/*0:0*/ __Vtask_tb_afe__DOT__check__0__cond;
     __Vtask_tb_afe__DOT__check__0__cond = 0;
     std::string __Vtask_tb_afe__DOT__check__0__m;
@@ -71,7 +79,7 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
         __Vtemp_1[1U] = 0x5f616665U;
         __Vtemp_1[2U] = 0x7462U;
         vlSymsp->_vm_contextp__->dumpfile(VL_CVT_PACK_STR_NW(3, __Vtemp_1));
-        vlSymsp->_traceDumpOpen();
+        VL_PRINTF_MT("-Info: /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v:80: $dumpvar ignored, as Verilated without --trace\n");
     }
     vlSelf->tb_afe__DOT__expect_seq[0U] = 0x10U;
     vlSelf->tb_afe__DOT__expect_seq[1U] = 0x20U;
@@ -83,55 +91,47 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       83);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       84);
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       83);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       84);
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       83);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       84);
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       83);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       84);
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       83);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       84);
     vlSelf->tb_afe__DOT__resetn = 1U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       84);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       85);
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       84);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       85);
     VL_WRITEF("============== AFE (afe_stream) verification ==============\n");
     tb_afe__DOT____Vrepeat2 = 0x15eU;
     while (VL_LTS_III(32, 0U, tb_afe__DOT____Vrepeat2)) {
         co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_afe.clk)", 
-                                                           "system/tb/tb_afe.v", 
-                                                           89);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                           91);
         tb_afe__DOT____Vrepeat2 = (tb_afe__DOT____Vrepeat2 
                                    - (IData)(1U));
     }
@@ -177,9 +177,8 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       53);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       54);
     vlSelf->tb_afe__DOT__sel = 1U;
     vlSelf->tb_afe__DOT__iomem_addr = __Vtask_tb_afe__DOT__io_write__2__a;
     vlSelf->tb_afe__DOT__iomem_wstrb = 0xfU;
@@ -187,75 +186,67 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       54);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       55);
     while ((1U & (~ (IData)(vlSelf->tb_afe__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_afe.clk)", 
-                                                           "system/tb/tb_afe.v", 
-                                                           54);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                           55);
     }
     vlSelf->tb_afe__DOT__sel = 0U;
     vlSelf->tb_afe__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       55);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->tb_afe__DOT__t_prev = VL_TIME_UNITED_D(1000);
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       56);
+    tb_afe__DOT__t_prev = VL_TIME_UNITED_D(1000);
     co_await vlSelf->__VtrigSched_ha05a2e02__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.irq)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       96);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->tb_afe__DOT__t_now = VL_TIME_UNITED_D(1000);
-    vlSelf->tb_afe__DOT__t_prev = vlSelf->tb_afe__DOT__t_now;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       99);
+    tb_afe__DOT__t_now = VL_TIME_UNITED_D(1000);
+    tb_afe__DOT__t_prev = tb_afe__DOT__t_now;
     __Vtask_tb_afe__DOT__io_read__5__a = 0x4000000U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       58);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       59);
     vlSelf->tb_afe__DOT__sel = 1U;
     vlSelf->tb_afe__DOT__iomem_addr = __Vtask_tb_afe__DOT__io_read__5__a;
     vlSelf->tb_afe__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       59);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       60);
     while ((1U & (~ (IData)(vlSelf->tb_afe__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_afe.clk)", 
-                                                           "system/tb/tb_afe.v", 
-                                                           59);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                           60);
     }
     __Vtask_tb_afe__DOT__io_read__5__d = vlSelf->tb_afe__DOT__rdata;
     vlSelf->tb_afe__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       60);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->tb_afe__DOT__v = __Vtask_tb_afe__DOT__io_read__5__d;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       61);
+    tb_afe__DOT__v = __Vtask_tb_afe__DOT__io_read__5__d;
     __Vtask_tb_afe__DOT__check__6__m = VL_SFORMATF_NX("T2 sample 0 exp %02x got %02x",
                                                       8,
                                                       vlSelf->tb_afe__DOT__expect_seq
                                                       [0U],
                                                       8,
                                                       (0xffU 
-                                                       & vlSelf->tb_afe__DOT__v)) ;
-    __Vtask_tb_afe__DOT__check__6__cond = ((0xffU & vlSelf->tb_afe__DOT__v) 
+                                                       & tb_afe__DOT__v)) ;
+    __Vtask_tb_afe__DOT__check__6__cond = ((0xffU & tb_afe__DOT__v) 
                                            == vlSelf->tb_afe__DOT__expect_seq
                                            [0U]);
     if (([&]() {
@@ -293,17 +284,15 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
             VL_WRITEF("  [FAIL] %@\n",-1,&(__Vtask_tb_afe__DOT__check__6__m));
         }
     }
-    vlSelf->tb_afe__DOT__s = 1U;
     co_await vlSelf->__VtrigSched_ha05a2e02__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.irq)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       96);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->tb_afe__DOT__t_now = VL_TIME_UNITED_D(1000);
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       99);
+    tb_afe__DOT__t_now = VL_TIME_UNITED_D(1000);
     __Vtask_tb_afe__DOT__check__3__m = std::string{"T3 inter-sample gap too short at 1"};
-    __Vtask_tb_afe__DOT__check__3__cond = ((vlSelf->tb_afe__DOT__t_now 
-                                            - vlSelf->tb_afe__DOT__t_prev) 
+    __Vtask_tb_afe__DOT__check__3__cond = ((tb_afe__DOT__t_now 
+                                            - tb_afe__DOT__t_prev) 
                                            >= 1.50000000000000000e+03);
     if (([&]() {
                 __Vfunc_tb_afe__DOT__tmatch__4__nm 
@@ -340,48 +329,44 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
             VL_WRITEF("  [FAIL] %@\n",-1,&(__Vtask_tb_afe__DOT__check__3__m));
         }
     }
-    vlSelf->tb_afe__DOT__t_prev = vlSelf->tb_afe__DOT__t_now;
+    tb_afe__DOT__t_prev = tb_afe__DOT__t_now;
     __Vtask_tb_afe__DOT__io_read__5__a = 0x4000000U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       58);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       59);
     vlSelf->tb_afe__DOT__sel = 1U;
     vlSelf->tb_afe__DOT__iomem_addr = __Vtask_tb_afe__DOT__io_read__5__a;
     vlSelf->tb_afe__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       59);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       60);
     while ((1U & (~ (IData)(vlSelf->tb_afe__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_afe.clk)", 
-                                                           "system/tb/tb_afe.v", 
-                                                           59);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                           60);
     }
     __Vtask_tb_afe__DOT__io_read__5__d = vlSelf->tb_afe__DOT__rdata;
     vlSelf->tb_afe__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       60);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->tb_afe__DOT__v = __Vtask_tb_afe__DOT__io_read__5__d;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       61);
+    tb_afe__DOT__v = __Vtask_tb_afe__DOT__io_read__5__d;
     __Vtask_tb_afe__DOT__check__6__m = VL_SFORMATF_NX("T2 sample 1 exp %02x got %02x",
                                                       8,
                                                       vlSelf->tb_afe__DOT__expect_seq
                                                       [1U],
                                                       8,
                                                       (0xffU 
-                                                       & vlSelf->tb_afe__DOT__v)) ;
-    __Vtask_tb_afe__DOT__check__6__cond = ((0xffU & vlSelf->tb_afe__DOT__v) 
+                                                       & tb_afe__DOT__v)) ;
+    __Vtask_tb_afe__DOT__check__6__cond = ((0xffU & tb_afe__DOT__v) 
                                            == vlSelf->tb_afe__DOT__expect_seq
                                            [1U]);
     if (([&]() {
@@ -419,17 +404,15 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
             VL_WRITEF("  [FAIL] %@\n",-1,&(__Vtask_tb_afe__DOT__check__6__m));
         }
     }
-    vlSelf->tb_afe__DOT__s = 2U;
     co_await vlSelf->__VtrigSched_ha05a2e02__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.irq)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       96);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->tb_afe__DOT__t_now = VL_TIME_UNITED_D(1000);
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       99);
+    tb_afe__DOT__t_now = VL_TIME_UNITED_D(1000);
     __Vtask_tb_afe__DOT__check__3__m = std::string{"T3 inter-sample gap too short at 2"};
-    __Vtask_tb_afe__DOT__check__3__cond = ((vlSelf->tb_afe__DOT__t_now 
-                                            - vlSelf->tb_afe__DOT__t_prev) 
+    __Vtask_tb_afe__DOT__check__3__cond = ((tb_afe__DOT__t_now 
+                                            - tb_afe__DOT__t_prev) 
                                            >= 1.50000000000000000e+03);
     if (([&]() {
                 __Vfunc_tb_afe__DOT__tmatch__4__nm 
@@ -466,48 +449,44 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
             VL_WRITEF("  [FAIL] %@\n",-1,&(__Vtask_tb_afe__DOT__check__3__m));
         }
     }
-    vlSelf->tb_afe__DOT__t_prev = vlSelf->tb_afe__DOT__t_now;
+    tb_afe__DOT__t_prev = tb_afe__DOT__t_now;
     __Vtask_tb_afe__DOT__io_read__5__a = 0x4000000U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       58);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       59);
     vlSelf->tb_afe__DOT__sel = 1U;
     vlSelf->tb_afe__DOT__iomem_addr = __Vtask_tb_afe__DOT__io_read__5__a;
     vlSelf->tb_afe__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       59);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       60);
     while ((1U & (~ (IData)(vlSelf->tb_afe__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_afe.clk)", 
-                                                           "system/tb/tb_afe.v", 
-                                                           59);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                           60);
     }
     __Vtask_tb_afe__DOT__io_read__5__d = vlSelf->tb_afe__DOT__rdata;
     vlSelf->tb_afe__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       60);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->tb_afe__DOT__v = __Vtask_tb_afe__DOT__io_read__5__d;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       61);
+    tb_afe__DOT__v = __Vtask_tb_afe__DOT__io_read__5__d;
     __Vtask_tb_afe__DOT__check__6__m = VL_SFORMATF_NX("T2 sample 2 exp %02x got %02x",
                                                       8,
                                                       vlSelf->tb_afe__DOT__expect_seq
                                                       [2U],
                                                       8,
                                                       (0xffU 
-                                                       & vlSelf->tb_afe__DOT__v)) ;
-    __Vtask_tb_afe__DOT__check__6__cond = ((0xffU & vlSelf->tb_afe__DOT__v) 
+                                                       & tb_afe__DOT__v)) ;
+    __Vtask_tb_afe__DOT__check__6__cond = ((0xffU & tb_afe__DOT__v) 
                                            == vlSelf->tb_afe__DOT__expect_seq
                                            [2U]);
     if (([&]() {
@@ -545,17 +524,15 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
             VL_WRITEF("  [FAIL] %@\n",-1,&(__Vtask_tb_afe__DOT__check__6__m));
         }
     }
-    vlSelf->tb_afe__DOT__s = 3U;
     co_await vlSelf->__VtrigSched_ha05a2e02__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.irq)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       96);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->tb_afe__DOT__t_now = VL_TIME_UNITED_D(1000);
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       99);
+    tb_afe__DOT__t_now = VL_TIME_UNITED_D(1000);
     __Vtask_tb_afe__DOT__check__3__m = std::string{"T3 inter-sample gap too short at 3"};
-    __Vtask_tb_afe__DOT__check__3__cond = ((vlSelf->tb_afe__DOT__t_now 
-                                            - vlSelf->tb_afe__DOT__t_prev) 
+    __Vtask_tb_afe__DOT__check__3__cond = ((tb_afe__DOT__t_now 
+                                            - tb_afe__DOT__t_prev) 
                                            >= 1.50000000000000000e+03);
     if (([&]() {
                 __Vfunc_tb_afe__DOT__tmatch__4__nm 
@@ -592,48 +569,44 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
             VL_WRITEF("  [FAIL] %@\n",-1,&(__Vtask_tb_afe__DOT__check__3__m));
         }
     }
-    vlSelf->tb_afe__DOT__t_prev = vlSelf->tb_afe__DOT__t_now;
+    tb_afe__DOT__t_prev = tb_afe__DOT__t_now;
     __Vtask_tb_afe__DOT__io_read__5__a = 0x4000000U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       58);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       59);
     vlSelf->tb_afe__DOT__sel = 1U;
     vlSelf->tb_afe__DOT__iomem_addr = __Vtask_tb_afe__DOT__io_read__5__a;
     vlSelf->tb_afe__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       59);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       60);
     while ((1U & (~ (IData)(vlSelf->tb_afe__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_afe.clk)", 
-                                                           "system/tb/tb_afe.v", 
-                                                           59);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                           60);
     }
     __Vtask_tb_afe__DOT__io_read__5__d = vlSelf->tb_afe__DOT__rdata;
     vlSelf->tb_afe__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       60);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->tb_afe__DOT__v = __Vtask_tb_afe__DOT__io_read__5__d;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       61);
+    tb_afe__DOT__v = __Vtask_tb_afe__DOT__io_read__5__d;
     __Vtask_tb_afe__DOT__check__6__m = VL_SFORMATF_NX("T2 sample 3 exp %02x got %02x",
                                                       8,
                                                       vlSelf->tb_afe__DOT__expect_seq
                                                       [3U],
                                                       8,
                                                       (0xffU 
-                                                       & vlSelf->tb_afe__DOT__v)) ;
-    __Vtask_tb_afe__DOT__check__6__cond = ((0xffU & vlSelf->tb_afe__DOT__v) 
+                                                       & tb_afe__DOT__v)) ;
+    __Vtask_tb_afe__DOT__check__6__cond = ((0xffU & tb_afe__DOT__v) 
                                            == vlSelf->tb_afe__DOT__expect_seq
                                            [3U]);
     if (([&]() {
@@ -671,17 +644,15 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
             VL_WRITEF("  [FAIL] %@\n",-1,&(__Vtask_tb_afe__DOT__check__6__m));
         }
     }
-    vlSelf->tb_afe__DOT__s = 4U;
     co_await vlSelf->__VtrigSched_ha05a2e02__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.irq)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       96);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->tb_afe__DOT__t_now = VL_TIME_UNITED_D(1000);
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       99);
+    tb_afe__DOT__t_now = VL_TIME_UNITED_D(1000);
     __Vtask_tb_afe__DOT__check__3__m = std::string{"T3 inter-sample gap too short at 4"};
-    __Vtask_tb_afe__DOT__check__3__cond = ((vlSelf->tb_afe__DOT__t_now 
-                                            - vlSelf->tb_afe__DOT__t_prev) 
+    __Vtask_tb_afe__DOT__check__3__cond = ((tb_afe__DOT__t_now 
+                                            - tb_afe__DOT__t_prev) 
                                            >= 1.50000000000000000e+03);
     if (([&]() {
                 __Vfunc_tb_afe__DOT__tmatch__4__nm 
@@ -718,48 +689,44 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
             VL_WRITEF("  [FAIL] %@\n",-1,&(__Vtask_tb_afe__DOT__check__3__m));
         }
     }
-    vlSelf->tb_afe__DOT__t_prev = vlSelf->tb_afe__DOT__t_now;
+    tb_afe__DOT__t_prev = tb_afe__DOT__t_now;
     __Vtask_tb_afe__DOT__io_read__5__a = 0x4000000U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       58);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       59);
     vlSelf->tb_afe__DOT__sel = 1U;
     vlSelf->tb_afe__DOT__iomem_addr = __Vtask_tb_afe__DOT__io_read__5__a;
     vlSelf->tb_afe__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       59);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       60);
     while ((1U & (~ (IData)(vlSelf->tb_afe__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_afe.clk)", 
-                                                           "system/tb/tb_afe.v", 
-                                                           59);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                           60);
     }
     __Vtask_tb_afe__DOT__io_read__5__d = vlSelf->tb_afe__DOT__rdata;
     vlSelf->tb_afe__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       60);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->tb_afe__DOT__v = __Vtask_tb_afe__DOT__io_read__5__d;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       61);
+    tb_afe__DOT__v = __Vtask_tb_afe__DOT__io_read__5__d;
     __Vtask_tb_afe__DOT__check__6__m = VL_SFORMATF_NX("T2 sample 4 exp %02x got %02x",
                                                       8,
                                                       vlSelf->tb_afe__DOT__expect_seq
                                                       [4U],
                                                       8,
                                                       (0xffU 
-                                                       & vlSelf->tb_afe__DOT__v)) ;
-    __Vtask_tb_afe__DOT__check__6__cond = ((0xffU & vlSelf->tb_afe__DOT__v) 
+                                                       & tb_afe__DOT__v)) ;
+    __Vtask_tb_afe__DOT__check__6__cond = ((0xffU & tb_afe__DOT__v) 
                                            == vlSelf->tb_afe__DOT__expect_seq
                                            [4U]);
     if (([&]() {
@@ -797,17 +764,15 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
             VL_WRITEF("  [FAIL] %@\n",-1,&(__Vtask_tb_afe__DOT__check__6__m));
         }
     }
-    vlSelf->tb_afe__DOT__s = 5U;
     co_await vlSelf->__VtrigSched_ha05a2e02__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.irq)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       96);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->tb_afe__DOT__t_now = VL_TIME_UNITED_D(1000);
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       99);
+    tb_afe__DOT__t_now = VL_TIME_UNITED_D(1000);
     __Vtask_tb_afe__DOT__check__3__m = std::string{"T3 inter-sample gap too short at 5"};
-    __Vtask_tb_afe__DOT__check__3__cond = ((vlSelf->tb_afe__DOT__t_now 
-                                            - vlSelf->tb_afe__DOT__t_prev) 
+    __Vtask_tb_afe__DOT__check__3__cond = ((tb_afe__DOT__t_now 
+                                            - tb_afe__DOT__t_prev) 
                                            >= 1.50000000000000000e+03);
     if (([&]() {
                 __Vfunc_tb_afe__DOT__tmatch__4__nm 
@@ -844,48 +809,44 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
             VL_WRITEF("  [FAIL] %@\n",-1,&(__Vtask_tb_afe__DOT__check__3__m));
         }
     }
-    vlSelf->tb_afe__DOT__t_prev = vlSelf->tb_afe__DOT__t_now;
+    tb_afe__DOT__t_prev = tb_afe__DOT__t_now;
     __Vtask_tb_afe__DOT__io_read__5__a = 0x4000000U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       58);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       59);
     vlSelf->tb_afe__DOT__sel = 1U;
     vlSelf->tb_afe__DOT__iomem_addr = __Vtask_tb_afe__DOT__io_read__5__a;
     vlSelf->tb_afe__DOT__iomem_wstrb = 0U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       59);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       60);
     while ((1U & (~ (IData)(vlSelf->tb_afe__DOT__ready)))) {
         co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_afe.clk)", 
-                                                           "system/tb/tb_afe.v", 
-                                                           59);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                           60);
     }
     __Vtask_tb_afe__DOT__io_read__5__d = vlSelf->tb_afe__DOT__rdata;
     vlSelf->tb_afe__DOT__sel = 0U;
     co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                        nullptr, 
                                                        "@(posedge tb_afe.clk)", 
-                                                       "system/tb/tb_afe.v", 
-                                                       60);
-    vlSelf->__Vm_traceActivity[2U] = 1U;
-    vlSelf->tb_afe__DOT__v = __Vtask_tb_afe__DOT__io_read__5__d;
+                                                       "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                       61);
+    tb_afe__DOT__v = __Vtask_tb_afe__DOT__io_read__5__d;
     __Vtask_tb_afe__DOT__check__6__m = VL_SFORMATF_NX("T2 sample 5 exp %02x got %02x",
                                                       8,
                                                       vlSelf->tb_afe__DOT__expect_seq
                                                       [5U],
                                                       8,
                                                       (0xffU 
-                                                       & vlSelf->tb_afe__DOT__v)) ;
-    __Vtask_tb_afe__DOT__check__6__cond = ((0xffU & vlSelf->tb_afe__DOT__v) 
+                                                       & tb_afe__DOT__v)) ;
+    __Vtask_tb_afe__DOT__check__6__cond = ((0xffU & tb_afe__DOT__v) 
                                            == vlSelf->tb_afe__DOT__expect_seq
                                            [5U]);
     if (([&]() {
@@ -923,22 +884,20 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
             VL_WRITEF("  [FAIL] %@\n",-1,&(__Vtask_tb_afe__DOT__check__6__m));
         }
     }
-    vlSelf->tb_afe__DOT__s = 6U;
-    vlSelf->tb_afe__DOT__stopcheck__DOT__p0 = vlSelf->tb_afe__DOT__irq_pulses;
+    tb_afe__DOT__stopcheck__DOT__p0 = vlSelf->tb_afe__DOT__irq_pulses;
     tb_afe__DOT____Vrepeat3 = 0x384U;
     while (VL_LTS_III(32, 0U, tb_afe__DOT____Vrepeat3)) {
         co_await vlSelf->__VtrigSched_ha21cd6a3__0.trigger(0U, 
                                                            nullptr, 
                                                            "@(posedge tb_afe.clk)", 
-                                                           "system/tb/tb_afe.v", 
-                                                           109);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+                                                           "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                                           113);
         tb_afe__DOT____Vrepeat3 = (tb_afe__DOT____Vrepeat3 
                                    - (IData)(1U));
     }
     __Vtask_tb_afe__DOT__check__8__m = std::string{"T4 IRQ fired after NSAMP samples emitted"};
     __Vtask_tb_afe__DOT__check__8__cond = (vlSelf->tb_afe__DOT__irq_pulses 
-                                           == vlSelf->tb_afe__DOT__stopcheck__DOT__p0);
+                                           == tb_afe__DOT__stopcheck__DOT__p0);
     if (([&]() {
                 __Vfunc_tb_afe__DOT__tmatch__9__nm 
                     = __Vtask_tb_afe__DOT__check__8__m;
@@ -1058,12 +1017,11 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__0(Vtb_
         VL_WRITEF("RESULT: FAILED (%0d)\n",32,vlSelf->tb_afe__DOT__errors);
     }
     if (VL_UNLIKELY((0U != vlSelf->tb_afe__DOT__errors))) {
-        VL_WRITEF("[%0t] %%Fatal: tb_afe.v:122: Assertion failed in %Ntb_afe: afe tests failed\n",
+        VL_WRITEF("[%0t] %%Fatal: tb_afe.v:127: Assertion failed in %Ntb_afe: afe tests failed\n",
                   64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-        VL_STOP_MT("system/tb/tb_afe.v", 122, "");
+        VL_STOP_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 127, "");
     }
-    VL_FINISH_MT("system/tb/tb_afe.v", 123, "");
-    vlSelf->__Vm_traceActivity[2U] = 1U;
+    VL_FINISH_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 128, "");
 }
 
 VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__1(Vtb_afe___024root* vlSelf) {
@@ -1072,11 +1030,11 @@ VL_INLINE_OPT VlCoroutine Vtb_afe___024root___eval_initial__TOP__Vtiming__1(Vtb_
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtb_afe___024root___eval_initial__TOP__Vtiming__1\n"); );
     // Body
     co_await vlSelf->__VdlySched.delay(0xba43b7400ULL, 
-                                       nullptr, "system/tb/tb_afe.v", 
-                                       126);
-    VL_WRITEF("RESULT: FAILED (timeout)\n[%0t] %%Fatal: tb_afe.v:126: Assertion failed in %Ntb_afe: watchdog\n",
+                                       nullptr, "/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 
+                                       131);
+    VL_WRITEF("RESULT: FAILED (timeout)\n[%0t] %%Fatal: tb_afe.v:131: Assertion failed in %Ntb_afe: watchdog\n",
               64,VL_TIME_UNITED_Q(1000),-9,vlSymsp->name());
-    VL_STOP_MT("system/tb/tb_afe.v", 126, "");
+    VL_STOP_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/tb/tb_afe.v", 131, "");
 }
 
 #ifdef VL_DEBUG

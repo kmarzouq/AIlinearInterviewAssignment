@@ -8,6 +8,7 @@
 #define VERILATED_VTB_GLITCH__SYMS_H_  // guard
 
 #include "verilated.h"
+#include "verilated_vcd_c.h"
 
 // INCLUDE MODEL CLASS
 
@@ -23,6 +24,11 @@ class alignas(VL_CACHE_LINE_BYTES)Vtb_glitch__Syms final : public VerilatedSyms 
   public:
     // INTERNAL STATE
     Vtb_glitch* const __Vm_modelp;
+    bool __Vm_dumping = false;  // Dumping is active
+    VerilatedMutex __Vm_dumperMutex;  // Protect __Vm_dumperp
+    VerilatedVcdC* __Vm_dumperp VL_GUARDED_BY(__Vm_dumperMutex) = nullptr;  /// Trace class for $dump*
+    bool __Vm_activity = false;  ///< Used by trace routines to determine change occurred
+    uint32_t __Vm_baseCode = 0;  ///< Used by trace routines when tracing multiple models
     std::vector<VlEvent*> __Vm_triggeredEvents;
     VlDeleter __Vm_deleter;
     bool __Vm_didInit = false;
@@ -48,6 +54,9 @@ class alignas(VL_CACHE_LINE_BYTES)Vtb_glitch__Syms final : public VerilatedSyms 
         for (const auto eventp : __Vm_triggeredEvents) eventp->clearTriggered();
         __Vm_triggeredEvents.clear();
     }
+    void _traceDump();
+    void _traceDumpOpen();
+    void _traceDumpClose();
 };
 
 #endif  // guard

@@ -834,10 +834,10 @@ VL_INLINE_OPT void Vtb_emfi___024root___nba_sequent__TOP__0(Vtb_emfi___024root* 
     __Vdlyvset__tb_emfi__DOT__dut__DOT__soc__DOT__memory__DOT__mem__v1 = 0U;
     __Vdlyvset__tb_emfi__DOT__dut__DOT__soc__DOT__memory__DOT__mem__v2 = 0U;
     __Vdlyvset__tb_emfi__DOT__dut__DOT__soc__DOT__memory__DOT__mem__v3 = 0U;
-    __Vdly__tb_emfi__DOT__dut__DOT__rdy_sim = vlSelf->tb_emfi__DOT__dut__DOT__rdy_sim;
     __Vdly__tb_emfi__DOT__dut__DOT__afe__DOT__cnt = vlSelf->tb_emfi__DOT__dut__DOT__afe__DOT__cnt;
     __Vdly__tb_emfi__DOT__dut__DOT__afe__DOT__valid 
         = vlSelf->tb_emfi__DOT__dut__DOT__afe__DOT__valid;
+    __Vdly__tb_emfi__DOT__dut__DOT__rdy_sim = vlSelf->tb_emfi__DOT__dut__DOT__rdy_sim;
     __Vdly__tb_emfi__DOT__dut__DOT__spim__DOT__dc = vlSelf->tb_emfi__DOT__dut__DOT__spim__DOT__dc;
     __Vdly__tb_emfi__DOT__dut__DOT__spim__DOT__bitcnt 
         = vlSelf->tb_emfi__DOT__dut__DOT__spim__DOT__bitcnt;
@@ -913,7 +913,109 @@ VL_INLINE_OPT void Vtb_emfi___024root___nba_sequent__TOP__0(Vtb_emfi___024root* 
             = (0x1fffU & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_addr 
                           >> 2U));
     }
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__trace_valid = 0U;
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__trace_data = 0ULL;
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__alu_wait = 0U;
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__alu_wait_2 = 0U;
+    vlSelf->tb_emfi__DOT__sp_x2 = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cpuregs__DOT__regs
+        [2U];
+    vlSelf->tb_emfi__DOT__s2_x18 = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cpuregs__DOT__regs
+        [0x12U];
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__q_ascii_instr 
+        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_ascii_instr;
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__q_insn_imm 
+        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_insn_imm;
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__q_insn_opcode 
+        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_insn_opcode;
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__q_insn_rs1 
+        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_insn_rs1;
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__q_insn_rs2 
+        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_insn_rs2;
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__q_insn_rd 
+        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_insn_rd;
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__alu_out_0_q 
+        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__alu_out_0;
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_next 
+        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__launch_next_insn;
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoder_pseudo_trigger_q 
+        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoder_pseudo_trigger;
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__clear_prefetched_high_word_q 
+        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__clear_prefetched_high_word;
+    vlSelf->tb_emfi__DOT__cpu_trap = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__trap;
+    if (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoder_trigger_q) {
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cached_ascii_instr 
+            = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__new_ascii_instr;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cached_insn_opcode 
+            = ((3U == (3U & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__next_insn_opcode))
+                ? vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__next_insn_opcode
+                : (0xffffU & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__next_insn_opcode));
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cached_insn_rd 
+            = (0x1fU & (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoded_rd));
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cached_insn_rs1 
+            = (0x1fU & (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoded_rs1));
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cached_insn_rs2 
+            = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoded_rs2;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cached_insn_imm 
+            = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoded_imm;
+    }
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__ram_rdata 
+        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__memory__DOT__mem
+        [(0x1fffU & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_addr 
+                     >> 2U))];
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__ram_ready 
+        = (((IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_valid) 
+            & (~ (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_ready))) 
+           & (0x8000U > vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_addr));
     __Vdly__tb_emfi__DOT__dut__DOT__rdy_sim = 0U;
+    vlSelf->tb_emfi__DOT__dut__DOT__rd_sim = 0U;
+    if ((1U & ((~ (IData)(vlSelf->tb_emfi__DOT__resetn)) 
+               | (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__trap)))) {
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_valid_insn = 0U;
+    } else if (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__launch_next_insn) {
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_valid_insn = 1U;
+    }
+    if (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer_resetn) {
+        if (((IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__din_valid) 
+             & (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__din_ready))) {
+            __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer__DOT__xfer_tag 
+                = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__din_tag;
+        }
+    } else {
+        __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer__DOT__xfer_tag = 0U;
+    }
+    if ((1U & ((~ (IData)(vlSelf->tb_emfi__DOT__resetn)) 
+               | (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__softreset)))) {
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__rd_valid = 0U;
+    } else {
+        if (((IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__dout_valid) 
+             & (4U == (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer__DOT__xfer_tag_q)))) {
+            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__rd_valid = 1U;
+        }
+        if (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__jump) {
+            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__rd_valid = 0U;
+        }
+    }
+    if (((IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoder_trigger) 
+         & (~ (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoder_pseudo_trigger)))) {
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__pcpi_insn = 0U;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__instr_rdcycleh = 0U;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__instr_rdinstrh = 0U;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__instr_ecall_ebreak 
+            = ((((0x73U == (0x7fU & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_rdata_q)) 
+                 & (~ (IData)((0U != (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_rdata_q 
+                                      >> 0x15U))))) 
+                & (~ (IData)((0U != (0x1fffU & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_rdata_q 
+                                                >> 7U)))))) 
+               | (0x9002U == (0xffffU & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_rdata_q)));
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__instr_fence 
+            = ((0xfU == (0x7fU & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_rdata_q)) 
+               & (~ (IData)((0U != (7U & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_rdata_q 
+                                          >> 0xcU))))));
+    }
+    if (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__launch_next_insn) {
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_insn_addr 
+            = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__next_pc;
+    }
     if (vlSelf->tb_emfi__DOT__resetn) {
         if (((IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__send_dummy) 
              & (~ (IData)((0U != (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__send_bitcnt)))))) {
@@ -939,110 +1041,121 @@ VL_INLINE_OPT void Vtb_emfi___024root___nba_sequent__TOP__0(Vtb_emfi___024root* 
                            - (IData)(1U)));
             __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__send_divcnt = 0U;
         }
+        if ((1U & (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT____Vcellinp__spimemio__cfgreg_we))) {
+            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_do 
+                = (0xfU & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wdata);
+            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_csb 
+                = (1U & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wdata 
+                         >> 5U));
+            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_clk 
+                = (1U & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wdata 
+                         >> 4U));
+        }
+        if ((2U & (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT____Vcellinp__spimemio__cfgreg_we))) {
+            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_oe 
+                = (0xfU & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wdata 
+                           >> 8U));
+        }
+        if ((1U & (~ (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__last_mem_valid)))) {
+            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_la_firstword_reg 
+                = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_la_firstword;
+        }
+        __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt 
+            = ((IData)(1U) + vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt);
+        if (((~ (IData)((0U != (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wstrb)))) 
+             & (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart_reg_dat_sel))) {
+            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_buf_valid = 0U;
+        }
+        if ((0U == (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state))) {
+            __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt = 0U;
+        } else if ((1U == (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state))) {
+            if ((VL_SHIFTL_III(32,32,32, vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt, 1U) 
+                 > vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__cfg_divider)) {
+                __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state = 2U;
+                __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt = 0U;
+            }
+        } else if ((0xaU == (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state))) {
+            if ((vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt 
+                 > vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__cfg_divider)) {
+                vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_buf_data 
+                    = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_pattern;
+                vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_buf_valid = 1U;
+                __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state = 0U;
+            }
+        } else if ((vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt 
+                    > vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__cfg_divider)) {
+            __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state 
+                = (0xfU & ((IData)(1U) + (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state)));
+            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_pattern 
+                = (0x80U | (0x7fU & ((IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_pattern) 
+                                     >> 1U)));
+            __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt = 0U;
+        }
     } else {
         __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__send_pattern = 0x3ffU;
         __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__send_bitcnt = 0U;
         __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__send_divcnt = 0U;
         __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__send_dummy = 1U;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_do = 0U;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_csb = 0U;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_clk = 0U;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_oe = 0U;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_la_firstword_reg = 0U;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_pattern = 0U;
+        __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state = 0U;
+        __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt = 0U;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_buf_data = 0U;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_buf_valid = 0U;
+    }
+    if ((1U & (~ (IData)(vlSelf->tb_emfi__DOT__resetn)))) {
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__latched_trace = 0U;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__pcpi_timeout = 0U;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__pcpi_valid = 0U;
+        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__instr_fence = 0U;
     }
     if (((IData)(vlSelf->tb_emfi__DOT__dut__DOT__sel_sim) 
          & (~ (IData)(vlSelf->tb_emfi__DOT__dut__DOT__rdy_sim)))) {
-        if (((0U != (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wstrb)) 
-             & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_addr 
-                >> 2U))) {
+        if ((2U == (3U & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_addr 
+                          >> 2U)))) {
+            vlSelf->tb_emfi__DOT__dut__DOT__rd_sim 
+                = vlSelf->tb_emfi__DOT__dut__DOT__simc__DOT__step;
+        }
+        __Vdly__tb_emfi__DOT__dut__DOT__rdy_sim = 1U;
+        if ((IData)(((4U == (0xcU & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_addr)) 
+                     & (0U != (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wstrb))))) {
             if ((0U == vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wdata)) {
                 VL_WRITEF("\n[SIM] RESULT: PASS\n");
-                VL_FINISH_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v", 33, "");
+                VL_FINISH_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v", 41, "");
             } else {
                 VL_WRITEF("\n[SIM] RESULT: FAIL (code=%0#)\n",
                           32,vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wdata);
-                VL_FINISH_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v", 36, "");
+                VL_FINISH_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/system/rtl/sim_ctrl.v", 44, "");
             }
-        } else if (VL_UNLIKELY(((0U != (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wstrb)) 
-                                & (~ (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_addr 
-                                      >> 2U))))) {
+        } else if (VL_UNLIKELY((IData)(((0U == (0xcU 
+                                                & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_addr)) 
+                                        & (0U != (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wstrb)))))) {
             VL_WRITEF("%c",8,(0xffU & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wdata));
+        } else if ((IData)(((8U == (0xcU & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_addr)) 
+                            & (0U != (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wstrb))))) {
+            vlSelf->tb_emfi__DOT__dut__DOT__simc__DOT__step 
+                = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wdata;
         }
-        __Vdly__tb_emfi__DOT__dut__DOT__rdy_sim = 1U;
     }
-    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__trace_valid = 0U;
-    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__trace_data = 0ULL;
-    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__alu_wait = 0U;
-    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__alu_wait_2 = 0U;
-    vlSelf->tb_emfi__DOT__sp_x2 = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cpuregs__DOT__regs
-        [2U];
-    vlSelf->tb_emfi__DOT__s2_x18 = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cpuregs__DOT__regs
-        [0x12U];
-    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__q_ascii_instr 
-        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_ascii_instr;
-    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__q_insn_imm 
-        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_insn_imm;
-    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__q_insn_opcode 
-        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_insn_opcode;
-    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__q_insn_rs1 
-        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_insn_rs1;
-    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__q_insn_rs2 
-        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_insn_rs2;
-    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__q_insn_rd 
-        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_insn_rd;
-    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__alu_out_0_q 
-        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__alu_out_0;
     if (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__launch_next_insn) {
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_next = 1U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoder_pseudo_trigger_q 
-            = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoder_pseudo_trigger;
-        vlSelf->tb_emfi__DOT__dut__DOT__rd_sim = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_insn_addr 
-            = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__next_pc;
         vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_rs1val = 0U;
         vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_rs2val = 0U;
         vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_rs1val_valid = 0U;
         vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_rs2val_valid = 0U;
-    } else {
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_next = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoder_pseudo_trigger_q 
-            = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoder_pseudo_trigger;
-        vlSelf->tb_emfi__DOT__dut__DOT__rd_sim = 0U;
-    }
-    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__clear_prefetched_high_word_q 
-        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__clear_prefetched_high_word;
-    vlSelf->tb_emfi__DOT__cpu_trap = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__trap;
-    if (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoder_trigger_q) {
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cached_ascii_instr 
-            = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__new_ascii_instr;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cached_insn_opcode 
-            = ((3U == (3U & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__next_insn_opcode))
-                ? vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__next_insn_opcode
-                : (0xffffU & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__next_insn_opcode));
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cached_insn_rd 
-            = (0x1fU & (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoded_rd));
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cached_insn_rs1 
-            = (0x1fU & (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoded_rs1));
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cached_insn_rs2 
-            = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoded_rs2;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cached_insn_imm 
-            = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoded_imm;
     }
     if (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer_resetn) {
         if (((IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__din_valid) 
              & (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__din_ready))) {
-            __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer__DOT__xfer_tag 
-                = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__din_tag;
             vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer__DOT__xfer_cont 
                 = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__din_cont;
         }
     } else {
-        __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer__DOT__xfer_tag = 0U;
         vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer__DOT__xfer_cont = 0U;
     }
-    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__ram_rdata 
-        = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__memory__DOT__mem
-        [(0x1fffU & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_addr 
-                     >> 2U))];
-    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__ram_ready 
-        = (((IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_valid) 
-            & (~ (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_ready))) 
-           & (0x8000U > vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_addr));
     vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer__DOT__xfer_ddr_q 
         = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer__DOT__xfer_ddr;
     vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer__DOT__last_fetch 
@@ -1144,7 +1257,6 @@ VL_INLINE_OPT void Vtb_emfi___024root___nba_sequent__TOP__0(Vtb_emfi___024root* 
         = __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__send_dummy;
     vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__send_bitcnt 
         = __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__send_bitcnt;
-    vlSelf->tb_emfi__DOT__dut__DOT__rdy_sim = __Vdly__tb_emfi__DOT__dut__DOT__rdy_sim;
     if (__Vdlyvset__tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cpuregs__DOT__regs__v0) {
         vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cpuregs__DOT__regs[__Vdlyvdim0__tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cpuregs__DOT__regs__v0] 
             = __Vdlyvval__tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__cpuregs__DOT__regs__v0;
@@ -1181,61 +1293,12 @@ VL_INLINE_OPT void Vtb_emfi___024root___nba_sequent__TOP__0(Vtb_emfi___024root* 
                | (0xffffffffULL & ((IData)(__Vdlyvval__tb_emfi__DOT__dut__DOT__soc__DOT__memory__DOT__mem__v3) 
                                    << (IData)(__Vdlyvlsb__tb_emfi__DOT__dut__DOT__soc__DOT__memory__DOT__mem__v3))));
     }
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt 
+        = __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt;
+    vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state 
+        = __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state;
+    vlSelf->tb_emfi__DOT__dut__DOT__rdy_sim = __Vdly__tb_emfi__DOT__dut__DOT__rdy_sim;
     if (vlSelf->tb_emfi__DOT__resetn) {
-        if ((1U & (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT____Vcellinp__spimemio__cfgreg_we))) {
-            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_do 
-                = (0xfU & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wdata);
-            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_csb 
-                = (1U & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wdata 
-                         >> 5U));
-            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_clk 
-                = (1U & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wdata 
-                         >> 4U));
-        }
-        if ((2U & (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT____Vcellinp__spimemio__cfgreg_we))) {
-            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_oe 
-                = (0xfU & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wdata 
-                           >> 8U));
-        }
-        if ((1U & (~ (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__last_mem_valid)))) {
-            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_la_firstword_reg 
-                = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_la_firstword;
-        }
-        __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt 
-            = ((IData)(1U) + vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt);
-        if (((~ (IData)((0U != (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wstrb)))) 
-             & (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart_reg_dat_sel))) {
-            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_buf_valid = 0U;
-        }
-        if ((0U == (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state))) {
-            __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt = 0U;
-        } else if ((1U == (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state))) {
-            if ((VL_SHIFTL_III(32,32,32, vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt, 1U) 
-                 > vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__cfg_divider)) {
-                __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state = 2U;
-                __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt = 0U;
-            }
-        } else if ((0xaU == (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state))) {
-            if ((vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt 
-                 > vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__cfg_divider)) {
-                vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_buf_data 
-                    = vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_pattern;
-                vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_buf_valid = 1U;
-                __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state = 0U;
-            }
-        } else if ((vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt 
-                    > vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__cfg_divider)) {
-            __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state 
-                = (0xfU & ((IData)(1U) + (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state)));
-            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_pattern 
-                = (0x80U | (0x7fU & ((IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_pattern) 
-                                     >> 1U)));
-            __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt = 0U;
-        }
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt 
-            = __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state 
-            = __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state;
         __Vdly__tb_emfi__DOT__dut__DOT__rdy_afe = 0U;
         if (vlSelf->tb_emfi__DOT__dut__DOT__afe_irq) {
             vlSelf->tb_emfi__DOT__dut__DOT__afe_irq = 0U;
@@ -1360,20 +1423,6 @@ VL_INLINE_OPT void Vtb_emfi___024root___nba_sequent__TOP__0(Vtb_emfi___024root* 
             __Vdly__tb_emfi__DOT__dut__DOT__spim__DOT__state = 0U;
         }
     } else {
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_do = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_csb = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_clk = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_oe = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_la_firstword_reg = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_pattern = 0U;
-        __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state = 0U;
-        __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_buf_data = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_buf_valid = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt 
-            = __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_divcnt;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state 
-            = __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__simpleuart__DOT__recv_state;
         vlSelf->tb_emfi__DOT__dut__DOT__afe__DOT__idx = 0U;
         __Vdly__tb_emfi__DOT__dut__DOT__rdy_afe = 0U;
         vlSelf->tb_emfi__DOT__dut__DOT__afe__DOT__enabled = 0U;
@@ -1409,7 +1458,6 @@ VL_INLINE_OPT void Vtb_emfi___024root___nba_sequent__TOP__0(Vtb_emfi___024root* 
             & (~ (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_ready))));
     if ((1U & ((~ (IData)(vlSelf->tb_emfi__DOT__resetn)) 
                | (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__trap)))) {
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_valid_insn = 0U;
         if ((1U & (~ (IData)(vlSelf->tb_emfi__DOT__resetn)))) {
             __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_state = 0U;
         }
@@ -1420,9 +1468,6 @@ VL_INLINE_OPT void Vtb_emfi___024root___nba_sequent__TOP__0(Vtb_emfi___024root* 
         __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_la_secondword = 0U;
         vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__prefetched_high_word = 0U;
     } else {
-        if (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__launch_next_insn) {
-            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__dbg_valid_insn = 1U;
-        }
         if (((IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_la_read) 
              | (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_la_write))) {
             vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__mem_wstrb 
@@ -1666,7 +1711,6 @@ VL_INLINE_OPT void Vtb_emfi___024root___nba_sequent__TOP__0(Vtb_emfi___024root* 
     vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__din_valid = 0U;
     if ((1U & ((~ (IData)(vlSelf->tb_emfi__DOT__resetn)) 
                | (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__softreset)))) {
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__rd_valid = 0U;
         vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__din_cont = 0U;
         __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__state = 0U;
         vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer_resetn = 0U;
@@ -1677,7 +1721,6 @@ VL_INLINE_OPT void Vtb_emfi___024root___nba_sequent__TOP__0(Vtb_emfi___024root* 
     } else {
         if (((IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__dout_valid) 
              & (4U == (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer__DOT__xfer_tag_q)))) {
-            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__rd_valid = 1U;
             __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__rd_inc = 1U;
         }
         if (((((((((0U == (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__state)) 
@@ -1816,7 +1859,6 @@ VL_INLINE_OPT void Vtb_emfi___024root___nba_sequent__TOP__0(Vtb_emfi___024root* 
             }
         }
         if (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__jump) {
-            vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__rd_valid = 0U;
             __Vdly__tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__rd_inc = 0U;
             vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__xfer_resetn = 0U;
             if (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_cont) {
@@ -1867,23 +1909,6 @@ VL_INLINE_OPT void Vtb_emfi___024root___nba_sequent__TOP__0(Vtb_emfi___024root* 
     vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__softreset 
         = (1U & ((~ (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__config_en)) 
                  | (0U != (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT____Vcellinp__spimemio__cfgreg_we))));
-    if (((IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoder_trigger) 
-         & (~ (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__decoder_pseudo_trigger)))) {
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__pcpi_insn = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__instr_rdcycleh = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__instr_rdinstrh = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__instr_ecall_ebreak 
-            = ((((0x73U == (0x7fU & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_rdata_q)) 
-                 & (~ (IData)((0U != (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_rdata_q 
-                                      >> 0x15U))))) 
-                & (~ (IData)((0U != (0x1fffU & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_rdata_q 
-                                                >> 7U)))))) 
-               | (0x9002U == (0xffffU & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_rdata_q)));
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__instr_fence 
-            = ((0xfU == (0x7fU & vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_rdata_q)) 
-               & (~ (IData)((0U != (7U & (vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_rdata_q 
-                                          >> 0xcU))))));
-    }
     if ((1U & (~ ((~ (IData)(vlSelf->tb_emfi__DOT__resetn)) 
                   | (IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__trap))))) {
         if (((IData)(vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__mem_la_read) 
@@ -3669,10 +3694,6 @@ VL_INLINE_OPT void Vtb_emfi___024root___nba_sequent__TOP__0(Vtb_emfi___024root* 
         }
     }
     if ((1U & (~ (IData)(vlSelf->tb_emfi__DOT__resetn)))) {
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__latched_trace = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__pcpi_timeout = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__pcpi_valid = 0U;
-        vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__instr_fence = 0U;
         vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__spimemio__DOT__softreset = 1U;
         vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__is_compare = 0U;
         vlSelf->tb_emfi__DOT__dut__DOT__soc__DOT__cpu__DOT__instr_beq = 0U;

@@ -1,0 +1,3 @@
+Vtb_wireless_tx___024root__DepSet_hb4d2b4be__1.o: \
+ Vtb_wireless_tx___024root__DepSet_hb4d2b4be__1.cpp \
+ Vtb_wireless_tx__pch.h Vtb_wireless_tx___024root.h

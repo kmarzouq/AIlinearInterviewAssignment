@@ -87,7 +87,6 @@ VL_ATTR_COLD void Vtb_ai_engine_c___024root___eval_initial__TOP(Vtb_ai_engine_c_
     vlSelf->tb_ai_engine_c__DOT__dut__DOT__weights[0xdU] = 0U;
     vlSelf->tb_ai_engine_c__DOT__dut__DOT__weights[0xeU] = 0U;
     vlSelf->tb_ai_engine_c__DOT__dut__DOT__weights[0xfU] = 0U;
-    vlSelf->tb_ai_engine_c__DOT__dut__DOT__unnamedblk1__DOT__i = 0x10U;
     Vtb_ai_engine_c___024root____Vdpiimwrap_tb_ai_engine_c__DOT__dut__DOT__ai_reset_TOP();
 }
 
@@ -118,7 +117,7 @@ VL_ATTR_COLD void Vtb_ai_engine_c___024root___eval_settle(Vtb_ai_engine_c___024r
 #ifdef VL_DEBUG
             Vtb_ai_engine_c___024root___dump_triggers__stl(vlSelf);
 #endif
-            VL_FATAL_MT("ai_engine_c/tb/tb_ai_engine_c.sv", 15, "", "Settle region did not converge.");
+            VL_FATAL_MT("/mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/tb/tb_ai_engine_c.sv", 15, "", "Settle region did not converge.");
         }
         __VstlIterCount = ((IData)(1U) + __VstlIterCount);
         __VstlContinue = 0U;
@@ -272,22 +271,16 @@ VL_ATTR_COLD void Vtb_ai_engine_c___024root___ctor_var_reset(Vtb_ai_engine_c___0
     vlSelf->tb_ai_engine_c__DOT__g_osamp = VL_RAND_RESET_I(8);
     vlSelf->tb_ai_engine_c__DOT__g_oidx = VL_RAND_RESET_I(16);
     vlSelf->tb_ai_engine_c__DOT__wbytes.atDefault() = VL_RAND_RESET_I(8);
-    vlSelf->tb_ai_engine_c__DOT__id = VL_RAND_RESET_I(32);
     vlSelf->tb_ai_engine_c__DOT__s = VL_RAND_RESET_I(8);
-    vlSelf->tb_ai_engine_c__DOT__d = VL_RAND_RESET_I(8);
     vlSelf->tb_ai_engine_c__DOT__code = VL_RAND_RESET_I(8);
     vlSelf->tb_ai_engine_c__DOT__samp = VL_RAND_RESET_I(8);
     vlSelf->tb_ai_engine_c__DOT__idx = VL_RAND_RESET_I(16);
-    vlSelf->tb_ai_engine_c__DOT__i = 0;
-    vlSelf->tb_ai_engine_c__DOT__k = 0;
     vlSelf->tb_ai_engine_c__DOT__n = 0;
     vlSelf->tb_ai_engine_c__DOT__iter = 0;
-    vlSelf->tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__wv = VL_RAND_RESET_I(8);
     for (int __Vi0 = 0; __Vi0 < 16; ++__Vi0) {
         vlSelf->tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__wexp[__Vi0] = VL_RAND_RESET_I(8);
     }
     vlSelf->tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__wa.atDefault() = VL_RAND_RESET_I(8);
-    vlSelf->tb_ai_engine_c__DOT__unnamedblk1__DOT__t19__DOT__q = 0;
     vlSelf->tb_ai_engine_c__DOT__so__en0 = 0;
     for (int __Vi0 = 0; __Vi0 < 16; ++__Vi0) {
         vlSelf->tb_ai_engine_c__DOT__dut__DOT__weights[__Vi0] = VL_RAND_RESET_I(8);
@@ -323,26 +316,24 @@ VL_ATTR_COLD void Vtb_ai_engine_c___024root___ctor_var_reset(Vtb_ai_engine_c___0
     vlSelf->tb_ai_engine_c__DOT__dut__DOT__tx_cnt = VL_RAND_RESET_I(3);
     vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_oe = VL_RAND_RESET_I(1);
     vlSelf->tb_ai_engine_c__DOT__dut__DOT__so_bit = VL_RAND_RESET_I(1);
-    vlSelf->tb_ai_engine_c__DOT__dut__DOT__unnamedblk1__DOT__i = VL_RAND_RESET_I(32);
     vlSelf->tb_ai_engine_c__DOT__dut__DOT__unnamedblk2__DOT__nbytes = VL_RAND_RESET_I(16);
     vlSelf->tb_ai_engine_c__DOT__dut__DOT__unnamedblk2__DOT__datasum = VL_RAND_RESET_I(8);
     vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__120__mosi = VL_RAND_RESET_I(8);
-    vlSelf->__Vtask_tb_ai_engine_c__DOT__ai_push__219__s = VL_RAND_RESET_I(8);
+    vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__222__mosi = VL_RAND_RESET_I(8);
     vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__292__mosi = VL_RAND_RESET_I(8);
     vlSelf->__Vtask_tb_ai_engine_c__DOT__load_weights__481__mode = 0;
-    vlSelf->__Vtask_tb_ai_engine_c__DOT__ai_wrcfg__482__a = VL_RAND_RESET_I(3);
     vlSelf->__Vtask_tb_ai_engine_c__DOT__ai_wrcfg__482__d = VL_RAND_RESET_I(8);
+    vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__485__mosi = VL_RAND_RESET_I(8);
     vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__561__mosi = VL_RAND_RESET_I(8);
     vlSelf->__Vtask_tb_ai_engine_c__DOT__ai_push__628__s = VL_RAND_RESET_I(8);
+    vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__630__mosi = VL_RAND_RESET_I(8);
     vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__706__mosi = VL_RAND_RESET_I(8);
-    vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__764__mosi = VL_RAND_RESET_I(8);
-    vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__782__mosi = VL_RAND_RESET_I(8);
+    vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__765__mosi = VL_RAND_RESET_I(8);
+    vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__765__miso = VL_RAND_RESET_I(8);
+    vlSelf->__Vtask_tb_ai_engine_c__DOT__ai_read_coeff__778__a = VL_RAND_RESET_I(4);
+    vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__780__mosi = VL_RAND_RESET_I(8);
     vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__782__miso = VL_RAND_RESET_I(8);
-    vlSelf->__Vtask_tb_ai_engine_c__DOT__ai_read_coeff__791__a = VL_RAND_RESET_I(4);
     vlSelf->__Vtask_tb_ai_engine_c__DOT__xfer__795__miso = VL_RAND_RESET_I(8);
     vlSelf->__Vtrigprevexpr___TOP__tb_ai_engine_c__DOT__cs_n__0 = VL_RAND_RESET_I(1);
     vlSelf->__Vtrigprevexpr___TOP__tb_ai_engine_c__DOT__sck__0 = VL_RAND_RESET_I(1);
-    for (int __Vi0 = 0; __Vi0 < 8; ++__Vi0) {
-        vlSelf->__Vm_traceActivity[__Vi0] = 0;
-    }
 }

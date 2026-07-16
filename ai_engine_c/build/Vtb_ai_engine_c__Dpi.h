@@ -16,21 +16,21 @@ extern "C" {
 
 
     // DPI IMPORTS
-    // DPI import at ai_engine_c/rtl/ai_engine_spi.sv:52:34
+    // DPI import at /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/rtl/ai_engine_spi.sv:52:34
     extern void ai_clear();
-    // DPI import at ai_engine_c/rtl/ai_engine_spi.sv:46:34
+    // DPI import at /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/rtl/ai_engine_spi.sv:46:34
     extern void ai_coeff(int idx, int val);
-    // DPI import at ai_engine_c/rtl/ai_engine_spi.sv:50:34
+    // DPI import at /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/rtl/ai_engine_spi.sv:50:34
     extern int ai_cycles();
-    // DPI import at ai_engine_c/rtl/ai_engine_spi.sv:49:34
+    // DPI import at /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/rtl/ai_engine_spi.sv:49:34
     extern int ai_push(int val);
-    // DPI import at ai_engine_c/rtl/ai_engine_spi.sv:45:34
+    // DPI import at /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/rtl/ai_engine_spi.sv:45:34
     extern void ai_reset();
-    // DPI import at ai_engine_c/rtl/ai_engine_spi.sv:51:34
+    // DPI import at /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/rtl/ai_engine_spi.sv:51:34
     extern int ai_result();
-    // DPI import at ai_engine_c/rtl/ai_engine_spi.sv:48:34
+    // DPI import at /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/rtl/ai_engine_spi.sv:48:34
     extern void ai_run(int on);
-    // DPI import at ai_engine_c/rtl/ai_engine_spi.sv:47:34
+    // DPI import at /mnt/c/Users/School/Documents/PersonalProj/AIlinearInterviewAssignment/ai_engine_c/rtl/ai_engine_spi.sv:47:34
     extern void ai_thresh(int val);
 
 #ifdef __cplusplus

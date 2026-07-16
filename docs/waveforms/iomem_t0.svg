@@ -1,43 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="878" height="290" viewBox="0 0 878 290" font-family="ui-monospace,Menlo,Consolas,monospace">
-<rect x="0" y="0" width="878" height="290" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="878" height="206" viewBox="0 0 878 206" font-family="ui-monospace,Menlo,Consolas,monospace">
+<rect x="0" y="0" width="878" height="206" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="14" y="26" font-size="14" font-weight="700" fill="#1f2328">iomem_test (Verilator) — SPI RX byte flips A1->5E: BYPASS</text>
 <text x="864" y="26" font-size="11" fill="#57606a" text-anchor="end">window 105235..105415 ns</text>
-<line x1="502.0" y1="38" x2="502.0" y2="270" stroke="#cf222e" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="502.0" y1="38" x2="502.0" y2="186" stroke="#cf222e" stroke-width="1.5" stroke-dasharray="4 3"/>
 <text x="502.0" y="34" font-size="10" fill="#cf222e" text-anchor="middle">fault @105325ns</text>
 <text x="132" y="65.0" font-size="12" fill="#1f2328" text-anchor="end">clk</text>
 <line x1="142" y1="82.0" x2="862" y2="82.0" stroke="#eaeef2"/>
 <polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,51.0 162.0,51.0 162.0,71.0 182.0,71.0 182.0,51.0 202.0,51.0 202.0,71.0 222.0,71.0 222.0,51.0 242.0,51.0 242.0,71.0 262.0,71.0 262.0,51.0 282.0,51.0 282.0,71.0 302.0,71.0 302.0,51.0 322.0,51.0 322.0,71.0 342.0,71.0 342.0,51.0 362.0,51.0 362.0,71.0 382.0,71.0 382.0,51.0 402.0,51.0 402.0,71.0 422.0,71.0 422.0,51.0 442.0,51.0 442.0,71.0 462.0,71.0 462.0,51.0 482.0,51.0 482.0,71.0 502.0,71.0 502.0,51.0 522.0,51.0 522.0,71.0 542.0,71.0 542.0,51.0 562.0,51.0 562.0,71.0 582.0,71.0 582.0,51.0 602.0,51.0 602.0,71.0 622.0,71.0 622.0,51.0 642.0,51.0 642.0,71.0 662.0,71.0 662.0,51.0 682.0,51.0 682.0,71.0 702.0,71.0 702.0,51.0 722.0,51.0 722.0,71.0 742.0,71.0 742.0,51.0 762.0,51.0 762.0,71.0 782.0,71.0 782.0,51.0 802.0,51.0 802.0,71.0 822.0,71.0 822.0,51.0 842.0,51.0 842.0,71.0 862.0,71.0 862.0,51.0 862.0,51.0"/>
-<text x="132" y="107.0" font-size="12" fill="#1f2328" text-anchor="end">resetn</text>
+<text x="132" y="107.0" font-size="12" fill="#1f2328" text-anchor="end">inj_pulse</text>
 <line x1="142" y1="124.0" x2="862" y2="124.0" stroke="#eaeef2"/>
-<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,93.0 862.0,93.0"/>
-<text x="132" y="149.0" font-size="12" fill="#1f2328" text-anchor="end">inj_pulse</text>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,113.0 502.0,113.0 502.0,93.0 542.0,93.0 542.0,113.0 862.0,113.0"/>
+<text x="132" y="149.0" font-size="12" fill="#1f2328" text-anchor="end">spi_rxreg</text>
 <line x1="142" y1="166.0" x2="862" y2="166.0" stroke="#eaeef2"/>
-<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,155.0 502.0,155.0 502.0,135.0 542.0,135.0 542.0,155.0 862.0,155.0"/>
-<text x="132" y="191.0" font-size="12" fill="#1f2328" text-anchor="end">cpu_trap</text>
-<line x1="142" y1="208.0" x2="862" y2="208.0" stroke="#eaeef2"/>
-<polyline fill="none" stroke="#0969da" stroke-width="2" points="142.0,197.0 862.0,197.0"/>
-<text x="132" y="233.0" font-size="12" fill="#1f2328" text-anchor="end">spi_rxreg</text>
-<line x1="142" y1="250.0" x2="862" y2="250.0" stroke="#eaeef2"/>
-<line x1="142" y1="219.0" x2="862" y2="219.0" stroke="#8c959f" stroke-width="1.2"/>
-<line x1="142" y1="239.0" x2="862" y2="239.0" stroke="#8c959f" stroke-width="1.2"/>
-<text x="162.0" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">A8</text>
-<path d="M178.0 219.0 L186.0 239.0 M178.0 239.0 L186.0 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
-<text x="342.0" y="233.0" font-size="12" fill="#1f2328" text-anchor="middle">50</text>
-<path d="M498.0 219.0 L506.0 239.0 M498.0 239.0 L506.0 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
-<text x="522.0" y="233.0" font-size="12" fill="#cf222e" text-anchor="middle">A1</text>
-<path d="M538.0 219.0 L546.0 239.0 M538.0 239.0 L546.0 219.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
-<text x="702.0" y="233.0" font-size="12" fill="#cf222e" text-anchor="middle">5E</text>
-<line x1="142.0" y1="266" x2="142.0" y2="271" stroke="#d0d7de"/>
-<text x="142.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">105235</text>
-<line x1="286.0" y1="266" x2="286.0" y2="271" stroke="#d0d7de"/>
-<text x="286.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">105271</text>
-<line x1="430.0" y1="266" x2="430.0" y2="271" stroke="#d0d7de"/>
-<text x="430.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">105307</text>
-<line x1="574.0" y1="266" x2="574.0" y2="271" stroke="#d0d7de"/>
-<text x="574.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">105343</text>
-<line x1="718.0" y1="266" x2="718.0" y2="271" stroke="#d0d7de"/>
-<text x="718.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">105379</text>
-<line x1="862.0" y1="266" x2="862.0" y2="271" stroke="#d0d7de"/>
-<text x="862.0" y="282" font-size="10" fill="#57606a" text-anchor="middle">105415</text>
-<text x="858" y="282" font-size="10" fill="#57606a">ns</text>
+<line x1="142" y1="135.0" x2="862" y2="135.0" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="142" y1="155.0" x2="862" y2="155.0" stroke="#8c959f" stroke-width="1.2"/>
+<text x="162.0" y="149.0" font-size="12" fill="#1f2328" text-anchor="middle">A8</text>
+<path d="M178.0 135.0 L186.0 155.0 M178.0 155.0 L186.0 135.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="342.0" y="149.0" font-size="12" fill="#1f2328" text-anchor="middle">50</text>
+<path d="M498.0 135.0 L506.0 155.0 M498.0 155.0 L506.0 135.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="522.0" y="149.0" font-size="12" fill="#cf222e" text-anchor="middle">A1</text>
+<path d="M538.0 135.0 L546.0 155.0 M538.0 155.0 L546.0 135.0" stroke="#cf222e" stroke-width="1.4" fill="none"/>
+<text x="702.0" y="149.0" font-size="12" fill="#cf222e" text-anchor="middle">5E</text>
+<line x1="142.0" y1="182" x2="142.0" y2="187" stroke="#d0d7de"/>
+<text x="142.0" y="198" font-size="10" fill="#57606a" text-anchor="middle">105235</text>
+<line x1="286.0" y1="182" x2="286.0" y2="187" stroke="#d0d7de"/>
+<text x="286.0" y="198" font-size="10" fill="#57606a" text-anchor="middle">105271</text>
+<line x1="430.0" y1="182" x2="430.0" y2="187" stroke="#d0d7de"/>
+<text x="430.0" y="198" font-size="10" fill="#57606a" text-anchor="middle">105307</text>
+<line x1="574.0" y1="182" x2="574.0" y2="187" stroke="#d0d7de"/>
+<text x="574.0" y="198" font-size="10" fill="#57606a" text-anchor="middle">105343</text>
+<line x1="718.0" y1="182" x2="718.0" y2="187" stroke="#d0d7de"/>
+<text x="718.0" y="198" font-size="10" fill="#57606a" text-anchor="middle">105379</text>
+<line x1="862.0" y1="182" x2="862.0" y2="187" stroke="#d0d7de"/>
+<text x="862.0" y="198" font-size="10" fill="#57606a" text-anchor="middle">105415</text>
+<text x="858" y="198" font-size="10" fill="#57606a">ns</text>
 </svg>

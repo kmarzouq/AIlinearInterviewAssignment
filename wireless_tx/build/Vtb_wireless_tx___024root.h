@@ -24,9 +24,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_wireless_tx___024root final : public Veri
         CData/*0:0*/ tb_wireless_tx__DOT__irq;
         CData/*0:0*/ tb_wireless_tx__DOT__TSEL;
         CData/*7:0*/ tb_wireless_tx__DOT__s;
-        CData/*7:0*/ tb_wireless_tx__DOT__d;
         CData/*7:0*/ tb_wireless_tx__DOT__rc;
-        CData/*7:0*/ tb_wireless_tx__DOT__aircnt;
         CData/*0:0*/ tb_wireless_tx__DOT__unnamedblk1__DOT__good;
         CData/*0:0*/ tb_wireless_tx__DOT__so__en0;
         CData/*0:0*/ tb_wireless_tx__DOT__dut__DOT__f_done;
@@ -69,7 +67,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_wireless_tx___024root final : public Veri
         IData/*31:0*/ tb_wireless_tx__DOT__errors;
         IData/*31:0*/ tb_wireless_tx__DOT__checks;
         IData/*31:0*/ tb_wireless_tx__DOT__t_prev;
-        IData/*31:0*/ tb_wireless_tx__DOT__id;
         IData/*31:0*/ tb_wireless_tx__DOT__i;
         IData/*31:0*/ tb_wireless_tx__DOT__k;
         IData/*31:0*/ tb_wireless_tx__DOT__unnamedblk1__DOT__len;
@@ -77,16 +74,15 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_wireless_tx___024root final : public Veri
         IData/*31:0*/ tb_wireless_tx__DOT__dut__DOT__fifo_count;
         IData/*31:0*/ tb_wireless_tx__DOT__dut__DOT__air_count;
         IData/*31:0*/ tb_wireless_tx__DOT__dut__DOT__pcount;
-        IData/*31:0*/ tb_wireless_tx__DOT__dut__DOT__unnamedblk1__DOT__i;
         IData/*31:0*/ tb_wireless_tx__DOT__dut__DOT__unnamedblk2__DOT__i;
         IData/*31:0*/ tb_wireless_tx__DOT__dut__DOT__unnamedblk2__DOT__nbytes;
         IData/*31:0*/ tb_wireless_tx__DOT__dut__DOT__unnamedblk2__DOT__slot;
-    };
-    struct {
         IData/*31:0*/ tb_wireless_tx__DOT__dut__DOT__unnamedblk3__DOT__i;
         IData/*31:0*/ __Vtask_tb_wireless_tx__DOT__wtx_wait_idle__101__guard;
         IData/*31:0*/ __Vtask_tb_wireless_tx__DOT__wtx_wait_idle__465__guard;
         IData/*31:0*/ __VactIterCount;
+    };
+    struct {
         VlUnpacked<VlUnpacked<CData/*7:0*/, 32>, 256> tb_wireless_tx__DOT__g_air_pl;
         VlUnpacked<IData/*31:0*/, 256> tb_wireless_tx__DOT__g_air_ln;
         VlUnpacked<CData/*7:0*/, 8> tb_wireless_tx__DOT__dut__DOT__cfg;
@@ -96,14 +92,12 @@ class alignas(VL_CACHE_LINE_BYTES) Vtb_wireless_tx___024root final : public Veri
         VlUnpacked<CData/*7:0*/, 256> tb_wireless_tx__DOT__dut__DOT__air_ln;
         VlUnpacked<CData/*7:0*/, 33> tb_wireless_tx__DOT__dut__DOT__pbuf;
         VlUnpacked<CData/*7:0*/, 8> tb_wireless_tx__DOT__dut__DOT__obuf;
-        VlUnpacked<CData/*0:0*/, 4> __Vm_traceActivity;
     };
     VlQueue<CData/*7:0*/> tb_wireless_tx__DOT__pl;
     VlQueue<CData/*7:0*/> tb_wireless_tx__DOT__unnamedblk2__DOT__empty;
     VlQueue<CData/*7:0*/> __Vtask_tb_wireless_tx__DOT__wtx_write_packet__573__pl;
     std::string tb_wireless_tx__DOT__t_name;
     std::string tb_wireless_tx__DOT__TESTFILT;
-    double tb_wireless_tx__DOT__t0;
     double tb_wireless_tx__DOT__tdur;
     std::string tb_wireless_tx__DOT__vcd_path;
     VlDelayScheduler __VdlySched;

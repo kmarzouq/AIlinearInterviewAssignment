@@ -34,6 +34,7 @@ module tb_afe;
         .ready(ready), .rdata(rdata), .irq(irq));
 
     integer checks = 0, errors = 0;
+    integer cur_test = 0;               // scenario number, traced -> per-test waveform windows
     string TESTFILT = "";               // +test=<id> (e.g. T1) runs only that test
     function automatic bit tmatch(input string nm);
         if (TESTFILT == "") return 1'b1;
@@ -85,10 +86,12 @@ module tb_afe;
 
         $display("============== AFE (afe_stream) verification ==============");
 
+        cur_test = 1;   // T1
         // T1: before enable, no IRQ fires
         repeat (PERIOD+50) @(posedge clk);
         check(irq_pulses==0, "T1 no IRQ before streaming enabled");
 
+        cur_test = 2;   // T2+T3 (one window covers both)
         // T2: enable + read the full sequence, checking values + PERIOD timing
         io_write(AFE_CTRL, 32'd1);
         t_prev = $realtime;
@@ -103,6 +106,7 @@ module tb_afe;
                   $sformatf("T2 sample %0d exp %02h got %02h", s, expect_seq[s], v[7:0]));
         end
 
+        cur_test = 4;   // T4
         // T4: after NSAMP samples, streaming stops (no further IRQ)
         begin : stopcheck
             integer p0; p0 = irq_pulses;
@@ -110,6 +114,7 @@ module tb_afe;
             check(irq_pulses==p0, "T4 IRQ fired after NSAMP samples emitted");
         end
 
+        cur_test = 5;   // T5
         // T5: IRQ was always a clean 1-cycle pulse (never a held level)
         check(irq_pulses==NSAMP, $sformatf("T5 pulse count exp %0d got %0d", NSAMP, irq_pulses));
         check(irq_wide==0, "T5 IRQ held high >1 cycle (would double-latch)");
