@@ -89,7 +89,9 @@ def head(slide, title, kicker=None):
     bar(slide)
     tf = _tb(slide, Inches(0.55), Inches(0.28), SW - Inches(1.1), Inches(0.9))
     if kicker:
-        p = tf.paragraphs[0]; p.text = kicker.upper()
+        # a path/filename kicker keeps its case; a label kicker is upper-cased
+        looks_like_path = ('/' in kicker) or ('.' in kicker)
+        p = tf.paragraphs[0]; p.text = kicker if looks_like_path else kicker.upper()
         p.font.size = Pt(10.5); p.font.bold = True; p.font.color.rgb = BLUE
         p = tf.add_paragraph()
     else:
@@ -187,11 +189,11 @@ notes(prs.slides[-1], "TIMING: 20-30 min total. Keep the primary objective visib
 s = prs.slides.add_slide(BLANK); head(s, "Agenda", "roadmap")
 table(s, [["#", "Topic", "What you will see", "min"],
           ["1", "PicoSoC evaluation & customization", "Keep / disable / add, with the reasoning", "5"],
-          ["2", "System block diagram", "All 5 blocks, buses, data flows", "2"],
-          ["3", "Verification strategy (primary)", "4-layer architecture, plan, test matrix, FSMs", "8"],
-          ["4", "Test software (primary)", "BFMs, golden models, random, fault injection, coverage", "8"],
-          ["5", "Results, coverage & traceability", "2,211 checks, bugs found, honest gaps", "4"],
-          ["6", "Assumptions & pre-qualification questions", "What I assumed, what I'd ask you", "3"]],
+          ["2", "System block diagram + block implementation", "All 5 blocks, buses, data flows; how each block is built + its interfaces", "6"],
+          ["3", "Verification strategy (primary)", "4-layer architecture, plan, test matrix, FSMs", "7"],
+          ["4", "Test software (primary)", "BFMs, golden models, random, fault injection, coverage", "7"],
+          ["5", "Results, coverage & traceability", "2,211 checks, MEASURED coverage, bugs found", "3"],
+          ["6", "Assumptions & pre-qualification questions", "What I assumed, what I'd ask you", "2"]],
       y=Inches(1.6), fs=13, widths=[0.5,4,7,1])
 callout(s, "**Primary objective:** not firmware, not the AI algorithm, not the AFE — **how do I prove the "
            "PicoSoC can reliably control this traffic under every realistic condition?**")
@@ -393,6 +395,116 @@ callout(s, "Every IRQ is ANDed with `resetn` — a reset-time **X** on a BFM out
            "interrupt. **Real bug, found by this bench.**", color=RED)
 notes(prs.slides[-1], "Interfaces are all named here. Mention the resetn-gating bug briefly - it is a good example "
       "of the kind of defect that only shows up when you actually run the thing.")
+
+
+# ============ 2b. HOW EACH BLOCK IS IMPLEMENTED ============
+section("SECTION 2b", "How Each Block Is Implemented", "Design decisions + every interface, block by block")
+
+# ---- EEPROM
+s = prs.slides.add_slide(BLANK); head(s, "SPI EEPROM (Microchip 25LCxxx) — implementation", "eeprom_model/rtl/spi_eeprom_25lcxx.sv")
+bullets(s, [
+    "**Self-authored from the DS22040A datasheet** — no open-source *Verilog* model of this part exists (only C/Rust drivers), so I wrote one and verified it against the datasheet clause by clause.",
+    "**Behavioural model of the 25AA/25LC family** (defaults = 25LC256: 32 KB, 64-byte page, 16-bit address, SPI mode 0/3, MSB-first), parameterised by `INIT_FILE` / `TWC` / `TIMING_CHECKS`.",
+    "**Implements the parts that bite firmware:** full instruction set (`READ 03` `WRITE 02` `WREN 06` `WRDI 04` `RDSR 05` `WRSR 01`), status `{WPEN,-,-,-,BP1,BP0,WEL,WIP}`, the write-enable latch, a **self-timed Twc write cycle** (WIP held, array unreadable, only RDSR serviced), page-write **wrap + overwrite**, block protection, the `HOLD` pause, `WPEN`+WP̅, and AC-timing checkers.",
+    "**Why it matters:** real `Twc` is **5 ms** — enormous next to a real-time sensor stream. That single number is the reason the system needs a priority path for the AFE.",
+], size=13)
+table(s, [["Interface", "Port", "Dir", "Wired to"],
+          ["SPI clock", "sck", "in", "shared SCK (mode 0/3)"],
+          ["SPI data-in", "si", "in", "shared MOSI — commands + write data, latched on SCK rise"],
+          ["SPI data-out", "so", "out", "shared MISO — data on SCK fall; Hi-Z when deselected"],
+          ["Chip select", "cs_n", "in", "csb[0] from the SPI master (active low)"],
+          ["Write protect / Hold", "wp_n / hold_n", "in", "tied 1 at top level (HOLD exercised in T11)"],
+          ["Timing errors", "timing_err_count", "out", "bench-only observability (tec)"]],
+      y=Inches(4.35), fs=10.5, widths=[1.8,1.8,0.7,7.8])
+notes(s, "Point out I had to WRITE this model - that is the bulk of the L1 work. The Twc number is the "
+         "single most consequential fact in the whole system design.")
+
+# ---- AI engine
+s = prs.slides.add_slide(BLANK); head(s, "AI Processing Engine — implementation", "ai_engine_c/ — SV wrapper over a C brain (DPI-C)")
+bullets(s, [
+    "**A SystemVerilog SPI wrapper over a real C program.** The SV owns the control plane (framing, status, coefficient len+checksum validation, the IRQ line) **and an on-chip weight register file**; the C runs the detector. They meet over **DPI-C**.",
+    "**The detector** ([c/ai_detect.h](ai_engine_c/c/ai_detect.h)): a 16-tap matched filter, `score[n] = Σ w[k]·(x[n−k]−64)`, fault when `(score>>5) ≥ THRESH`. The weights are an impact template that correlates with bearing-fault impacts.",
+    "**Weights live in RTL registers, not just in C.** `LOAD_COEFF 0x10` writes 16 taps into `weights[0:15]`; **`READ_COEFF 0x11`** reads them back; reset clears them (proved by T19). The C keeps a synced copy only as its compute working set.",
+    "**Result latency is the REAL compute cost.** On the tripping sample the C times its own computation with the host cycle counter (`__rdtsc`) and the wrapper delays ANOMALY/result/IRQ by *that many* pico clocks — measured live, ~50–300, not a magic constant.",
+    "**The golden shares this exact header**, so the offline cross-check is identical by construction — that is what closes the loop at L3.",
+], size=12.5)
+table(s, [["Interface", "Port", "Dir", "Wired to"],
+          ["SPI clock / data-in / data-out", "sck / si / so", "in/in/out", "shared SCK / MOSI / MISO (Hi-Z when deselected)"],
+          ["Chip select", "cs_n", "in", "csb[1]"],
+          ["Interrupt", "irq", "out", "irq_6 (ANDed with resetn) — anomaly / status"]],
+      y=Inches(5.05), fs=10.5, widths=[2.6,1.9,1.0,6.6])
+notes(s, "Stress: I did NOT design an AI algorithm - I built a DETERMINISTIC detector so a golden model can "
+         "predict the engine exactly. Deterministic is the whole point; a clever model would be unverifiable.")
+
+# ---- Wireless
+s = prs.slides.add_slide(BLANK); head(s, "Wireless Transmitter — implementation", "wireless_tx/rtl/wireless_tx_spi.sv")
+bullets(s, [
+    "**Models the control plane the traffic controller must survive**, not the radio: the internals of the RF link are out of scope, but every way it can *fail the CPU* is in scope.",
+    "**`WRITE_PKT 0x40 [len][payload][crc8]`** with length + CRC validation; a **bounded transmit FIFO** (depth 4) with overflow backpressure; a self-timed **`T_AIR`** airtime (BUSY while in flight); a **fault/link-down** mode that NAKs; a maskable **IRQ** on completion/error; and a **far-end “air” capture** that is the scoreboard.",
+    "**`TX_HOLD`** lets the bench fill the FIFO deterministically so overflow is a *test*, not a race.",
+    "**Status byte:** `IDLE BUSY DONE ERR` + FIFO count in `[7:4]` — so firmware can see occupancy, which T15 verifies.",
+], size=13)
+table(s, [["Interface", "Port", "Dir", "Wired to"],
+          ["SPI clock / data-in / data-out", "sck / si / so", "in/in/out", "shared SCK / MOSI / MISO (Hi-Z when deselected)"],
+          ["Chip select", "cs_n", "in", "csb[2]"],
+          ["Interrupt", "irq", "out", "irq_7 (ANDed with resetn) — DONE / ERR"]],
+      y=Inches(4.6), fs=10.5, widths=[2.6,1.9,1.0,6.6])
+notes(s, "The design question here: what can a radio do to a traffic controller? Drop the link, fill its queue, "
+         "corrupt a packet, or go quiet. Each is modelled and each is tested.")
+
+# ---- AFE
+s = prs.slides.add_slide(BLANK); head(s, "Analog Front End — implementation", "system/rtl/afe_stream.v + tools/gen_afe_samples.py")
+bullets(s, [
+    "**Memory-mapped `iomem` peripheral (0x04) — deliberately NOT an SPI slave.** The assignment requires the AFE have **priority**; on the shared bus it would queue behind a 5 ms EEPROM write. Priority means a private port + an interrupt.",
+    "**A 1-cycle `irq_5` pulse per sample** — edge-latched, never a held level. (A held level double-latched samples: a real bug this bench caught.)",
+    "**Reading `DATA` returns the sample, clears the IRQ, and advances** — one read = one sample, no handshake to get wrong.",
+    "**File-driven with realistic data:** samples come from `samples.csv`, a synthetic-but-physically-grounded bearing-fault capture (normal machinery vibration, then an impulse train; anomaly = first impact `0x8E` at index 35). The standalone bench runs with no CSV and uses a 6-sample fallback.",
+], size=13)
+table(s, [["Interface", "Port", "Dir", "Wired to"],
+          ["Clock / reset", "clk, resetn", "in", "system clock / reset"],
+          ["iomem select", "sel", "in", "sel_afe (addr[31:24] == 0x04)"],
+          ["iomem request", "iomem_addr, iomem_wstrb, iomem_wdata", "in", "iomem bus (addr[2] selects DATA / CTRL)"],
+          ["iomem response", "ready, rdata[31:0]", "out", "iomem → CPU (DATA read returns sample + advances)"],
+          ["Interrupt", "irq", "out", "irq_5 (ANDed with resetn) — 1-cycle pulse per sample (PRIORITY)"]],
+      y=Inches(4.35), fs=10.5, widths=[1.9,3.3,0.7,6.2])
+notes(s, "This slide carries the single most important wiring decision in the design: the AFE is off the SPI bus "
+         "BECAUSE it needs priority. If a reviewer challenges one thing, it will be this - the answer is the 5ms Twc.")
+
+# ---- SPI master
+s = prs.slides.add_slide(BLANK); head(s, "SPI master — implementation", "system/rtl/spi_master.v  (ADDED hardware)")
+bullets(s, [
+    "**Why it exists:** PicoSoC's only SPI is `spimemio` — a QSPI-**flash XIP** controller with **one** chip-select. We have **three** slaves needing independent CS and arbitrary framing. It can bit-bang, but it is the wrong tool.",
+    "**Mode-0, 4 chip-selects, memory-mapped on `iomem` @ 0x03.** `CS` at +0, `XFER` at +4.",
+    "**A write to XFER runs one 8-bit transfer and STALLS the CPU until it completes** — one store = one byte, no polling loop. This is why wait-states are real and measurable with `RDCYCLE` (coverage scenario 1).",
+    "**Carries `bus_req`/`bus_gnt` for multi-master arbitration** (next slide). In the single-master system `bus_gnt` is tied 1, so that path is inert and behaviour is identical to a plain master — verified.",
+], size=13)
+table(s, [["Interface", "Port", "Dir", "Wired to"],
+          ["Clock / reset", "clk, resetn", "in", "system clock / reset"],
+          ["iomem select / request", "sel, iomem_addr, iomem_wstrb, iomem_wdata", "in", "sel_spi (0x03); +0 = CS, +4 = XFER"],
+          ["iomem response", "ready, rdata[31:0]", "out", "iomem → CPU (ready held low = wait-states)"],
+          ["SPI out", "sck, mosi, csb[3:0]", "out", "shared SCK / MOSI; EEPROM csb[0], AI csb[1], wireless csb[2]"],
+          ["SPI in", "miso", "in", "shared MISO ← the selected slave"],
+          ["Arbitration", "bus_req / bus_gnt", "out/in", "spi_arbiter (tie gnt=1 when single-master)"]],
+      y=Inches(4.35), fs=10.5, widths=[1.9,3.5,0.8,6.0])
+notes(s, "The stall is a feature, not a limitation: it makes the CPU cost of a byte visible and measurable, "
+         "which is exactly what the wait-state scenario needs.")
+
+# ---- arbiter + boot ROM
+s = prs.slides.add_slide(BLANK); head(s, "SPI arbiter + Boot ROM — implementation", "spi_arbiter.v · bootrom.v  (ADDED hardware)")
+bullets(s, [
+    "**SPI arbiter — why the SPI master was redesigned.** A single-master bus cannot *have* contention, so testing it needed real hardware: the master gained `bus_req`/`bus_gnt`, and the arbiter grants the bus with a **locking-priority** policy — lowest-index requester wins when free, and the grant **locks** to it until it drops `bus_req`, so a frame is never pre-empted half-way. The granted master's `{sck,mosi,csb}` are muxed onto the bus and `miso` fanned back, so **at most one master ever drives it — by construction** (`gnt` is one-hot-or-zero). Contention becomes a **bounded wait-state**, not a collision.",
+    "**Boot ROM — why it exists.** PicoSoC has **no boot ROM** and boots XIP from flash; this system has **no flash** and volatile RAM. So the first stage needs a fixed, non-volatile home: a small read-only `iomem` peripheral at 0x06 holding a **stub**, with `PROGADDR_RESET = 0x0600_0000`. The stub does one sequential EEPROM `READ` of `[len][app]`, copies it into RAM, and jumps. After boot: instructions from fast **RAM**, data over **SPI** — two non-competing paths from one device.",
+    "**Boot ROM verification is transitive, deliberately.** Reaching system step 1 (`ID = A1E00001`) is only possible if the stub was fetched from ROM, ran, read the app out of the EEPROM and jumped to it. A dedicated ROM bench would prove *less* than the system run already does.",
+], size=12.5)
+table(s, [["Block", "Interface", "Port", "Dir", "Notes"],
+          ["Arbiter", "Master handshakes", "m0_req/m0_gnt, m1_req/m1_gnt", "in/out", "m0 has priority"],
+          ["Arbiter", "Per-master SPI", "mN_sck, mN_mosi, mN_csb / mN_miso", "in / out", "muxed to the bus when granted"],
+          ["Arbiter", "Shared bus", "bus_sck, bus_mosi, bus_csb / bus_miso", "out / in", "to EEPROM + AI + wireless"],
+          ["Arbiter", "Observability", "lock_o[1:0]", "out", "one-hot owner; 00 = free"],
+          ["Boot ROM", "iomem", "sel, iomem_addr / ready, rdata", "in / out", "sel_boot (0x06), word-addressed, read-only"]],
+      y=Inches(5.0), fs=10, widths=[1.2,2.1,4.0,1.0,4.0])
+notes(s, "Two additions, one theme: each one exists because reading the PicoSoC RTL showed a specific gap for THIS "
+         "application. Neither required forking picosoc.v.")
 
 # =========================== 3. VERIFICATION STRATEGY ===========================
 section("SECTION 3", "Verification Strategy", "PRIMARY FOCUS · architecture · plan · test matrix · state machines")
@@ -674,7 +786,8 @@ table(s, [["#", "Assumption", "Why / impact if wrong"],
           ["4", "The detector: 16-tap matched filter, score>>5 ≥ THRESH", "Deliberately DETERMINISTIC so a golden model can predict the engine exactly. Real iADE coefficients change the numbers, not the method."],
           ["5", "One 25LC256-class EEPROM holds firmware image + weights; no flash in the system", "Drives the boot-ROM decision. If a flash exists, XIP boot returns and the boot ROM can go."],
           ["6", "Twc = 5 ms max; SPI ≤ 10 MHz (25LC256 class)", "Scaled down in sim for runtime; the ratio (Twc vs sample period) is what the tests actually exercise."],
-          ["7", "Sample rate/width and the anomaly-latency budget are not yet specified", "I measured latency instead of asserting a limit — see question 1."]],
+          ["7", "Sample rate/width and the anomaly-latency budget are not yet specified", "I measured latency instead of asserting a limit — see question 1."],
+          ["8", "Simulation-only environment: BFMs stand in for silicon; sim_ctrl is a simulation-only peripheral", "The SPI-master BFM has a physical twin (FT232H), so the same vectors could run on a bench. sim_ctrl would be compiled out of a real build."]],
       y=Inches(1.5), fs=10, widths=[0.4,4.4,8.0])
 notes(prs.slides[-1], "Assumption 1 is the one I would lead with - I originally guessed 'three wires = half-duplex' and "
       "the datasheet corrected me. Showing that I checked, and changed my mind based on evidence, is the point.")
@@ -688,8 +801,10 @@ table(s, [["#", "Question", "Why it changes the verification"],
           ["5", "What is the **power/clock budget**, and will there be clock gating or a PMU?", "Would turn the ◐ power-management row into a real verification target."],
           ["6", "What are the **environmental and safety requirements** (temperature, EMI, functional-safety level)?", "Decides how far the fault-injection work must go, and whether fail-closed + redundancy become mandatory."],
           ["7", "Is **hardware-in-the-loop** in scope for qualification (e.g. FT232H as a bench SPI master, real MEMS data)?", "My SPI-master BFM has a physical twin; the same test vectors could run against real silicon."],
-          ["8", "What is the **brown-out / reset** specification, and is there an external supervisor?", "I inject a dip and recover; the real threshold and hold-time should be qualification limits."]],
-      y=Inches(1.45), fs=10, widths=[0.4,6.0,6.4])
+          ["8", "What is the brown-out / reset specification, and is there an external supervisor?", "I inject a dip and recover; the real threshold and hold-time should be qualification limits."],
+          ["9", "Is the anomaly verdict SAFETY-RELEVANT — does a missed or false anomaly carry a cost?", "Determines whether the fail-open verdict found by the fault-injection work is a blocker or an accepted risk."],
+          ["10", "Which PicoSoC configuration ships — is ENABLE_REGS_16_31=0 (RV32E) acceptable for the area saving?", "I proved the firmware is 16-register-clean; the decision is yours, and it changes what gets qualified."]],
+      y=Inches(1.45), fs=9, widths=[0.4,6.0,6.4])
 notes(prs.slides[-1], "This slide shows engineering judgement more than any other. Question 1 is the one I would press: "
       "without a latency budget, 'reliable' is not falsifiable. Say that plainly.")
 
@@ -714,12 +829,12 @@ table(s, [["Deliverable (as requested)", "Where"],
           ["System block diagrams", "Section 2 · README §2 · docs/system_spi_wiring.html"],
           ["Verification architecture", "Section 3 · README §3 · docs/verification_architecture.html"],
           ["Verification plan + test matrix", "Section 3 · README §5 (per-test tables: what it hunts / how / expected)"],
-          ["State-machine diagrams", "Section 3 · README (mermaid)"],
+          ["State-machine diagrams", "Section 3 · README §10 — 5 mermaid state diagrams (EEPROM / AI / wireless / SPI master / firmware)"],
           ["Source code", "eeprom_model/ ai_engine_c/ wireless_tx/ system/ contention_test/ coverage_test/ soc/ tools/"],
           ["Simulation results", "93 waveforms (docs/waveforms/) — one per test, from real VCDs; run logs in each build/"],
-          ["Coverage discussion", "Section 5 · README §9"],
-          ["Engineering assumptions", "Section 6 · README"],
-          ["Pre-qualification questions", "Section 6"]],
+          ["Coverage discussion", "Section 5 · README §9 (measured) · docs/coverage/report.txt · docs/coverage/annotated/"],
+          ["Engineering assumptions", "Section 6 · README §11 (8 assumptions)"],
+          ["Pre-qualification questions", "Section 6 · README §12 (10 questions)"]],
       y=Inches(1.5), fs=11.5, widths=[5.4,7.4])
 bullets(s, [
     "**Run everything (Verilator 5.x + riscv32-unknown-elf-gcc; no sudo, no iverilog):**",
