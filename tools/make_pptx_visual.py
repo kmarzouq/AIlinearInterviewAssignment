@@ -192,6 +192,28 @@ def section(num, title, sub=None):
         p3 = tf.add_paragraph(); _run(p3, sub, 16, MUTE, False); p3.space_before = Pt(8)
     return s
 
+def vtable(s, rows, x, y, w, h, fs=10, headfs=10.5, widths=None):
+    """A clean styled table (matrix/plan data reads best as a table, not prose)."""
+    gf = s.shapes.add_table(len(rows), len(rows[0]), _i(x), _i(y), _i(w), _i(h))
+    t = gf.table
+    try: t.first_row = False; t.horz_banding = False
+    except Exception: pass
+    if widths:
+        tot = sum(widths)
+        for i, ww in enumerate(widths): t.columns[i].width = Emu(int(w * ww / tot))
+    for r, row in enumerate(rows):
+        for c, val in enumerate(row):
+            cell = t.cell(r, c)
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            cell.margin_left = Inches(0.07); cell.margin_right = Inches(0.05)
+            cell.margin_top = Inches(0.015); cell.margin_bottom = Inches(0.015)
+            tf = cell.text_frame; tf.word_wrap = True
+            p = tf.paragraphs[0]; p.alignment = PP_ALIGN.LEFT
+            _run(p, str(val), headfs if r == 0 else fs, WHITE if r == 0 else INK, r == 0)
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = INK if r == 0 else (PANEL if r % 2 else WHITE)
+    return t
+
 # ============================================================ 1. TITLE
 s = slide(); bg(s, INK)
 fill(ashape(s, MSO_SHAPE.RECTANGLE, 0, Inches(2.05), SW, Inches(0.09)), TEAL)
@@ -408,6 +430,72 @@ box(s, Inches(0.6), Inches(6.35), SW-Inches(1.2), Inches(0.72),
 notes(s, "Independence of the scoreboard is the single most important idea. The golden is a separate model of the "
          "spec, never the DUT reflected back. Negative tests (T18) prove the checkers can fire.")
 
+# ============================================================ 10b. GOLDEN MODELS PER BLOCK
+s = slide(); header(s, "Golden models — an independent second opinion per block", "how each reference was built")
+text(s, Inches(0.6), Inches(1.4), SW-Inches(1.2), Inches(0.3),
+     [("Each golden is written from the SPEC, a different way than the DUT — never derived from the RTL. That independence is the whole point.", 12, GREY, False, True)])
+rows = [("EEPROM", TEAL, "Shadow memory + status model", "the TB keeps its own byte array & status, updated per DS22040A; every read is compared"),
+        ("AI engine", TEAL, "Independent SV re-implementation of the filter", "the matched filter coded AGAIN in the testbench (separate from the C brain) + hand-computed vectors"),
+        ("Wireless TX", TEAL, "Far-end 'air' capture", "a scoreboard records what was actually transmitted and checks it against what was sent (len + CRC)"),
+        ("AFE", RED, "Expected sequence + pulse monitor", "the TB knows the sample stream; checks each value in order AND that every IRQ is a 1-cycle pulse"),
+        ("SPI master", BLUE, "Real slaves as the reference", "a written byte must read back unchanged; deselected slaves must float (multi-slave tri-state)"),
+        ("Contention", BLUE, "Invariant monitors (a property golden)", "both_granted must stay 0 every cycle; the loser must actually stall (m1_stall > 0)")]
+y = Inches(1.85); rh = Inches(0.62); gap = Inches(0.07)
+for name,c,gold,how in rows:
+    chip(s, Inches(0.6), y, Inches(2.1), name, c, WHITE, h=rh, size=11.5)
+    box(s, Inches(2.85), y, Inches(4.05), rh, [(gold,11,INK,True)], PANEL, None, align=PP_ALIGN.LEFT)
+    box(s, Inches(7.05), y, Inches(5.65), rh, [(how,10,GREY,False)], WHITE, LINE, align=PP_ALIGN.LEFT)
+    y += rh + gap
+box(s, Inches(0.6), Inches(6.05), SW-Inches(1.2), Inches(0.95),
+    [("System closure:  an offline C golden (ai_golden.c) SHARES the detector header → predicts the exact result (8E@35).",12,INK,True),
+     ("It checks the PLUMBING (coefficients, sample order, SPI, ISR) — while the L1 AI golden above checks the MATH.",11,TEAL,False)],
+    PALET, TEAL, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE)
+notes(s, "How the goldens were CREATED - the point is independence. Five are data models written from the spec a "
+         "different way than the DUT; contention uses invariant monitors (a property golden) because there's no data "
+         "to shadow. The subtlety worth saying: the L1 AI golden is an INDEPENDENT re-implementation (checks the "
+         "algorithm), while the L3 system golden deliberately SHARES the algorithm (so a mismatch can only be the "
+         "plumbing - coefficients, ordering, SPI transport, ISR - not the math).")
+
+# ============================================================ 10c. VERIFICATION PLAN
+s = slide(); header(s, "Verification plan — scenario → mechanism → evidence", "verification plan")
+plan = [["Assignment scenario", "How it is verified", "Result"],
+        ["Power-up initialization", "boot from EEPROM → enumerate → configure (system 1–5)", "PASS"],
+        ["EEPROM read / write", "EEPROM bench (18) + in-system write-back (step 9)", "498 checks"],
+        ["Coefficient download to AI", "system step 3 · AI LOAD_COEFF (len + checksum validated)", "PASS"],
+        ["Continuous sensor acquisition", "system steps 6/7 — ISR relays every AFE sample", "PASS"],
+        ["Interrupt handling & collisions", "system ISR · coverage 7 (irq_5 + irq_6 co-pending)", "PASS"],
+        ["SPI bus contention", "2 masters + arbiter on one bus (contention_test)", "11 checks"],
+        ["Wait-state analysis", "RDCYCLE around one SPI byte (coverage 1)", "≥ 16 cycles"],
+        ["Buffer overflow / underflow", "wireless FIFO overflow (T7/T16) · empty read (coverage 3)", "PASS"],
+        ["Timeout / communication failure", "bounded guard (coverage 2) · wireless link-down (T9)", "PASS"],
+        ["Startup / reset / brown-out recovery", "boot · coverage 10 dips resetn mid-run", "recovers"],
+        ["Sleep / wake transitions", "interrupt-driven idle, wakes on irq_5 (coverage 4)", "PASS"],
+        ["Worst-case + long-duration stress", "coverage 8 & 9 (200 iterations) + L1 soaks", "PASS"],
+        ["Power management", "the config IS the power mgmt + interrupt-driven idle", "by design"]]
+vtable(s, plan, Inches(0.6), Inches(1.5), SW-Inches(1.2), Inches(5.2), fs=10.5, widths=[3.6, 6.6, 1.6])
+notes(s, "The verification-plan deliverable: every scenario the assignment listed, mapped to a concrete mechanism "
+         "and a real result. The only 'by design' row is power management - no PMU hardware to exercise beyond the "
+         "low-power config + interrupt-driven idle. Detail per test is in README section 5.")
+
+# ============================================================ 10d. TEST MATRIX
+s = slide(); header(s, "Test matrix — every block, every scenario", "test matrix")
+matrix = [["Block", "Scen.", "Checks", "Golden / reference", "Fault-injection scenarios"],
+          ["SPI EEPROM (25LCxxx)", "18", "498", "shadow memory", "no-WREN · page wrap · block protect · WPEN · cmds-in-Twc · timing"],
+          ["AI Processing Engine", "19", "455", "indep. SV filter + host golden", "RUN w/o coeffs · bad checksum · bad length · PUSH stopped · zero weights"],
+          ["Wireless Transmitter", "16", "1225", "far-end air capture", "FIFO overflow · exactly-full · bad CRC · link-down→recover · IRQ-on-ERR"],
+          ["Analog Front End", "5", "15", "iomem BFM + pulse monitor", "spurious IRQ before enable · held-level IRQ (double-latch)"],
+          ["SPI master + shared bus", "6", "7", "real slaves on one bus", "multi-slave tri-state · all-deselected MISO float"],
+          ["SPI bus contention", "5", "11", "invariant monitors", "simultaneous 2-master request · starvation / liveness"],
+          ["System integration", "12", "self-chk", "offline golden (8E@35)", "link-down→NAK→recover · bad coeff→ERR→re-download"],
+          ["Coverage scenarios", "10", "self-chk", "cov_fw + tb_cov", "timeout · underflow · brown-out (resetn dip)"],
+          ["Security fault injection", "4", "reprod.", "control vs injected run", "voltage glitch · EMFI · iomem register · over-voltage"]]
+vtable(s, matrix, Inches(0.6), Inches(1.5), SW-Inches(1.2), Inches(4.6), fs=9.5, widths=[2.5, 0.7, 0.9, 3.0, 5.4])
+box(s, Inches(0.6), Inches(6.3), SW-Inches(1.2), Inches(0.72),
+    [("Total: 2,211 automated self-checks across 6 unit benches + 12 system steps + 10 coverage scenarios + 4 fault studies — 0 failures. Any script takes a scenario id: run_eeprom_verification.sh T8.",12,INK,True)],
+    PALET, TEAL, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE)
+notes(s, "The test-matrix deliverable. Note fault injection is embedded in EVERY unit bench, not bolted on at the "
+         "end - each block is attacked with the failure mode that actually threatens it. 2,211 checks total, 0 fail.")
+
 # ============================================================ 11. BLOCK IMPLEMENTATION GRID
 s = slide(); header(s, "How each block is built", "component models — one card each")
 cards = [
@@ -501,28 +589,46 @@ notes(s, "Lead with: all three types measured, one command. Then the honesty - t
          "deliberately don't use. The real ROI is that measuring coverage found bugs in the verification itself.")
 
 # ============================================================ 15. FAULT INJECTION
-s = slide(); header(s, "Security fault injection — can a glitch bypass a detected fault?", "bonus scenario")
-# flow: detected -> attack -> bypass
-box(s, Inches(0.6), Inches(1.8), Inches(2.6), Inches(1.0), [("Fault DETECTED",13,WHITE,True),("verdict = 0xFA",10,PALET,False)], TEAL, None)
-arrow(s, Inches(3.35), Inches(2.1), Inches(1.0), Inches(0.4), RED)
-box(s, Inches(4.55), Inches(1.8), Inches(3.4), Inches(1.0), [("Physical attack",13,WHITE,True),("one live, fail-open copy",10,PALER,False)], RED, None)
-arrow(s, Inches(8.1), Inches(2.1), Inches(1.0), Inches(0.4), RED)
-box(s, Inches(9.3), Inches(1.8), Inches(3.4), Inches(1.0), [("Reports SAFE",13,WHITE,True),("silent BYPASS",10,PALER,False)], INK, None)
-# four studies
-studies = [("Voltage glitch","SRAM cell","FA→5A · BYPASS"),
-           ("EMFI","register bank","s2 BYPASS · sp HANG"),
-           ("iomem register","SPI RX byte","A1→5E · BYPASS"),
-           ("Over-voltage","RAM region","BYPASS → HANG")]
-cw=Inches(2.95); x0=Inches(0.6); y=Inches(3.2)
-for i,(t,surf,out) in enumerate(studies):
+s = slide(); header(s, "The silent-bypass risk in a safety-critical deployment", "bonus scenario · deployment risk")
+# deployment scenario band
+box(s, Inches(0.6), Inches(1.5), SW-Inches(1.2), Inches(0.82),
+    [("Deploy this sensor to watch a CRITICAL asset — a nuclear-plant coolant pump, a turbine, a substation transformer.",12.5,INK,True),
+     ("The AI engine detects a bearing fault. Can a physical disturbance make the controller report SAFE anyway?",11.5,RED,True)],
+    PALER, RED, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE)
+# flow: detected -> disturbance -> SAFE
+fy = Inches(2.55)
+box(s, Inches(0.6), fy, Inches(3.1), Inches(0.75), [("Fault DETECTED  (0xFA)",12,WHITE,True)], TEAL, None)
+arrow(s, Inches(3.85), fy+Inches(0.18), Inches(0.9), Inches(0.4), RED)
+box(s, Inches(4.9), fy, Inches(3.5), Inches(0.75), [("Physical disturbance",12,WHITE,True),("one live, fail-open verdict",9.5,PALER,False)], RED, None)
+arrow(s, Inches(8.55), fy+Inches(0.18), Inches(0.9), Inches(0.4), RED)
+box(s, Inches(9.6), fy, Inches(3.1), Inches(0.75), [("Reports SAFE",12,WHITE,True),("alarm silently BYPASSED",9.5,PALER,False)], INK, None)
+# four studies, each mapped to a real deployment hazard
+studies = [("Voltage glitch","supply transient near\nheavy motors / switchgear","SRAM cell → BYPASS"),
+           ("EMFI / radiation","EMI from transformers; SEU\nbit-flip in a reactor hall","register → BYPASS / HANG"),
+           ("Peripheral upset","EMI / SEU on an\niomem register","SPI RX → BYPASS"),
+           ("Over-voltage","power surge · lightning ·\nsupply fault","RAM region → BYPASS / HANG")]
+cw=Inches(2.95); x0=Inches(0.6); y=Inches(3.55)
+for i,(t,trig,out) in enumerate(studies):
     x=x0+i*(cw+Inches(0.13))
-    box(s, x, y, cw, Inches(1.15), [(t,12,INK,True),(surf,10,GREY,False),(out,10,RED,True)], PALER, RED, lw=1.0)
-box(s, Inches(0.6), Inches(4.75), SW-Inches(1.2), Inches(1.3),
-    [("One root cause:  after READ_RESULT clears the engine latch there is ONE live, unprotected, fail-open verdict.",12.5,INK,True),
-     ("Fixes:  fail-CLOSED compare · redundant/complementary storage · re-derive at the decision · commit to EEPROM before clearing · brown-out / EM supervision.",11.5,TEAL,False)],
+    b=box(s, x, y, cw, Inches(1.5), [], WHITE, RED, lw=1.0, anchor=MSO_ANCHOR.TOP, align=PP_ALIGN.LEFT)
+    fill(ashape(s, MSO_SHAPE.RECTANGLE, x, y, cw, Inches(0.1)), RED)
+    tf=b.text_frame; tf.margin_left=Inches(0.12); tf.margin_top=Inches(0.16)
+    p=tf.paragraphs[0]; p.alignment=PP_ALIGN.LEFT; _run(p,t,12.5,INK,True)
+    p2=tf.add_paragraph(); _run(p2,"real-world trigger:",8.5,GREY,True); p2.space_before=Pt(4)
+    p3=tf.add_paragraph(); _run(p3,trig,9.5,GREY,False)
+    p4=tf.add_paragraph(); _run(p4,out,10,RED,True); p4.space_before=Pt(3)
+box(s, Inches(0.6), Inches(5.25), SW-Inches(1.2), Inches(1.65),
+    [("Why it matters:  the alarm meant to prevent a catastrophic failure is silently switched off. For a safety asset, FAIL-OPEN is unacceptable — no alarm is safer than a bypassed one.",12,INK,True),
+     ("Root cause:  after READ_RESULT clears the latch, ONE unprotected fail-open verdict remains.",11,GREY,False),
+     ("Fixes:  fail-CLOSED compare · redundant / complementary storage · re-derive at the decision · commit to EEPROM before clearing · brown-out & EM/radiation supervision that resets rather than runs through.",11,TEAL,False)],
     PALET, TEAL, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE)
-notes(s, "Frame as product risk: for a predictive-maintenance part, a fault verdict a glitch can flip is a safety "
-         "issue. Four layers attacked, one root cause, one family of fixes. G0 hang shows not every injection is silent.")
+notes(s, "Spin toward deployment: this is a predictive-maintenance sensor for critical industrial assets. Near a "
+         "reactor, large motors or switchgear it lives in EMI, supply transients, and radiation. Each of my four "
+         "studies maps to one of those real hazards - and each can flip an ALREADY-DETECTED fault to SAFE. That is a "
+         "safety failure, not a security curiosity: the sensor exists to catch the fault, and the disturbance switches "
+         "it off silently. These are exactly the tests I'd want run before a safety qualification. The mitigations "
+         "make the verdict fail-CLOSED and add supervision. NOTE: this demonstrates the CLASS of vulnerability - it is "
+         "not a claim the part is nuclear-qualified; that is what pre-qual question 9 (is the verdict safety-relevant) exists to settle.")
 
 # ============================================================ 16. TRACEABILITY
 s = slide(); header(s, "Every scenario the assignment listed", "traceability")
